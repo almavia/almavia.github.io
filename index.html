@@ -13,9 +13,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Almavia">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="description" content="Almavia Maternal Wellness. Because mothers deserve to be held, too.">
+<meta name="description" content="Almavia Maternal Wellness. Parce que les mères méritent, elles aussi, d’être portées.">
 <meta property="og:title" content="Almavia Maternal Wellness">
-<meta property="og:description" content="Because mothers deserve to be held, too. The journey back to yourself.">
+<meta property="og:description" content="Parce que les mères méritent, elles aussi, d’être portées. Because mothers deserve to be held, too.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://almavia.github.io/">
 <meta property="og:image" content="https://almavia.github.io/og-image.jpg">
@@ -240,7 +240,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   <blockquote>Because mothers deserve to be held, too.</blockquote>
   <p class="sig">The journey back to yourself.</p>
   <p class="about">A postpartum wellness clinic in Geneva, and the app that stays with you between visits: your body, your mind, your programme and your care team, in one quiet place.</p>
-  <div class="qr" id="qrb" hidden><div id="qrc" style="width:116px;height:116px;border-radius:18px;background:#F5EFE6;padding:8px;flex:none" role="img" aria-label="QR code that opens this app"></div></svg><p>Scan with your phone camera to open Almavia there.</p></div>
+  <div class="qr" id="qrb" hidden><div id="qrc" style="width:116px;height:116px;border-radius:18px;background:#F5EFE6;padding:8px;flex:none" role="img" aria-label="QR code that opens this app"></div><p>Scan with your phone camera to open Almavia there.</p></div>
   <p class="fine">Interactive prototype. Team, prices and history are sample content.</p>
 </aside>
 
@@ -253,15 +253,19 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
     <style>
     .welcome{min-height:100%;display:flex;flex-direction:column;padding:8px 26px 34px;position:relative}
     .wl-top{display:grid;justify-items:center;text-align:center;padding-top:6px}
+    .langsw{position:absolute;top:6px;right:16px;display:flex;padding:3px;border-radius:999px;background:var(--beige2);z-index:2}
+    .langsw button{border:0;background:none;min-width:44px;min-height:38px;border-radius:999px;font:500 14px var(--sans);color:var(--mute);letter-spacing:.04em}
+    .langsw button.on{background:var(--paper);color:var(--bord);box-shadow:0 1px 2px rgba(80,14,36,.14)}
     .wl-top .logo{width:50px;height:50px;color:var(--sand)}
     .wordmark{font:400 34px/1 var(--serif);letter-spacing:.24em;margin:12px 0 0 .24em;color:var(--bord)}
     .wl-sub{margin-top:8px;font-size:15px;letter-spacing:.08em;color:var(--wine)}
     .plate{flex:1;margin:14px -26px 0;min-height:250px;position:relative}
     .plate svg{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
     .wl-slogan{font:400 27px/1.15 var(--serif);color:var(--bord);text-align:center;max-width:12em;margin:4px auto 0;text-wrap:balance}
-    .wl-actions{display:grid;gap:10px;margin-top:22px}
-    .wl-sig{margin-top:16px;text-align:center;font-size:14px;color:var(--mute)}
+    .wl-actions{display:grid;gap:10px;margin-top:20px}
+    .wl-sig{margin-top:6px;text-align:center;font-size:14px;color:var(--mute)}
     </style>
+    <div class="langsw" role="group" aria-label="Language"><button data-a="lang" data-v="fr" lang="fr">FR</button><button data-a="lang" data-v="en" lang="en">EN</button></div>
     <div class="wl-top">
       <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo"/></svg>
       <div class="wordmark">ALMAVIA</div>
@@ -299,6 +303,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
     <div class="wl-actions">
       <button class="btn block" data-a="start">Get Started</button>
       <button class="btn ghost block" data-a="signin">Sign In</button>
+      <button class="lnk" style="justify-self:center;margin-top:2px" data-a="demo">Explore the demo</button>
     </div>
     <p class="wl-sig">The journey back to yourself.</p>
   </section>
@@ -345,9 +350,9 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .home-hd h1{font-size:36px;margin-top:6px}
 .home-hd .sub{margin-top:6px;color:var(--wine);font-size:17px}
 .acts{display:flex;gap:8px;padding-top:4px}
-.journey{margin:22px 20px 0;display:grid;grid-template-columns:148px minmax(0,1fr);gap:12px;align-items:center;padding:14px 18px 14px 8px;background:var(--bord);color:var(--ivory);border-radius:32px 32px 32px 32px/30px 30px 36px 36px;position:relative;overflow:hidden;border:0;text-align:left;width:calc(100% - 40px)}
-.journey .spiral{width:148px;height:148px}
-.journey .wk{font:400 46px/1 var(--serif);color:var(--ivory)}
+.journey{margin:22px 20px 0;display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:center;padding:14px 18px 14px 8px;background:var(--bord);color:var(--ivory);border-radius:32px 32px 32px 32px/30px 30px 36px 36px;position:relative;overflow:hidden;border:0;text-align:left;width:calc(100% - 40px)}
+.journey .spiral{width:128px;height:128px}
+.journey .wk{font:400 34px/1 var(--serif);color:var(--ivory);white-space:nowrap}
 .journey .since{font-size:15px;color:var(--rose);margin-top:4px}
 .journey .ph{margin-top:12px;font:400 20px/1.15 var(--serif);color:var(--ivory)}
 .journey .phd{margin-top:4px;font-size:14px;color:rgba(245,239,230,.75);line-height:1.4}
@@ -510,7 +515,7 @@ button.jr.plain{display:block;background:var(--paper);padding:16px;border:1px so
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
 .facts div{background:var(--paper);border-radius:18px;padding:12px}
 .facts .k{font-size:13px;color:var(--mute)}
-.facts .v{font:400 19px/1.15 var(--serif);color:var(--bord);margin-top:3px;white-space:nowrap}
+.facts .v{font:400 18px/1.15 var(--serif);color:var(--bord);margin-top:3px;overflow-wrap:anywhere}
 /* booking */
 .bk-sec{margin-top:24px}
 .bk-sec h2{font-size:21px;margin-bottom:10px}
@@ -569,9 +574,23 @@ button.jr.plain{display:block;background:var(--paper);padding:16px;border:1px so
 .ans .k{font-size:13px;color:var(--mute)}
 .setrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
 .setrow:last-child{border-bottom:0}
+.seg button.on{background:var(--paper);color:var(--bord);font-weight:500}
+/* mood calendar */
+.mcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.mcal .wd{font-size:13px;color:var(--mute);padding-bottom:2px}
+.mc{border:0;background:none;padding:4px 0 2px;display:grid;justify-items:center;border-radius:14px;color:var(--mute);font-size:13px;min-height:54px}
+.mc svg{width:32px;height:32px}
+.mc i{display:block;width:26px;height:26px;margin:3px;border-radius:50%;border:1.5px dashed rgba(80,14,36,.22)}
+.mc.td{box-shadow:inset 0 0 0 1.5px var(--wine)}
+.mc[disabled]{opacity:.35}
+.mc[disabled] i{border-style:solid;border-color:rgba(80,14,36,.1)}
+.wkc .wk7 .col{background:var(--ivory)}
 </style>
 <script>
 (()=>{
+/* ---------- language ---------- */
+let LANG=(()=>{try{const l=localStorage.getItem('almavia.lang');if(l==='en'||l==='fr')return l}catch(e){}return'fr'})();
+const L=(en,fr)=>LANG==='fr'?fr:en;
 /* ---------- helpers ---------- */
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -580,14 +599,15 @@ const T0=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
 const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const pd=s=>{const p=String(s||'').split('-').map(Number);return p.length===3&&p[0]?new Date(p[0],p[1]-1,p[2]):T0()};
-const dfmt=(d,o={weekday:'short',day:'numeric',month:'short'})=>d.toLocaleDateString('en-GB',o);
+const dfmt=(d,o={weekday:'short',day:'numeric',month:'short'})=>{const t=d.toLocaleDateString(LANG==='fr'?'fr-CH':'en-GB',o);return LANG==='fr'?t.charAt(0).toUpperCase()+t.slice(1):t};
 const dayDiff=(a,b)=>Math.round((new Date(b).setHours(12,0,0,0)-new Date(a).setHours(12,0,0,0))/864e5);
 const chf=n=>'CHF '+Number(n).toLocaleString('de-CH');
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const hashS=s=>[...String(s)].reduce((a,c)=>(Math.imul(a,31)+c.charCodeAt(0))>>>0,7);
 const mkRnd=seed=>{let s=(seed%2147483646)+1;return()=>(s=s*16807%2147483647)/2147483647};
 const uid=()=>Math.random().toString(36).slice(2,9);
-const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+const FRN={day:['jour','jours'],month:['mois','mois'],exercise:['exercice','exercices'],'check-in':['relevé','relevés'],round:['cycle','cycles'],moment:['moment','moments'],activity:['activité','activités']};
+const plural=(n,w)=>LANG==='fr'&&FRN[w]?`${n} ${FRN[w][n>1?1:0]}`:`${n} ${w}${n===1?'':'s'}`;
 function smooth(p,closed){
   const n=p.length;if(n<2)return'';
   const g=i=>closed?p[(i+n)%n]:p[clamp(i,0,n-1)];
@@ -656,10 +676,11 @@ const MEDS=[
  {id:'night',t:'Night feed calm',m:4,c:'#C9A0AA',steps:[[30,'You are awake while the world sleeps. That is hard, and you are doing it.'],[60,'Let your shoulders drop. Breathe out slowly through your mouth, as if fogging a window.'],[60,'Feel the weight of your baby, or the softness under you. Count five slow breaths.'],[60,'Repeat silently: this moment will pass, and I am not alone in it.'],[30,'When the feed is over, let your body sink back into rest.']]},
  {id:'return',t:'Coming back to yourself',m:8,c:'#783548',steps:[[45,'Sit comfortably. Take three slow breaths, longer on the way out.'],[60,'Think of a moment, before or after birth, when you felt completely like yourself. Where were you?'],[75,'Notice the details: light, sound, the feeling in your body. Let it become vivid.'],[75,'That woman is still here. Some parts of her are resting, and some have grown.'],[75,'Ask her quietly: what do you need from me this week?'],[75,'Listen without arguing. Small answers count: a walk alone, music, ten minutes of silence.'],[45,'Choose one small thing you will offer her in the next few days.'],[30,'Breathe in. Breathe out. Come back to the room, a little more yourself.']]}
 ];
+const PHN=()=>({in:L('Breathe in','Inspirez'),hold:L('Hold','Retenez'),out:L('Breathe out','Expirez')});
 const BREATHS=[
- {id:'calm',s:'Calm',n:'Calming breath',d:'In for 4, out for 6. Settles a racing mind.',ph:[['Breathe in',4],['Breathe out',6]]},
- {id:'box',s:'Box',n:'Box breathing',d:'Four even sides. Steadies you before a hard moment.',ph:[['Breathe in',4],['Hold',4],['Breathe out',4],['Hold',4]]},
- {id:'sleep',s:'Sleep',n:'Breath for sleep',d:'In for 4, hold for 7, out for 8. For falling back asleep.',ph:[['Breathe in',4],['Hold',7],['Breathe out',8]]}
+ {id:'calm',s:'Calm',n:'Calming breath',d:'In for 4, out for 6. Settles a racing mind.',ph:[['in',4],['out',6]]},
+ {id:'box',s:'Box',n:'Box breathing',d:'Four even sides. Steadies you before a hard moment.',ph:[['in',4],['hold',4],['out',4],['hold',4]]},
+ {id:'sleep',s:'Sleep',n:'Breath for sleep',d:'In for 4, hold for 7, out for 8. For falling back asleep.',ph:[['in',4],['hold',7],['out',8]]}
 ];
 const CONF=[
  {t:'Three things I did well today',d:'Write them down, however small. Feeding, resting and asking for help all count.'},
@@ -739,7 +760,7 @@ function nextOpen(d){const x=new Date(d);while(x.getDay()===0)x.setDate(x.getDat
 function prevOpen(d){const x=new Date(d);while(x.getDay()===0)x.setDate(x.getDate()-1);return x}
 function demo(D=188){
  const t=T0();D=Math.max(0,D);
- const S={v:1,signed:true,
+ const S={v:1,signed:true,demo:true,
   profile:{name:'Emma',age:'34',birth:ymd(addD(t,-D)),birthType:'Unplanned caesarean',bodyNow:'Getting stronger',emotions:['Tender','Hopeful','Tired'],energy:3,sleep:2,discomforts:['Lower back pain','Scar sensitivity'],goals:['At home in my body','A strong core and pelvic floor','Rested','Creative'],activities:['Yoga','Walking in nature','Pottery'],support:['Midwife','Physiotherapist']},
   prefs:{remind:true,checkin:true,kind:true},
   days:{},body:[],log:[],bookings:[],journal:[],notifs:[],msgs:{},recs:[],readN:{}};
@@ -750,15 +771,17 @@ function demo(D=188){
  const M={waist:[93,92,90.5,89.5,88.5,87.5,86,85.5,84,84.5,83,82.5,82],bust:[100,99,98.5,98,97,96,95.5,95,94,93.5,93,93,92.5],hips:[105,104.5,104,103.5,103,102,101.5,101,100.5,100,100,99.5,99.5],thigh:[61,60.5,60,60,59.5,59,59,58.5,58,58,58,57.5,57.5],arm:[30,30,29.5,29.5,29,29,29,28.5,28.5,28.5,28.5,28,28]};
  const comfort=[1,2,2,2,3,3,3,3,4,3,4,4,4],mob=[1,1,2,2,2,3,3,3,3,4,4,4,4];
  const post=[['Shoulders rounded'],['Shoulders rounded','Upper back tight'],['Upper back tight'],['Neck tense'],['Leaning to one side when carrying'],['Shoulders rounded'],['Standing taller'],['Standing taller'],['Neck tense'],['Standing taller','Even weight on both feet'],['Even weight on both feet'],['Standing taller'],['Standing taller','Even weight on both feet']];
- const sens=['Scar numb and very tender. Belly feels soft and unfamiliar.','Back aches in the evening after feeds.','Scar a little less sensitive to touch.','Tired legs, but walking further.','Hips feel tight in the morning.','Belly feels more like mine.','A setback week: back pain after carrying the car seat.','Feeling stronger on walks.','Scar mostly comfortable now.','Shoulders loosened after the massage.','Core feels more awake during practice.','Standing for longer without aching.','Hips looser after yoga. Sleeping on my side again.'];
- const pel=['Heaviness by the end of the day.','Heaviness most evenings.','Leaking when sneezing.','Leaking less often.','Heaviness only after long walks.','','Less heaviness this week.','','Long holds feel easier.','','No leaking this week.','',''];
+ const sens=L(['Scar numb and very tender. Belly feels soft and unfamiliar.','Back aches in the evening after feeds.','Scar a little less sensitive to touch.','Tired legs, but walking further.','Hips feel tight in the morning.','Belly feels more like mine.','A setback week: back pain after carrying the car seat.','Feeling stronger on walks.','Scar mostly comfortable now.','Shoulders loosened after the massage.','Core feels more awake during practice.','Standing for longer without aching.','Hips looser after yoga. Sleeping on my side again.'],
+  ['Cicatrice engourdie et très sensible. Le ventre paraît mou et étranger.','Mal de dos le soir après les tétées.','Cicatrice un peu moins sensible au toucher.','Jambes fatiguées, mais je marche plus loin.','Hanches raides le matin.','Mon ventre redevient un peu le mien.','Semaine de recul : mal de dos après avoir porté le siège auto.','Je me sens plus forte en marchant.','Cicatrice presque confortable maintenant.','Épaules détendues après le massage.','La sangle abdominale se réveille pendant les exercices.','Je tiens debout plus longtemps sans douleur.','Hanches plus souples après le yoga. Je redors sur le côté.']);
+ const pel=L(['Heaviness by the end of the day.','Heaviness most evenings.','Leaking when sneezing.','Leaking less often.','Heaviness only after long walks.','','Less heaviness this week.','','Long holds feel easier.','','No leaking this week.','',''],
+  ['Lourdeur en fin de journée.','Lourdeur presque tous les soirs.','Fuites en éternuant.','Fuites moins fréquentes.','Lourdeur seulement après de longues marches.','','Moins de lourdeur cette semaine.','','Les contractions longues sont plus faciles.','','Aucune fuite cette semaine.','','']);
  ago.forEach((a,i)=>{if(a>=D-1)return;S.body.push({id:uid(),d:ymd(addD(t,-a)),waist:M.waist[i],bust:M.bust[i],hips:M.hips[i],thigh:M.thigh[i],arm:M.arm[i],comfort:comfort[i],mobility:mob[i],posture:post[i],postureNote:'',sens:sens[i],pelvic:pel[i]})});
  const exCycle=['conn','hold','b360','towel','quick','catcow','walk','wall','tilt','knack','exhale','book'];
  const mv=[2,1,2,0,1,2,1,2,1,0,2,1,2],mi=[1,0,1,1,0,1,1,0,1,1,1,0,1],jo=[0,1,0,0,1,0,0,1,0,0,1,0,0];let c=0;
  for(let i=13;i>=1;i--){if(i>D)continue;const d=ymd(addD(t,-i)),j=13-i;
   for(let k=0;k<mv[j];k++){const e=EX[exCycle[c++%exCycle.length]];S.log.push({d,k:'move',m:e.mod,x:e.id,t:e.t})}
-  if(mi[j])S.log.push({d,k:'mind',m:j%3?'meditate':'breathe',x:j%3?'held':'calm',t:j%3?'Held, a guided meditation':'Calming breath'});
-  if(jo[j])S.log.push({d,k:'journal',m:j%2?'recovery':'personal',x:'',t:'Journal entry'});
+  if(mi[j])S.log.push({d,k:'mind',m:j%3?'meditate':'breathe',x:j%3?'held':'calm',t:j%3?L('Held, a guided meditation','Être portée, méditation guidée'):L('Calming breath','Respiration apaisante')});
+  if(jo[j])S.log.push({d,k:'journal',m:j%2?'recovery':'personal',x:'',t:L('Journal entry','Page de journal')});
  }
  S.log.push({d:ymd(t),k:'move',m:'pelvic',x:'conn',t:'Connection breath'});
  const B=(svc,pro,date,time,st)=>({id:uid(),svc,pro,date:ymd(date),time,st,remind:true,note:''});
@@ -766,45 +789,306 @@ function demo(D=188){
   B('physio','camille',prevOpen(addD(t,-5)),'11:15','done'),B('psy','ines',prevOpen(addD(t,-12)),'16:45','done'),B('massage','clara',prevOpen(addD(t,-19)),'13:30','done'),B('circle','sophie',prevOpen(addD(t,-26)),'10:00','done')];
  S.bookings.filter(b=>b.st==='done'&&dayDiff(b.date,t)<=14).forEach(b=>S.log.push({d:b.date,k:'clinic',m:b.svc,x:b.id,t:SVC[b.svc].n}));
  const J=(a,type,text,mood)=>({id:uid(),d:ymd(addD(t,-a)),type,text,mood});
- S.journal=[J(1,'gratitude','Lunch in the sun with Mia asleep on me.\nMarc taking the night feed without being asked.\nMy first full hour of pottery in forever.',4),
-  J(3,'recovery','Long holds felt easier today. Back ached after carrying the car seat, then eased after the towel stretch. Ask Camille about lifting.',3),
-  J(6,'reflection','When did I feel most like myself this week? Walking by the lake alone for twenty minutes, with music. I want more of that, without guilt.',4),
-  J(9,'personal','Hard night. Cried in the shower, then felt lighter. I think I needed to.',2),
-  J(13,'recovery','First session of Pilates mat work at home. Shaky but proud.',4)].filter(j=>dayDiff(j.d,t)<=D);
- S.recs=[{pro:'camille',d:ymd(addD(t,-5)),t:'Breath and pelvic floor are working together much better. Move long holds to 8 seconds this week and keep the chest opener in the evening. We will look at lifting technique on your next visit.'},
-  {pro:'sophie',d:ymd(addD(t,-16)),t:'Your scar is healing well. Keep the gentle scar massage, two minutes, twice a day, as we practised.'},
-  {pro:'maelle',d:ymd(addD(t,-24)),t:'Your energy dips mid-afternoon. Try a snack with protein around 3 pm, and keep a water bottle where you feed.'}];
- S.notifs=[{id:'n1',t:'Camille updated your programme',d:'Long holds move to 8 seconds this week.',at:ymd(addD(t,-1)),go:'recovery'},
-  {id:'n2',t:'New: Winter Nature Escape',d:'A slow walk above the lake this Saturday morning. Six places.',at:ymd(addD(t,-2)),go:'clinic'},
-  {id:'n3',t:'Your evening check-in',d:'Two minutes to notice how you feel today.',at:ymd(t),go:'mind'}];
- S.msgs={camille:[{me:false,t:'Hi Emma, I\'ve moved your long holds to 8 seconds. Tell me how it feels after a few days.',at:addD(t,-1).getTime()+9.5*36e5},{me:true,t:'Thank you! I tried this morning and it felt good. A bit shaky on the last ones.',at:addD(t,-1).getTime()+12*36e5},{me:false,t:`Shaky at the end is perfect, it means you are working. See you on ${dfmt(nextOpen(addD(t,2)),{weekday:'long'})}.`,at:addD(t,-1).getTime()+13.2*36e5}]};
+ S.journal=[J(1,'gratitude',L('Lunch in the sun with Mia asleep on me.\nMarc taking the night feed without being asked.\nMy first full hour of pottery in forever.','Déjeuner au soleil avec Mia endormie sur moi.\nMarc qui a pris la tétée de nuit sans que je demande.\nMa première vraie heure de poterie depuis une éternité.'),4),
+  J(3,'recovery',L('Long holds felt easier today. Back ached after carrying the car seat, then eased after the towel stretch. Ask Camille about lifting.','Les contractions longues étaient plus faciles aujourd’hui. Mal de dos après avoir porté le siège auto, soulagé par l’étirement sur la serviette. Demander à Camille comment soulever.'),3),
+  J(6,'reflection',L('When did I feel most like myself this week? Walking by the lake alone for twenty minutes, with music. I want more of that, without guilt.','Quand me suis-je sentie le plus moi-même cette semaine ? En marchant seule au bord du lac pendant vingt minutes, avec de la musique. J’en veux plus, sans culpabiliser.'),4),
+  J(9,'personal',L('Hard night. Cried in the shower, then felt lighter. I think I needed to.','Nuit difficile. J’ai pleuré sous la douche, puis je me suis sentie plus légère. Je crois que j’en avais besoin.'),2),
+  J(13,'recovery',L('First session of Pilates mat work at home. Shaky but proud.','Première séance de Pilates au sol à la maison. Tremblante mais fière.'),4)].filter(j=>dayDiff(j.d,t)<=D);
+ S.recs=[{pro:'camille',d:ymd(addD(t,-5)),t:L('Breath and pelvic floor are working together much better. Move long holds to 8 seconds this week and keep the chest opener in the evening. We will look at lifting technique on your next visit.','La respiration et le périnée travaillent bien mieux ensemble. Passez les contractions longues à 8 secondes cette semaine et gardez l’ouverture de poitrine le soir. Nous verrons comment soulever lors de votre prochaine visite.')},
+  {pro:'sophie',d:ymd(addD(t,-16)),t:L('Your scar is healing well. Keep the gentle scar massage, two minutes, twice a day, as we practised.','Votre cicatrice guérit bien. Continuez le massage doux, deux minutes, deux fois par jour, comme nous l’avons pratiqué.')},
+  {pro:'maelle',d:ymd(addD(t,-24)),t:L('Your energy dips mid-afternoon. Try a snack with protein around 3 pm, and keep a water bottle where you feed.','Votre énergie baisse en milieu d’après-midi. Essayez une collation avec des protéines vers 15 h, et gardez une bouteille d’eau là où vous allaitez.')}];
+ S.notifs=[{id:'n1',t:L('Camille updated your programme','Camille a mis à jour votre programme'),d:L('Long holds move to 8 seconds this week.','Les contractions longues passent à 8 secondes cette semaine.'),at:ymd(addD(t,-1)),go:'recovery'},
+  {id:'n2',t:L('New: Winter Nature Escape','Nouveau : escapade nature d’hiver'),d:L('A slow walk above the lake this Saturday morning. Six places.','Une marche tranquille au-dessus du lac ce samedi matin. Six places.'),at:ymd(addD(t,-2)),go:'clinic'},
+  {id:'n3',t:L('Your evening check-in','Votre point du soir'),d:L('Two minutes to notice how you feel today.','Deux minutes pour noter comment vous vous sentez aujourd’hui.'),at:ymd(t),go:'mind'}];
+ const fri=dfmt(nextOpen(addD(t,2)),{weekday:'long'});
+ S.msgs={camille:[{me:false,t:L('Hi Emma, I\'ve moved your long holds to 8 seconds. Tell me how it feels after a few days.','Bonjour Emma, j’ai passé vos contractions longues à 8 secondes. Dites-moi comment ça se passe dans quelques jours.'),at:addD(t,-1).getTime()+9.5*36e5},{me:true,t:L('Thank you! I tried this morning and it felt good. A bit shaky on the last ones.','Merci ! J’ai essayé ce matin et c’était bien. Un peu tremblante sur les dernières.'),at:addD(t,-1).getTime()+12*36e5},{me:false,t:L(`Shaky at the end is perfect, it means you are working. See you on ${fri}.`,`Trembler à la fin, c’est parfait : ça veut dire que vous travaillez. À ${fri.toLowerCase()} !`),at:addD(t,-1).getTime()+13.2*36e5}]};
  return S;
 }
+function freshAccount(O){
+ const t=T0();
+ return{v:1,signed:true,demo:false,
+  profile:{name:'',age:'',birth:ymd(t),birthType:'',bodyNow:'',emotions:[],discomforts:[],goals:[],activities:[],support:[],...O,energy:O.energy||3,sleep:O.sleep||3},
+  prefs:{remind:true,checkin:true,kind:true},
+  days:{},body:[],log:[],bookings:[],journal:[],photos:[],msgs:{},recs:[],readN:{},
+  notifs:[{id:'w1',t:L('Welcome to Almavia','Bienvenue chez Almavia'),d:L('Your space is ready. Start with a two-minute check-in in My Mind.','Votre espace est prêt. Commencez par un point de deux minutes dans Mon esprit.'),at:ymd(t),go:'mind'},{id:'w2',t:L('Book your first assessment','Réservez votre premier bilan'),d:L('A first session with our physiotherapist shapes your recovery programme.','Une première séance avec notre physiothérapeute construit votre programme de récupération.'),at:ymd(t),go:'clinic'}]};
+}
+
+/* ---------- French content ---------- */
+const FRC={
+ pros:{
+  camille:{role:`Physiothérapeute`,focus:`Périnée et rééducation post-partum`,langs:`Français, anglais`,bio:`Camille travaille le périnée, la sangle abdominale profonde et les cicatrices de césarienne, au rythme de chaque corps. Les séances commencent par l’écoute, puis un travail doux et précis que vous pourrez poursuivre chez vous.`},
+  ines:{role:`Psychologue périnatale`,focus:`Santé émotionnelle après la naissance, anxiété, identité`,langs:`Français, anglais, espagnol`,bio:`Inès vous offre un espace calme pour parler de tout ce que la maternité remue : l’épuisement, l’inquiétude, le deuil de la vie d’avant, et le lent chemin pour se retrouver.`},
+  sophie:{role:`Sage-femme`,focus:`Suivi postnatal, soin des cicatrices, allaitement`,langs:`Français, allemand`,bio:`Sophie accompagne les mères pendant les premiers mois : cicatrisation, allaitement, sommeil, et toutes ces petites questions dont personne ne vous avait parlé. Elle anime aussi nos Cercles mère-bébé.`},
+  maelle:{role:`Diététicienne`,focus:`Nutrition postnatale et pendant l’allaitement`,langs:`Français, anglais`,bio:`Maëlle vous aide à manger pour retrouver de l’énergie et récupérer, sans règles ni culpabilité, avec des repas simples qui se mangent d’une main et avec très peu de sommeil.`},
+  ana:{role:`Professeure de yoga et de Pilates`,focus:`Mouvement postnatal, respiration, sangle abdominale`,langs:`Anglais, portugais, français`,bio:`Ana enseigne un mouvement lent et intelligent pour des corps qui viennent d’accomplir quelque chose d’immense. Chaque cours peut être adapté, et se reposer est toujours permis.`},
+  clara:{role:`Massothérapeute`,focus:`Massage post-partum et relaxation`,langs:`Allemand, français, anglais`,bio:`Le massage post-partum de Clara apaise les épaules, le dos et les hanches qui ont porté, nourri et bercé pendant des mois.`},
+  nora:{role:`Art-thérapeute`,focus:`Art-thérapie et ateliers créatifs`,langs:`Français, arabe, anglais`,bio:`Nora utilise la couleur, l’argile et le collage pour donner forme à ce qui est difficile à dire. Aucune expérience artistique n’est nécessaire.`},
+  julie:{role:`Fleuriste et guide nature`,focus:`Ateliers floraux et escapades nature`,langs:`Français`,bio:`Julie fait entrer les saisons dans la clinique et emmène les mères à leur rencontre, des branches d’hiver de l’atelier aux balades tranquilles au-dessus du lac.`},
+  lou:{role:`Céramiste`,focus:`Ateliers de poterie`,langs:`Français, anglais`,bio:`Lou enseigne le modelage et le tour en petits groupes. L’argile pardonne beaucoup, et elle aussi.`},
+  zoe:{role:`Guide bien-être`,focus:`Méditation, respiration, cercles et retraites`,langs:`Français, anglais, italien`,bio:`Zoé anime nos séances de méditation, nos groupes de femmes et nos retraites, et ouvre un espace pour des conversations sincères et un vrai repos.`}
+ },
+ svcs:{
+  physio:{n:`Physiothérapie post-partum`,d:`Bilan et soins pour le dos, la sangle abdominale, la posture et la cicatrice.`,l:`Un bilan post-partum complet, suivi d’un traitement adapté à votre accouchement et à votre corps : posture, diastasis, douleurs de dos et du bassin, mobilité de la cicatrice. Vous repartez avec un court programme à faire chez vous, qui apparaît dans Ma récupération.`,fmt:`Individuel`},
+  pelvic:{n:`Rééducation du périnée`,d:`Un travail doux et guidé pour retrouver force, contrôle et confort.`,l:`Une rééducation périnéale spécialisée pour les lourdeurs, les fuites, les douleurs, ou simplement pour reprendre contact. Votre physiothérapeute explique chaque étape et ne va jamais plus loin que ce qui vous convient.`,fmt:`Individuel`},
+  psy:{n:`Consultations psychologiques`,d:`Parler de l’anxiété, du moral, de l’accouchement et de l’identité.`,l:`Des séances confidentielles avec une psychologue périnatale pour l’anxiété, la baisse de moral, un accouchement difficile, les changements dans le couple ou le sentiment de ne plus se reconnaître. Les séances en ligne sont possibles.`,fmt:`Individuel`},
+  nutri:{n:`Consultations en nutrition`,d:`Manger pour l’énergie, la récupération et l’allaitement, sans règles.`,l:`Une consultation détendue autour de l’énergie, du fer, de l’allaitement et de repas réalistes pour les jours de fatigue. Vous recevez un plan simple, écrit pour votre semaine, pas un régime.`,fmt:`Individuel`},
+  yoga:{n:`Yoga postnatal`,d:`Enchaînements lents, respiration et repos pour le corps après la naissance.`,l:`Des séquences douces qui ouvrent la poitrine et les hanches, reconnectent la respiration et le périnée, et se terminent par un long temps de repos. Les bébés qui ne se déplacent pas encore à quatre pattes sont les bienvenus sur le tapis.`,fmt:`Petit groupe, 8 max.`},
+  pilates:{n:`Pilates postnatal`,d:`Sangle profonde et posture, reconstruites avec soin.`,l:`Du Pilates au sol pensé pour l’après-naissance, avec une attention particulière à la sangle abdominale profonde, au périnée et à la posture. Idéal une fois que votre physiothérapeute a donné son feu vert.`,fmt:`Petit groupe, 6 max.`},
+  meditate:{n:`Méditation et respiration`,d:`Apaiser le système nerveux, ensemble.`,l:`Respiration guidée et méditation dans le Jardin d’hiver, allongée, avec coussins et couvertures fournis.`,fmt:`Petit groupe`},
+  massage:{n:`Massages post-partum`,d:`Détendre les épaules, le dos et les hanches qui portent tout le monde.`,l:`Un massage du corps entier adapté au post-partum, avec des positions sur le côté et une attention particulière au bas du dos, à la nuque et aux bras.`,fmt:`Individuel`},
+  creative:{n:`Ateliers créatifs`,d:`Collage, aquarelle et écriture pour jouer à nouveau.`,l:`Deux heures sans se presser pour créer de ses mains, avec du thé et une belle compagnie. Matériel inclus.`,fmt:`Petit groupe`},
+  flowers:{n:`Ateliers d’art floral`,d:`Des fleurs de saison, arrangées lentement. Vous les emportez.`,l:`Apprenez à composer un bouquet libre et de saison avec des fleurs de producteurs locaux. Tout ce que vous créez repart avec vous.`,fmt:`Petit groupe`},
+  pottery:{n:`Ateliers de poterie`,d:`Les mains dans l’argile. Des bols, des tasses et un esprit plus calme.`,l:`Modelage et tour pour grandes débutantes. Les pièces sont émaillées et cuites, puis prêtes à être récupérées deux semaines plus tard.`,fmt:`Petit groupe, 6 max.`},
+  arttherapy:{n:`Art-thérapie`,d:`Exprimer ce qui est difficile à dire, par la couleur et l’argile.`,l:`Des séances individuelles avec une art-thérapeute. Une pratique thérapeutique, complémentaire au suivi psychologique, et non un traitement médical.`,fmt:`Individuel`},
+  nature:{n:`Escapades nature`,d:`Des demi-journées de marche au-dessus du lac, au rythme des mamans.`,l:`Des balades douces dans la campagne genevoise, avec du temps pour s’asseoir, respirer et regarder loin. Transport depuis la clinique inclus.`,fmt:`Petit groupe`},
+  circle:{n:`Cercles mère-bébé`,d:`Rencontrer d’autres mères. Avec votre bébé, ou sans.`,l:`Un cercle chaleureux et guidé, animé par notre sage-femme. Chaque semaine a son thème : le sommeil, l’allaitement, la reprise du travail, le couple. Café et viennoiseries offerts.`,fmt:`Groupe, bébés bienvenus`},
+  talk:{n:`Groupes de parole entre femmes`,d:`Une soirée en cercle consacrée à vous, pas au bébé.`,l:`Des conversations sincères entre femmes sur l’identité, le désir, l’amitié, le travail et tout le reste. Dans le Salon, sans bébés.`,fmt:`Groupe, adultes uniquement`},
+  relax:{n:`Expériences de relaxation`,d:`Chaleur, sons et calme dans le Jardin d’hiver.`,l:`Quatre-vingt-dix minutes de repos profond : pierres chaudes, bain sonore guidé et un moment seule dans le Jardin d’hiver avec une tisane.`,fmt:`Individuel`},
+  retreat:{n:`Retraites bien-être`,d:`Deux jours loin de tout : mouvement, massage, repas et sommeil.`,l:`Une retraite de deux jours à la montagne avec yoga, massage, repas nourrissants, un atelier créatif et deux nuits complètes de sommeil ininterrompu. Hébergement inclus.`,fmt:`Deux jours, 10 places`}
+ },
+ mods:{
+  pelvic:{n:`Périnée`,d:`Respirer, contracter, relâcher : retrouver force et contrôle.`,ex:[
+   {t:`Respiration connectée`,steps:[`Allongez-vous sur le dos, genoux pliés, pieds à plat.`,`À l’inspiration, laissez les côtes et le ventre s’ouvrir et le périnée se relâcher.`,`À l’expiration, remontez doucement le périnée, comme pour cueillir une myrtille.`,`Relâchez complètement avant la respiration suivante. Dix respirations lentes.`],note:`Contractez à environ un tiers de votre force. Relâcher compte autant que contracter.`},
+   {t:`Contractions longues`,steps:[`Asseyez-vous bien droite sur une chaise ferme.`,`Remontez le périnée et tenez en respirant normalement.`,`Relâchez complètement et reposez-vous le même temps.`,`Répétez huit fois.`],note:`Tenez 8 secondes cette semaine. Arrêtez la série si la contraction lâche.`},
+   {t:`Contractions rapides`,steps:[`Contractez et relâchez rapidement, une seconde chaque fois.`,`Veillez à bien relâcher entre chaque contraction.`,`Dix contractions rapides, puis repos. Deux séries.`],note:`La qualité avant la vitesse : un relâchement complet à chaque fois.`},
+   {t:`Contracter avant de porter`,steps:[`Avant de soulever votre bébé ou le siège auto, inspirez.`,`À l’expiration, remontez le périnée, puis soulevez.`,`Entraînez-vous cinq fois aujourd’hui, dans des moments réels.`],note:`C’est le réflexe du quotidien que nous construisons ensemble.`}]},
+  posture:{n:`Posture`,d:`Défaire la posture voûtée de l’allaitement et retrouver une stature droite et facile.`,ex:[
+   {t:`Réalignement contre le mur`,steps:[`Placez vos talons à une main du mur.`,`Laissez l’arrière de la tête, les omoplates et les fesses toucher le mur.`,`Respirez dans le dos pendant cinq respirations, puis éloignez-vous en gardant la sensation.`],note:`Deux fois par jour, idéalement après une tétée.`},
+   {t:`Posture pendant la tétée`,steps:[`Amenez votre bébé à vous avec un coussin, plutôt que de vous pencher.`,`Soutenez le bas de votre dos et laissez tomber les épaules.`,`Posez les pieds à plat, sur un petit tabouret si besoin.`],note:`Vérifiez au début de chaque tétée cette semaine.`},
+   {t:`Ouverture de poitrine sur une serviette`,steps:[`Roulez une serviette dans la longueur et allongez-vous dessus, la colonne sur la serviette.`,`Laissez les bras s’ouvrir sur les côtés, paumes vers le haut.`,`Restez deux minutes en respirant lentement dans le haut de la poitrine.`],note:`Idéal le soir. Mettez un coussin sous la tête si la nuque est tendue.`}]},
+  mobility:{n:`Mobilité douce`,d:`De petits mouvements bienveillants pour réveiller la colonne et les hanches.`,ex:[
+   {t:`Chat et vache, lentement`,steps:[`Placez-vous à quatre pattes, poignets sous les épaules.`,`À l’inspiration, ouvrez la poitrine vers l’avant. À l’expiration, arrondissez doucement le dos.`,`Huit cycles lents, au rythme de la respiration.`],note:`Gardez un mouvement petit et confortable autour de la cicatrice.`},
+   {t:`Bascules du bassin`,steps:[`Allongez-vous sur le dos, genoux pliés.`,`À l’expiration, plaquez doucement le bas du dos au sol.`,`À l’inspiration, revenez en position neutre. Dix fois.`],note:`Apaisant pour le mal de dos du soir.`},
+   {t:`Livre ouvert sur le côté`,steps:[`Allongez-vous sur le côté, genoux pliés, bras tendus devant vous.`,`À l’inspiration, ouvrez le bras du dessus de l’autre côté en le suivant des yeux.`,`Revenez lentement. Six fois de chaque côté.`],note:`N’allez que jusqu’où c’est facile.`},
+   {t:`Marche de dix minutes`,steps:[`Marchez à un rythme qui vous permet encore de parler.`,`Laissez les bras se balancer et les épaules rester souples.`,`Remarquez trois choses que vous voyez, entendez et sentez.`],note:`Ajoutez deux minutes par semaine si vous vous sentez bien.`}]},
+  breath:{n:`Respiration`,d:`La base de tout : le calme, la sangle abdominale et le périnée.`,ex:[
+   {t:`Respiration à 360°`,steps:[`Asseyez-vous droite, les mains autour des côtes basses.`,`Inspirez pour que les côtes s’ouvrent dans vos mains, devant, sur les côtés et dans le dos.`,`Expirez lentement et sentez les côtes se relâcher. Dix respirations.`],note:`À faire avant votre travail du périnée.`},
+   {t:`Expiration longue`,steps:[`Inspirez par le nez en comptant jusqu’à quatre.`,`Expirez par les lèvres entrouvertes en comptant de six à huit.`,`Continuez pendant trois minutes.`],note:`Utilisez-la dès que vous sentez la tension monter.`}]}
+ },
+ meds:{
+  held:{t:`Être portée`,steps:[`Trouvez un endroit où votre corps peut être soutenu. Laissez la chaise, le lit ou le sol porter votre poids.`,`Posez une main sur la poitrine et l’autre sur le ventre. Sentez la chaleur de vos propres mains.`,`Inspirez par le nez. Laissez le souffle descendre bas, dans le dos et sur les côtés.`,`Expirez lentement, un peu plus longtemps que l’inspiration. Rien à réparer, rien à faire.`,`Remarquez où vous retenez : la mâchoire, les épaules, les mains. Laissez chacune s’adoucir un peu.`,`Imaginez être portée comme vous portez ceux que vous aimez. Avec constance, patience, sans hâte.`,`Dites-vous doucement : moi aussi, j’ai le droit d’être prise en soin.`,`Prenez encore une respiration complète. Quand vous êtes prête, ouvrez les yeux.`]},
+  scan:{t:`Scan corporel du soir`,steps:[`Allongez-vous si vous le pouvez. Fermez les yeux ou posez le regard sur un point. Laissez la journée se taire.`,`Portez l’attention sur vos pieds et vos jambes. Remarquez le poids, la chaleur, la fatigue. Laissez-les devenir lourds.`,`Passez aux hanches et au bassin. Remarquez simplement ce qui est là, sans juger ce que vous trouvez.`,`Posez votre attention sur votre ventre. Ce ventre a porté une vie. Laissez-le monter et descendre comme il le souhaite.`,`Remarquez votre poitrine et vos seins, là où vous tenez votre bébé. Respirez-y avec douceur.`,`Laissez les épaules s’éloigner des oreilles. Relâchez les bras et les mains, doigt après doigt.`,`Desserrez la mâchoire. Lissez le front. Laissez votre visage se reposer.`,`Sentez tout votre corps à la fois, qui respire. Vous en avez assez fait aujourd’hui.`,`Restez aussi longtemps que vous le souhaitez. Le sommeil peut venir maintenant, ou plus tard. Les deux vont bien.`]},
+  night:{t:`Calme de la tétée de nuit`,steps:[`Vous êtes éveillée pendant que le monde dort. C’est difficile, et vous le faites.`,`Laissez tomber les épaules. Expirez lentement par la bouche, comme pour faire de la buée sur une vitre.`,`Sentez le poids de votre bébé, ou la douceur sous vous. Comptez cinq respirations lentes.`,`Répétez intérieurement : ce moment va passer, et je n’y suis pas seule.`,`Quand la tétée est finie, laissez votre corps retomber dans le repos.`]},
+  return:{t:`Revenir à soi`,steps:[`Installez-vous confortablement. Prenez trois respirations lentes, plus longues à l’expiration.`,`Pensez à un moment, avant ou après la naissance, où vous vous sentiez pleinement vous-même. Où étiez-vous ?`,`Remarquez les détails : la lumière, les sons, la sensation dans votre corps. Laissez-le devenir vivant.`,`Cette femme est toujours là. Certaines parts d’elle se reposent, d’autres ont grandi.`,`Demandez-lui doucement : de quoi as-tu besoin de ma part cette semaine ?`,`Écoutez sans discuter. Les petites réponses comptent : une marche seule, de la musique, dix minutes de silence.`,`Choisissez une petite chose que vous lui offrirez dans les prochains jours.`,`Inspirez. Expirez. Revenez dans la pièce, un peu plus vous-même.`]}
+ },
+ br:{calm:{s:`Calme`,n:`Respiration apaisante`,d:`Inspirez sur 4, expirez sur 6. Apaise un esprit qui s’emballe.`},box:{s:`Carrée`,n:`Respiration carrée`,d:`Quatre temps égaux. Pour retrouver son calme avant un moment difficile.`},sleep:{s:`Sommeil`,n:`Respiration du sommeil`,d:`Inspirez sur 4, retenez sur 7, expirez sur 8. Pour se rendormir.`}},
+ quotes:[`Vous êtes bien plus qu’une mère.`,`La guérison n’est pas linéaire.`,`Vous méritez les soins que vous donnez aux autres.`,`Il n’existe pas de calendrier parfait pour se remettre.`,`Vous avez le droit de prendre du temps pour vous.`,`Le repos fait partie du travail, ce n’est pas une pause.`,`Votre corps a accompli quelque chose d’extraordinaire. Laissez-le être tendre un moment.`,`On peut aimer son bébé et regretter sa vie d’avant. Les deux sont vrais.`,`Chaque petit pas vous ramène chez vous.`],
+ affs:[`Vous êtes bien plus qu’une mère.`,`La guérison n’est pas linéaire.`,`Vous méritez les soins que vous donnez aux autres.`,`Il n’existe pas de calendrier parfait pour se remettre.`,`Vous avez le droit de prendre du temps pour vous.`,`J’ai le droit de demander de l’aide.`,`Ma valeur ne se mesure pas à tout ce que je fais.`,`J’apprends, et mon corps aussi.`],
+ moods:[`Lourde`,`Morose`,`Stable`,`Sereine`,`Lumineuse`],
+ kind:{1:`Cela fait beaucoup à porter. Vous n’avez pas à le porter seule.`,2:`Merci de nous le dire. Allez-y doucement aujourd’hui.`,3:`Stable, c’est déjà bien.`,4:`Gardez ce calme précieusement. Vous lui avez fait de la place.`,5:`Quelle belle journée. Remarquez ce qui vous a fait du bien.`},
+ w5:{stress:[`Très bas`,`Bas`,`Moyen`,`Élevé`,`Très élevé`],anxiety:[`Aucune`,`Un peu`,`Modérée`,`Forte`,`Envahissante`],sleep:[`Très haché`,`Haché`,`Irrégulier`,`Correct`,`Réparateur`],energy:[`À plat`,`Faible`,`Moyenne`,`Bonne`,`Débordante`],comfort:[`Douloureux`,`Inconfortable`,`Supportable`,`Confortable`,`Très à l’aise`],mobility:[`Très limitée`,`Limitée`,`Moyenne`,`Bonne`,`Libre`]},
+ conf:[{t:`Trois choses que j’ai bien faites aujourd’hui`,d:`Notez-les, même les plus petites. Nourrir, se reposer et demander de l’aide, tout compte.`},{t:`La bienveillance du miroir`,d:`Regardez-vous trente secondes et nommez une chose que vous appréciez chez vous, sans rapport avec l’apparence.`},{t:`Le test de l’amie`,d:`Écrivez ce que vous diriez à une amie dans votre situation. Puis relisez-le comme s’il vous était adressé.`},{t:`Avant et maintenant`,d:`Nommez une force que vous aviez avant d’être mère, et une que vous avez découverte depuis.`}],
+ prompts:{personal:[`Qu’est-ce que je veux retenir de cette journée ?`,`Qu’est-ce qui m’a fait sourire, même un instant ?`,`Qu’est-ce qui me trotte dans la tête et que je n’ai pas dit à voix haute ?`],recovery:[`Comment mon corps s’est-il senti pendant les exercices aujourd’hui ?`,`Qu’est-ce qui a été plus facile que la semaine dernière ?`,`Que dois-je dire à Camille lors de ma prochaine séance ?`],gratitude:[`Trois choses pour lesquelles je suis reconnaissante aujourd’hui`,`Quelqu’un qui a rendu ma journée plus légère`,`Quelque chose que mon corps a fait pour moi aujourd’hui`],reflection:[`De quoi avais-je besoin aujourd’hui que je n’ai pas reçu ?`,`Quand me suis-je sentie le plus moi-même cette semaine ?`,`Qu’est-ce que je porte qui ne m’appartient pas ?`,`Qu’est-ce qui rendrait demain un peu plus léger ?`]},
+ jt:{personal:`Personnel`,recovery:`Récupération`,gratitude:`Gratitude`,reflection:`Réflexion`},
+ spaces:[{n:`Le Salon`,d:`Murs bordeaux, fauteuils en velours, thé toujours prêt.`},{n:`Le Studio de mouvement`,d:`Parquet de chêne et fenêtres en arche pour le yoga et le Pilates.`},{n:`Les Salles de soin`,d:`Des pièces calmes et chaleureuses pour la physiothérapie et les massages.`},{n:`L’Atelier`,d:`Argile, fleurs et papier sur une longue table en bois.`},{n:`Le Jardin d’hiver`,d:`Pierre, plantes et lumière du jour pour le repos et la respiration.`}],
+ qs:[{q:`Comment souhaitez-vous qu’on vous appelle ?`,help:`Votre prénom suffit.`,ph:`Prénom`},{q:`Quel âge avez-vous ?`,help:`Cela nous aide à vous proposer les bons programmes.`,ph:`Âge`},{q:`Quand votre bébé est-il né ?`,help:`Nous construisons votre parcours autour de cette date, semaine après semaine.`},{q:`Comment avez-vous accouché ?`,help:`Seulement si vous souhaitez le partager. Cela aide votre équipe soignante à se préparer.`},{q:`Comment se sent votre corps en ce moment ?`,help:`Il n’y a pas de bonne réponse.`},{q:`Et sur le plan émotionnel, comment vous sentez-vous ?`,help:`Choisissez tout ce qui vous semble vrai aujourd’hui.`},{q:`Comment est votre énergie ces jours-ci ?`},{q:`Comment est votre sommeil ?`,help:`Les nuits hachées sont normales. Cela nous aide simplement à adapter le rythme de votre programme.`},{q:`Ressentez-vous un inconfort dans votre corps ?`,help:`Facultatif et confidentiel. Partagé uniquement avec votre équipe soignante.`},{q:`Que souhaitez-vous ressentir à nouveau ?`,help:`Choisissez jusqu’à quatre réponses. Nous construirons autour d’elles.`},{q:`Qu’aimez-vous faire ?`,help:`Nous vous suggérerons des séances qui pourraient vous plaire.`},{q:`Qui vous accompagne déjà ?`,help:`Pour que nous puissions travailler avec eux.`}],
+ qlab:{name:`Prénom`,age:`Âge`,birth:`Date de naissance du bébé`,birthType:`Type d’accouchement`,bodyNow:`État physique`,emotions:`État émotionnel`,energy:`Énergie`,sleep:`Sommeil`,discomforts:`Inconforts physiques`,goals:`Objectifs personnels`,activities:`Activités préférées`,support:`Accompagnement existant`},
+ gm:{'At home in my body':`Pratique posture et mobilité`,'A strong core and pelvic floor':`Pratique du périnée`,'Rested':`Pratiques de repos : respiration ou méditation`,'Calm and steady':`Pratiques pour l’esprit`,'Like myself again':`Pages de journal`,'Confident moving and exercising':`Pratique de mobilité`,'Connected to other mothers':`Cercles ou séances en groupe`,'Creative':`Temps créatif`},
+ wg:[`Pratique du périnée`,`Posture ou mobilité`,`Respiration`,`Une marche de dix minutes`,`Une note dans votre journal de récupération`]
+};
+const ENC={};
+function snapEN(){
+ ENC.pros=PROS.map(p=>({role:p.role,focus:p.focus,langs:p.langs,bio:p.bio}));
+ ENC.svcs=SVCS.map(s=>({n:s.n,d:s.d,l:s.l,fmt:s.fmt}));
+ ENC.mods=MODS.map(m=>({n:m.n,d:m.d,ex:m.ex.map(e=>({t:e.t,steps:e.steps.slice(),note:e.note}))}));
+ ENC.meds=MEDS.map(m=>({t:m.t,steps:m.steps.map(x=>x[1])}));
+ ENC.br=BREATHS.map(b=>({s:b.s,n:b.n,d:b.d}));
+ ENC.quotes=QUOTES.slice();ENC.affs=AFFS.slice();ENC.moods=MOODS.map(m=>m.n);ENC.kind={...KIND};
+ ENC.w5=Object.fromEntries(Object.entries(W5).map(([k,v])=>[k,v.slice()]));
+ ENC.conf=CONF.map(c=>({...c}));ENC.prompts=Object.fromEntries(Object.entries(PROMPTS).map(([k,v])=>[k,v.slice()]));
+ ENC.jt={...JTYPES};ENC.spaces=SPACES.map(s=>({n:s.n,d:s.d}));ENC.qs=QS.map(q=>({q:q.q,help:q.help,ph:q.ph}));ENC.qlab={...QLAB};
+ ENC.gm=Object.fromEntries(Object.entries(GOALMAP).map(([k,v])=>[k,v.t]));ENC.wg=WEEKGOALS.map(g=>g.t);
+}
+function applyLang(){
+ const fr=LANG==='fr';
+ PROS.forEach((p,i)=>Object.assign(p,fr?FRC.pros[p.id]:ENC.pros[i]));
+ SVCS.forEach((s,i)=>Object.assign(s,fr?FRC.svcs[s.id]:ENC.svcs[i]));
+ MODS.forEach((m,i)=>{const o=fr?FRC.mods[m.id]:ENC.mods[i];m.n=o.n;m.d=o.d;m.ex.forEach((e,j)=>Object.assign(e,{t:o.ex[j].t,steps:o.ex[j].steps.slice(),note:o.ex[j].note}))});
+ MODS.forEach(m=>m.ex.forEach(e=>{if(EX[e.id])Object.assign(EX[e.id],{t:e.t,steps:e.steps,note:e.note})}));
+ MEDS.forEach((m,i)=>{const o=fr?FRC.meds[m.id]:ENC.meds[i];m.t=o.t;m.steps.forEach((st,j)=>{st[1]=o.steps[j]})});
+ BREATHS.forEach((b,i)=>Object.assign(b,fr?FRC.br[b.id]:ENC.br[i]));
+ QUOTES.splice(0,QUOTES.length,...(fr?FRC.quotes:ENC.quotes));AFFS.splice(0,AFFS.length,...(fr?FRC.affs:ENC.affs));
+ MOODS.forEach((m,i)=>{m.n=(fr?FRC.moods:ENC.moods)[i]});Object.assign(KIND,fr?FRC.kind:ENC.kind);
+ Object.keys(W5).forEach(k=>{W5[k]=(fr?FRC.w5:ENC.w5)[k].slice()});
+ CONF.forEach((c,i)=>Object.assign(c,(fr?FRC.conf:ENC.conf)[i]));
+ Object.keys(PROMPTS).forEach(k=>{PROMPTS[k]=(fr?FRC.prompts:ENC.prompts)[k].slice()});
+ Object.assign(JTYPES,fr?FRC.jt:ENC.jt);SPACES.forEach((s,i)=>Object.assign(s,(fr?FRC.spaces:ENC.spaces)[i]));
+ QS.forEach((q,i)=>{const o=(fr?FRC.qs:ENC.qs)[i];q.q=o.q;q.help=o.help;q.ph=o.ph});Object.assign(QLAB,fr?FRC.qlab:ENC.qlab);
+ Object.keys(GOALMAP).forEach(k=>{GOALMAP[k].t=(fr?FRC.gm:ENC.gm)[k]});WEEKGOALS.forEach((g,i)=>{g.t=(fr?FRC.wg:ENC.wg)[i]});
+ try{document.documentElement.lang=LANG}catch(e){}
+}
+/* ---------- interface strings: filled from the English interface ---------- */
+const DICT={
+'(optional)':`(facultatif)`,'(optional, private)':`(facultatif, privé)`,'(private)':`(privé)`,
+'1 week':`1 semaine`,'1 month':`1 mois`,'3 months':`3 mois`,'6 months':`6 mois`,
+'A few lines, just for you.':`Quelques lignes, rien que pour vous.`,
+'A gentle evening prompt':`Un doux rappel le soir`,
+'A house for mothers in Geneva. Velvet, stone, wood and daylight, and people who take their time with you.':`Une maison pour les mères, à Genève. Du velours, de la pierre, du bois et la lumière du jour, et des personnes qui prennent le temps.`,
+'A postpartum wellness clinic in Geneva, and the app that stays with you between visits: your body, your mind, your programme and your care team, in one quiet place.':`Une clinique du bien-être post-partum à Genève, et l’application qui vous accompagne entre deux visites : votre corps, votre esprit, votre programme et votre équipe soignante, réunis dans un lieu calme.`,
+'A quiet place for how you really feel.':`Un endroit calme pour ce que vous ressentez vraiment.`,
+'A short note on Home and in My Mind':`Un petit mot sur l’accueil et dans Mon esprit`,
+'A strong core and pelvic floor':`Une sangle abdominale et un périnée solides`,
+'A wellbeing activity. It complements medical care and never replaces it. Prices are indicative.':`Une activité de bien-être. Elle complète les soins médicaux et ne les remplace jamais. Prix indicatifs.`,
+'Medical care delivered by licensed health professionals. Prices are indicative.':`Soins médicaux assurés par des professionnelles de santé diplômées. Prix indicatifs.`,
+'Abdominal separation':`Diastasis abdominal`,'Activity':`Activité`,'Add a photo':`Ajouter une photo`,'Add my first check-in':`Ajouter mon premier relevé`,"Add today's check-in":`Ajouter le relevé du jour`,
+'Affirmations':`Affirmations`,'Age':`Âge`,'Age in years':`Âge en années`,'All':`Tout`,'All appointments':`Tous les rendez-vous`,
+'Almavia Clinic, Geneva':`Clinique Almavia, Genève`,
+'Almavia never decides on its own whether you are medically ready for an activity: your care team does. If something hurts, or you notice bleeding, heaviness or leaking that worries you, pause and contact them.':`Almavia ne décide jamais seule si vous êtes médicalement prête pour une activité : c’est votre équipe soignante qui le fait. Si quelque chose vous fait mal, ou si vous remarquez des saignements, une lourdeur ou des fuites qui vous inquiètent, faites une pause et contactez-la.`,
+'Ambulance, free of charge, in Switzerland':`Ambulance, appel gratuit en Suisse`,
+'An evening circle about you, not the baby':`Un cercle du soir consacré à vous, pas au bébé`,
+'An illustration drawn from your own measurements, not a medical scan. Tap a point to update it.':`Une illustration dessinée à partir de vos mesures, pas un examen médical. Touchez un point pour le mettre à jour.`,
+'Anonymous listening by phone':`Écoute anonyme par téléphone`,'Anxiety':`Anxiété`,'Anxious':`Anxieuse`,'Anything you would like them to know':`Ce que vous aimeriez lui dire`,
+'Appointment reminders':`Rappels de rendez-vous`,'Arm':`Bras`,'Art':`Art`,'Assisted birth':`Accouchement assisté`,'At Almavia':`Chez Almavia`,'At home in my body':`Bien dans mon corps`,
+'Back':`Retour`,'Back to Home':`Retour à l’accueil`,
+'Because mothers deserve to be held, too.':`Parce que les mères méritent, elles aussi, d’être portées.`,
+'Begin':`Commencer`,'Birth date':`Date de naissance`,'Book a Session':`Réserver une séance`,'Book a consultation':`Réserver une consultation`,'Book a session':`Réserver une séance`,'Book again':`Réserver à nouveau`,'Book my first assessment':`Réserver mon premier bilan`,'Book this session':`Réserver cette séance`,
+'Breast discomfort':`Inconfort aux seins`,'Breathe':`Respirer`,'Bust':`Poitrine`,'Calm':`Calme`,'Calm and steady':`Calme et stable`,
+'Cancel':`Annuler`,'Cancel rescheduling':`Annuler le changement`,'Cancel session':`Annuler la séance`,'Cancel this session?':`Annuler cette séance ?`,
+'Care and experiences':`Soins et expériences`,'Care, movement, workshops and circles':`Soins, mouvement, ateliers et cercles`,'Change':`Modifier`,'Change my goals':`Modifier mes objectifs`,
+'Changes are information, not grades. A smaller number is never, on its own, a sign of success.':`Les changements sont des informations, pas des notes. Un chiffre plus petit n’est jamais, à lui seul, un signe de réussite.`,
+'Check in now':`Faire mon relevé`,'Choose a photo':`Choisir une photo`,
+'Choose a question and write freely for five minutes. There are no wrong answers.':`Choisissez une question et écrivez librement pendant cinq minutes. Il n’y a pas de mauvaise réponse.`,
+'Choose an activity':`Choisir une activité`,'Choose an activity, a person, a date and a time.':`Choisissez une activité, une personne, une date et un horaire.`,
+'Clinic':`Clinique`,'Close':`Fermer`,'Comfort':`Confort`,'Coming up':`À venir`,'Compare':`Comparer`,'Comparison period':`Période de comparaison`,
+'Confident moving and exercising':`En confiance pour bouger et faire du sport`,'Confirm booking':`Confirmer la réservation`,'Confirm new time':`Confirmer le nouvel horaire`,
+'Connected to other mothers':`Entourée d’autres mères`,'Continue':`Continuer`,'Create my account':`Créer mon compte`,'Creative':`Créative`,
+'Daily check-in':`Point du jour`,'Daily check-in reminder':`Rappel du point du jour`,'Date':`Date`,'Delete entry':`Supprimer la page`,'Delete my data from this device':`Supprimer mes données de cet appareil`,
+'Delivered by licensed health professionals. Ask us about insurance reimbursement.':`Assurés par des professionnelles de santé diplômées. Renseignez-vous auprès de nous sur le remboursement par l’assurance.`,
+'Demo account: appointments and history are sample content.':`Compte de démonstration : les rendez-vous et l’historique sont des exemples.`,
+'Demo account: programme and notes from the care team are sample content.':`Compte de démonstration : le programme et les notes de l’équipe sont des exemples.`,
+'Dots mark days with free times. The clinic is closed on Sundays.':`Les points indiquent les jours avec des disponibilités. La clinique est fermée le dimanche.`,
+'Doula':`Doula`,'Duration':`Durée`,'Each check-in colours one day. Patterns appear after a week or two.':`Chaque relevé colore une journée. Des tendances apparaissent au bout d’une ou deux semaines.`,
+'Edit':`Modifier`,'Edit entry':`Modifier la page`,'Emotional support':`Soutien émotionnel`,'Energy':`Énergie`,'Enter Almavia':`Entrer dans Almavia`,
+'European emergency number':`Numéro d’urgence européen`,'Even weight on both feet':`Poids réparti sur les deux pieds`,'Explore the demo':`Découvrir la démo`,
+"Feeling low, anxious or not like yourself after birth is common, and it can be treated. You don't need to wait until it feels serious to ask for help.":`Se sentir déprimée, anxieuse ou pas soi-même après une naissance est fréquent, et cela se soigne. Vous n’avez pas besoin d’attendre que ce soit grave pour demander de l’aide.`,
+'Finish':`Terminer`,'Five measurements and a few notes, about three minutes. It is an illustration, never a medical scan.':`Cinq mesures et quelques notes, environ trois minutes. C’est une illustration, jamais un examen médical.`,
+'Flowers':`Fleurs`,'Focus':`Spécialités`,'For anything that is on your mind':`Pour tout ce qui vous préoccupe`,'For example: easier after the towel stretch':`Par exemple : plus facile après l’étirement sur la serviette`,
+'For today':`Pour aujourd’hui`,'For your attention':`À noter`,'Format':`Format`,'Français or English':`Français ou anglais`,'From your care team':`De votre équipe soignante`,
+'Front':`Face`,'Front desk':`Accueil`,'GP':`Médecin généraliste`,'Geneva':`Genève`,
+'Gentle starter practices. Your physiotherapist will adapt your programme at your first visit.':`Des pratiques douces pour commencer. Votre physiothérapeute adaptera votre programme lors de votre première visite.`,
+'Get Started':`Commencer`,'Getting stronger':`De plus en plus forte`,'Grateful':`Reconnaissante`,'Gratitude':`Gratitude`,'Gratitude journal':`Journal de gratitude`,'Guided meditations':`Méditations guidées`,'Gynaecologist':`Gynécologue`,'Headaches':`Maux de tête`,
+'Heaviness, leaking, comfort, anything you notice':`Lourdeur, fuites, confort, tout ce que vous remarquez`,'Hide':`Masquer`,'Hips':`Hanches`,'History':`Historique`,'Home':`Accueil`,'Home practice':`Pratique à la maison`,'Hopeful':`Pleine d’espoir`,
+'How do you feel?':`Comment vous sentez-vous ?`,'How does your body feel today?':`Comment se sent votre corps aujourd’hui ?`,'How it feels':`Ressenti`,'How you feel':`Votre ressenti`,'How you feel today':`Votre ressenti du jour`,
+'If you have thoughts of harming yourself or your baby, call 144 now or go to the nearest emergency department.':`Si vous avez des pensées de vous faire du mal ou de faire du mal à votre bébé, appelez le 144 maintenant ou rendez-vous aux urgences les plus proches.`,
+'If you need help now':`Si vous avez besoin d’aide maintenant`,
+'Illustrated front silhouette drawn from your measurements':`Silhouette de face illustrée à partir de vos mesures`,'Illustrated profile silhouette drawn from your measurements':`Silhouette de profil illustrée à partir de vos mesures`,
+'In this prototype, an account is saved on the device where it was created. Create yours in two minutes, or explore the demo account.':`Dans ce prototype, un compte est enregistré sur l’appareil où il a été créé. Créez le vôtre en deux minutes, ou découvrez le compte de démonstration.`,
+'In this prototype, everything you enter stays in this browser, on this device.':`Dans ce prototype, tout ce que vous saisissez reste dans ce navigateur, sur cet appareil.`,
+'Indicative price':`Prix indicatif`,'Inside the clinic':`Dans la clinique`,'Interactive prototype. Team, prices and history are sample content.':`Prototype interactif. L’équipe, les prix et l’historique sont des exemples.`,
+'Inès Fontaine, our perinatal psychologist, sees mothers at the clinic or online.':`Inès Fontaine, notre psychologue périnatale, reçoit les mères à la clinique ou en ligne.`,
+'Irritable':`Irritable`,'Journal':`Journal`,'Joyful':`Joyeuse`,'Keep it':`La garder`,'Kind messages':`Messages bienveillants`,'Language':`Langue`,'Languages':`Langues`,'Last 14 days.':`14 derniers jours.`,
+'Leaking':`Fuites urinaires`,'Leaning to one side when carrying':`Penchée d’un côté en portant`,
+'Leave a measurement blank to keep your last value. Measure at the same time of day if you can.':`Laissez une mesure vide pour garder la dernière valeur. Mesurez-vous si possible à la même heure.`,
+'Like myself again':`De nouveau moi-même`,'Log today':`Noter aujourd’hui`,'Lonely':`Seule`,'Low':`Abattue`,'Lower back pain':`Douleurs du bas du dos`,
+'Main':`Principal`,'Mark read':`Tout lire`,'Massage':`Massage`,'Measure':`Mesure`,'Medical care':`Soins médicaux`,'Medical care.':`Soins médicaux.`,'Medical emergency':`Urgence médicale`,'Meditation':`Méditation`,
+'Meet and message your specialists':`Découvrez et écrivez à vos spécialistes`,'Meet other mothers, with our midwife':`Rencontrer d’autres mères, avec notre sage-femme`,'Message':`Message`,'Message reception':`Écrire à l’accueil`,'Message your care team':`Écrire à votre équipe soignante`,
+'Midwife':`Sage-femme`,'Mind':`Esprit`,'Mobility':`Mobilité`,'Mon to Sat':`Lun. au sam.`,
+'Monday to Friday 8:00 to 19:00, Saturday 9:00 to 13:00.':`Du lundi au vendredi de 8 h à 19 h, le samedi de 9 h à 13 h.`,
+'Mood':`Humeur`,'Mostly comfortable':`Plutôt à l’aise`,'Mother & Baby Circles':`Cercles mère-bébé`,'My Body':`Mon corps`,'My Care Team':`Mon équipe soignante`,'My Mind':`Mon esprit`,'My Recovery':`Ma récupération`,'My appointments':`Mes rendez-vous`,
+'Neck tense':`Nuque tendue`,'Need a starting point?':`Besoin d’un point de départ ?`,'New booking':`Nouvelle réservation`,'New entry':`Nouvelle page`,'Next affirmation':`Affirmation suivante`,'Next month':`Mois suivant`,
+'Next: a two-minute check-in, then book your first assessment at the clinic.':`Prochaine étape : un point de deux minutes, puis la réservation de votre premier bilan à la clinique.`,
+'No account on this device':`Aucun compte sur cet appareil`,'No check-in that day.':`Pas de relevé ce jour-là.`,'No entry':`Rien de noté`,
+'No sessions booked yet. A first assessment with our physiotherapist is a good place to start.':`Aucune séance réservée pour l’instant. Un premier bilan avec notre physiothérapeute est un bon point de départ.`,
+'Nobody yet':`Personne pour l’instant`,'None of these':`Rien de tout cela`,'Note for your practitioner':`Note pour votre praticienne`,
+'Notes about how practice feels help your physiotherapist adjust.':`Noter votre ressenti aide votre physiothérapeute à ajuster le programme.`,
+'Notes from your physiotherapist, midwife or dietitian will appear here after your first sessions.':`Les notes de votre physiothérapeute, de votre sage-femme ou de votre diététicienne apparaîtront ici après vos premières séances.`,
+'Notice how your body is changing, without judgement and without pressure.':`Observez comment votre corps change, sans jugement et sans pression.`,
+'Notifications':`Notifications`,'Now':`Maintenant`,'Numb':`Vide`,'Open':`Ouverture`,'Open journal':`Ouvrir le journal`,'Optional':`Facultatif`,
+'Optional. Photos stay on this device and are blurred until you choose to show them.':`Facultatif. Les photos restent sur cet appareil et sont floutées jusqu’à ce que vous choisissiez de les afficher.`,
+'Over time':`Dans le temps`,'Overwhelmed':`Débordée`,'Pain during sex':`Douleurs pendant les rapports`,'Past':`Passés`,'Pause':`Pause`,'Pelvic floor notes':`Notes sur le périnée`,'Pelvic heaviness':`Lourdeur pelvienne`,'People you see':`Les personnes que vous voyez`,
+'Perinatal psychologist, in person or online':`Psychologue périnatale, sur place ou en ligne`,'Photo':`Photo`,'Physical comfort':`Confort physique`,'Physiotherapist':`Physiothérapeute`,'Pilates':`Pilates`,'Planned caesarean':`Césarienne programmée`,'Play':`Lecture`,
+'Posture':`Posture`,'Posture notes':`Notes sur la posture`,'Posture today':`Posture du jour`,'Pottery':`Poterie`,'Practices':`Pratiques`,'Prefer not to say':`Je préfère ne pas répondre`,'Preferences':`Préférences`,'Previous affirmation':`Affirmation précédente`,'Previous month':`Mois précédent`,'Price':`Prix`,
+'Prices are indicative, in Swiss francs. Team, spaces and prices are sample content.':`Prix indicatifs, en francs suisses. L’équipe, les espaces et les prix sont des exemples.`,
+'Private':`Privé`,'Private photos':`Photos privées`,'Private. Only you can read it.':`Privé. Vous seule pouvez le lire.`,'Profile':`Profil`,'Programme':`Programme`,
+'Prototype: messages stay on this device and are not sent to anyone.':`Prototype : les messages restent sur cet appareil et ne sont envoyés à personne.`,
+'Psychologist':`Psychologue`,'QR code that opens this app':`QR code qui ouvre cette application`,'Read each step aloud':`Lire chaque étape à voix haute`,
+'Read each step slowly and let it guide you. The text changes on its own.':`Lisez chaque étape lentement et laissez-vous guider. Le texte change tout seul.`,
+'Turn on the speaker to hear each step read aloud.':`Activez le haut-parleur pour entendre chaque étape lue à voix haute.`,
+'Reading':`Lecture`,'Ready when you are':`Quand vous êtes prête`,'Reception':`Accueil`,'Recovery':`Récupération`,'Recovery journal':`Journal de récupération`,'Reflection prompts':`Questions de réflexion`,
+'Reminder':`Rappel`,'Reminder on':`Rappel activé`,'Reschedule':`Déplacer`,'Reset sample data':`Réinitialiser la démo`,'Rested':`Reposée`,'Save':`Enregistrer`,'Save check-in':`Enregistrer le point`,'Update check-in':`Mettre à jour le point`,'Save entry':`Enregistrer la page`,
+'Scan with your phone camera to open Almavia there.':`Scannez avec l’appareil photo de votre téléphone pour y ouvrir Almavia.`,
+'Scar sensitivity':`Cicatrice sensible`,'See my appointments':`Voir mes rendez-vous`,'Self-confidence':`Confiance en soi`,'Self-confidence exercises':`Exercices de confiance en soi`,'Send a message':`Envoyer un message`,'Send message':`Envoyer le message`,
+'Sensations and changes':`Sensations et changements`,'Session history':`Historique des séances`,'Shoulders rounded':`Épaules enroulées`,'Show note':`Afficher la note`,'Show':`Afficher`,'Sign In':`Se connecter`,'Sign out':`Se déconnecter`,'Silhouette view':`Vue de la silhouette`,
+'Skip this question':`Passer cette question`,'Sleep':`Sommeil`,'Sleep last night':`Sommeil de la nuit`,
+'Small exercises to remember who you are. Choose one for today.':`De petits exercices pour vous rappeler qui vous êtes. Choisissez-en un pour aujourd’hui.`,
+'Sore and tender':`Douloureux et sensible`,'Specialists who know your story, so you never have to start from the beginning.':`Des spécialistes qui connaissent votre histoire, pour ne jamais devoir tout recommencer.`,
+'Standing taller':`Plus droite`,'Start again':`Recommencer`,'Start the meditation':`Lancer la méditation`,'Still healing':`Encore en guérison`,
+'Stop if anything hurts or feels wrong, and tell your care team. Progress is never measured by pushing through pain.':`Arrêtez-vous si quelque chose fait mal ou vous semble anormal, et parlez-en à votre équipe soignante. Le progrès ne se mesure jamais à la douleur supportée.`,
+'Stress':`Stress`,'Summary':`Récapitulatif`,'Talk to Inès Fontaine':`Parler à Inès Fontaine`,'Talk to someone':`Parler à quelqu’un`,'Talking in a group':`Parler en groupe`,'Tap a day to see what you noted.':`Touchez un jour pour voir ce que vous avez noté.`,
+'Team':`Équipe`,'Team members, hours and phone number are sample content.':`Les membres de l’équipe, les horaires et le téléphone sont des exemples.`,'Tender':`Attendrie`,
+'The Almavia Clinic':`La Clinique Almavia`,'The day before each session':`La veille de chaque séance`,'The day before, in your notifications':`La veille, dans vos notifications`,'The journey back to yourself.':`Le chemin du retour vers soi.`,'The rest of the team':`Le reste de l’équipe`,
+'These activities complement medical care and never replace it.':`Ces activités complètent les soins médicaux et ne les remplacent jamais.`,'Thigh':`Cuisse`,
+'This space is about understanding your body, not about weight or appearance.':`Cet espace sert à comprendre votre corps, pas à parler de poids ou d’apparence.`,
+'This week':`Cette semaine`,"This week's goals":`Les objectifs de la semaine`,'Tired':`Fatiguée`,"Today's check-in":`Le point du jour`,"Today's note from Almavia":`Le mot du jour d’Almavia`,'Unplanned caesarean':`Césarienne non programmée`,'Up and down':`En dents de scie`,'Upcoming':`À venir`,
+'Upper back tight':`Haut du dos tendu`,'Usual anxiety':`Anxiété habituelle`,'Usual energy':`Énergie habituelle`,'Usual sleep':`Sommeil habituel`,'Usual stress':`Stress habituel`,'Vaginal birth':`Accouchement par voie basse`,
+'Waist':`Taille`,'Walking in nature':`Marcher dans la nature`,'Watercolour portrait of a woman with closed eyes, resting':`Portrait à l’aquarelle d’une femme qui se repose, les yeux fermés`,
+'Wellbeing':`Bien-être`,'Wellbeing and community':`Bien-être et communauté`,'Wellbeing and community.':`Bien-être et communauté.`,'When':`Quand`,'Where':`Où`,'Which words fit?':`Quels mots vous correspondent ?`,'With':`Avec`,
+"Women's Discussion Groups":`Groupes de parole entre femmes`,'Works from any phone':`Fonctionne depuis n’importe quel téléphone`,'Wrist or hand pain':`Douleurs aux poignets ou aux mains`,'Write':`Écrire`,'Write a message':`Écrire un message`,'Write in your journal':`Écrire dans votre journal`,'Write it in your journal':`L’écrire dans votre journal`,
+'Yoga':`Yoga`,'You can book again at any time.':`Vous pouvez réserver à nouveau à tout moment.`,'You can change your answers at any time.':`Vous pouvez modifier vos réponses à tout moment.`,"You're booked":`C’est réservé`,
+'Your answers':`Vos réponses`,'Your care team':`Votre équipe soignante`,'Your clinic sessions and home practices will be listed here.':`Vos séances à la clinique et vos pratiques à la maison apparaîtront ici.`,'Your data':`Vos données`,
+'Your first check-in draws your silhouette.':`Votre premier relevé dessine votre silhouette.`,'Your journal':`Votre journal`,'Your last four weeks':`Vos quatre dernières semaines`,'Your profile':`Votre profil`,'Your programme':`Votre programme`,
+'Your programme, set and adjusted by your care team. Your pace, always.':`Votre programme, défini et ajusté par votre équipe soignante. À votre rythme, toujours.`,
+'Your recovery, your pace.':`Votre récupération, à votre rythme.`,'Your words':`Vos mots`,'practices this week':`pratiques cette semaine`,'years':`ans`,'cm':`cm`,
+'Not noted':`Non noté`,'Saved today':`Enregistré aujourd’hui`,'No notes':`Aucune note`,'No data':`Pas de données`,'Profile':`Profil`,
+'Nothing noted yet. Notes stay private unless you choose to share them with Camille.':`Rien de noté pour l’instant. Les notes restent privées, sauf si vous choisissez de les partager avec Camille.`,
+'Add a second check-in to compare.':`Ajoutez un deuxième relevé pour comparer.`,
+'It sounds like a heavy few days':`Ces derniers jours semblent lourds`,
+"You don't have to wait until it feels serious to talk to someone. Inès can see you this week.":`Vous n’avez pas besoin d’attendre que ce soit grave pour parler à quelqu’un. Inès peut vous recevoir cette semaine.`,
+'Urgent help numbers':`Numéros d’aide urgente`,'See support and ways to talk':`Voir le soutien et les façons d’en parler`,'Add more in My Mind':`Compléter dans Mon esprit`,
+'Choose what you would like to feel again, and we will track it here.':`Choisissez ce que vous aimeriez ressentir à nouveau, et nous le suivrons ici.`,'Choose my goals':`Choisir mes objectifs`,
+'No times left that day. Try another date.':`Plus aucun horaire ce jour-là. Essayez une autre date.`,
+'Nothing booked. Your next session will appear here and on your Home screen.':`Rien de réservé. Votre prochaine séance apparaîtra ici et sur votre accueil.`,
+'No entries here yet.':`Aucune page ici pour l’instant.`,'You are all caught up.':`Vous êtes à jour.`,'Not answered':`Sans réponse`,
+'Cancelled':`Annulée`,'Attended':`Effectuée`,'Medical care, delivered by licensed health professionals.':`Soins médicaux, assurés par des professionnelles de santé diplômées.`,
+'Lovely. Marked as done.':`Très bien. C’est noté.`,'Check-in saved':`Point enregistré`,'Choose how you feel first':`Choisissez d’abord comment vous vous sentez`,'Saved':`Enregistré`,'Photo added':`Photo ajoutée`,'That photo could not be read':`Cette photo n’a pas pu être lue`,
+'Add all five measurements for your first check-in':`Ajoutez les cinq mesures pour votre premier relevé`,'Session cancelled':`Séance annulée`,'Saved to your journal':`Enregistré dans votre journal`,'Write a few words first':`Écrivez d’abord quelques mots`,'Entry deleted':`Page supprimée`,
+'Your answers are updated':`Vos réponses sont mises à jour`,'Sample data restored':`Démo réinitialisée`,'Your data was deleted from this device':`Vos données ont été supprimées de cet appareil`,'Meditation complete':`Méditation terminée`,'Added to your week':`Ajouté à votre semaine`,
+'Save my answers':`Enregistrer mes réponses`,'Next question':`Question suivante`,'Previous':`Précédent`,'Next':`Suivant`,'Edit answers':`Modifier les réponses`,
+'Language selection':`Choix de la langue`,'Main':`Principal`,'Breathe in':`Inspirez`,'Breathe out':`Expirez`,'Hold':`Retenez`,'Follow the circle':`Suivez le cercle`,'Stop':`Arrêter`,'Well done':`Bravo`,'Begin again':`Recommencer`,
+'About Almavia':`À propos d’Almavia`,'Daily check-in':`Point du jour`,'Language':`Langue`,'Start':`Démarrer`
+};
+const RX=[
+ [/^(\d+) of (\d+)$/,'$1 sur $2'],
+ [/^(\d+) years$/,'$1 ans'],
+ [/^Update check-in$/,'Mettre à jour le point']
+];
+function trText(s){
+ if(LANG!=='fr'||!s)return s;const k=s.trim();if(!k)return s;
+ let r=DICT[k];if(r===undefined){for(const [re,rp] of RX){if(re.test(k)){r=k.replace(re,rp);break}}}
+ return r===undefined?s:s.replace(k,r);
+}
+function translate(root){
+ if(LANG!=='fr'||!root)return;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];let n;while((n=w.nextNode()))ns.push(n);
+ for(const x of ns){const p=x.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName))continue;const t=x.nodeValue;if(/[A-Za-z]/.test(t)){const r=trText(t);if(r!==t)x.nodeValue=r}}
+ root.querySelectorAll('[aria-label],[placeholder]').forEach(e=>{['aria-label','placeholder'].forEach(a=>{const v=e.getAttribute(a);if(v){const r=trText(v);if(r!==v)e.setAttribute(a,r)}})});
+}
+snapEN();applyLang();
 
 /* ---------- state ---------- */
 let S=null;
 const UI={bodyView:'front',cmp:'1m',metric:'waist',showPh:false,showPel:false,mindR:14,svcF:'all',bkTab:'new',bk:null,jf:'all',ob:null,obEdit:false,draft:null,jd:null,med:null,br:'calm'};
 let cur={v:'welcome',p:{}};const hist=[];let OBS=[];let TIMERS=[];let TTS=null;
 const TABS=['home','body','recovery','mind','clinic'];
-const KEY='almavia.v1';
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const load=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||'null');return o&&o.v===1&&o.profile?o:null}catch(e){return null}};
+const KEY='almavia.v1',DKEY='almavia.demo.v1',LKEY='almavia.last';
+const save=()=>{if(!S)return;try{localStorage.setItem(S.demo?DKEY:KEY,JSON.stringify(S));localStorage.setItem(LKEY,S.signed?(S.demo?'demo':'main'):'')}catch(e){}};
+const load=(k=KEY)=>{try{const o=JSON.parse(localStorage.getItem(k)||'null');return o&&o.v===1&&o.profile?o:null}catch(e){return null}};
 const todayK=()=>ymd(T0());
 const since=()=>Math.max(0,dayDiff(pd(S.profile.birth),T0()));
 const weekNo=()=>Math.floor(since()/7)+1;
 const doy=()=>{const t=T0();return dayDiff(new Date(t.getFullYear(),0,1),t)};
 const nowHM=()=>{const n=new Date();return`${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}`};
-const relDay=ds=>{const n=dayDiff(T0(),pd(ds));return n===0?'Today':n===1?'Tomorrow':n===-1?'Yesterday':dfmt(pd(ds))};
+const relDay=ds=>{const n=dayDiff(T0(),pd(ds));return n===0?L('Today','Aujourd’hui'):n===1?L('Tomorrow','Demain'):n===-1?L('Yesterday','Hier'):dfmt(pd(ds))};
 const trunc=(s,n)=>{s=String(s||'').replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n-1).trimEnd()+'…':s};
 const first=n=>String(n||'').split(' ')[0];
 function phase(w){
- if(w<=6)return['The first weeks','Rest, closeness and gentle healing.'];
- if(w<=12)return['Gentle rebuilding','Breath, posture and the pelvic floor, step by step.'];
- if(w<=26)return['Finding your rhythm','Strength returns slowly. So does time for you.'];
- if(w<=52)return['Coming back to yourself','Movement, creativity and your own identity.'];
- return['Your new chapter','Care continues for as long as you need it.'];
+ if(w<=6)return[L('The first weeks','Les premières semaines'),L('Rest, closeness and gentle healing.','Repos, proximité et guérison en douceur.')];
+ if(w<=12)return[L('Gentle rebuilding','Reconstruction en douceur'),L('Breath, posture and the pelvic floor, step by step.','Respiration, posture et périnée, pas à pas.')];
+ if(w<=26)return[L('Finding your rhythm','Trouver votre rythme'),L('Strength returns slowly. So does time for you.','La force revient doucement. Le temps pour vous aussi.')];
+ if(w<=52)return[L('Coming back to yourself','Revenir à soi'),L('Movement, creativity and your own identity.','Le mouvement, la créativité et votre propre identité.')];
+ return[L('Your new chapter','Un nouveau chapitre'),L('Care continues for as long as you need it.','L’accompagnement continue aussi longtemps qu’il le faut.')];
 }
-function sinceTxt(){const d=since();if(d<31)return`${plural(d,'day')} since birth`;return`${plural(Math.floor(d/30.44),'month')} since birth`}
+function sinceTxt(){const d=since();const x=d<31?plural(d,'day'):plural(Math.floor(d/30.44),'month');return L(`${x} since birth`,`${x} depuis la naissance`)}
 const wkStart=()=>{const t=T0();return addD(t,-((t.getDay()+6)%7))};
 const weekLog=()=>{const a=ymd(wkStart()),b=ymd(addD(wkStart(),6));return S.log.filter(l=>l.d>=a&&l.d<=b)};
 const doneToday=x=>S.log.some(l=>l.d===todayK()&&l.x===x);
@@ -812,7 +1096,7 @@ function upcoming(){const td=todayK(),hm=nowHM();return S.bookings.filter(b=>b.s
 function pastB(){const up=new Set(upcoming().map(b=>b.id));return S.bookings.filter(b=>!up.has(b.id)).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time))}
 function allNotifs(){
  const t=T0(),dyn=[];
- if(S.prefs.remind)upcoming().filter(b=>b.remind&&dayDiff(t,pd(b.date))<=1).forEach(b=>dyn.push({id:'r-'+b.id+b.date+b.time,t:`${dayDiff(t,pd(b.date))===0?'Today':'Tomorrow'}: ${SVC[b.svc].n}`,d:`${b.time} with ${PRO[b.pro].name} at the clinic.`,at:todayK(),go:'book'}));
+ if(S.prefs.remind)upcoming().filter(b=>b.remind&&dayDiff(t,pd(b.date))<=1).forEach(b=>dyn.push({id:'r-'+b.id+b.date+b.time,t:`${dayDiff(t,pd(b.date))===0?L('Today','Aujourd’hui'):L('Tomorrow','Demain')}${L(': ','\u00a0: ')}${SVC[b.svc].n}`,d:L(`${b.time} with ${PRO[b.pro].name} at the clinic.`,`${b.time} avec ${PRO[b.pro].name} à la clinique.`),at:todayK(),go:'book'}));
  return[...dyn,...S.notifs.filter(n=>n.id!=='n3'||S.prefs.checkin)].sort((a,b)=>b.at.localeCompare(a.at));
 }
 const moodDot=(m,sz)=>`<svg viewBox="0 0 100 100" aria-hidden="true"${sz?` style="width:${sz}px;height:${sz}px"`:''}><path d="${blobPath(m.v*13,50,50,40,.14,7)}" fill="${m.c}" filter="url(#wcs)"/></svg>`;
@@ -838,9 +1122,9 @@ function ringSVG(done,total){
 function frontGeo(m){
  const c=92,k=.35,B=m.bust*k,Wa=m.waist*k,H=m.hips*k,Tt=m.thigh*.6,A=m.arm*.36;
  const R=[[c+7,60],[c+13,72],[c+33,80],[c+B-1,98],[c+B,122],[c+B-4,140],[c+Wa,162],[c+(Wa+H)/2+1,184],[c+H,204],[c+Tt+1,232],[c+Tt-5,258],[c+18,296],[c+16,324],[c+15,350],[c+10,380],[c+15,394],[c+3,396],[c+4,380],[c+5,350],[c+4,324],[c+4,296],[c+3,262],[c+1.5,246]];
- const L=R.slice().reverse().map(([x,y])=>[2*c-x,y]);
+ const LF=R.slice().reverse().map(([x,y])=>[2*c-x,y]);
  const arm=s=>{const X=x=>s>0?x:2*c-x;const out=[[c+36,80],[c+B+A-1,96],[c+B+1+A*.95,128],[c+Wa+8+A*.8,162],[c+H+2+A*.62,198],[c+H+3+A*.75,212],[c+H+2+A*.4,222]];const inn=[[c+H+3,212],[c+H+2,198],[c+Wa+8,162],[c+B+1,128],[c+B-2,104],[c+26,82]];return smooth([...out,...inn].map(([x,y])=>[X(x),y]),true)};
- return{body:smooth([...R,[c,240],...L],true),arms:[arm(1),arm(-1)],head:[c,38,16,20],bun:[c,15,7],hot:{arm:[c+B+A*.5,112],bust:[c+B*.5,124],waist:[c+Wa*.5,162],hips:[c+H*.55,204],thigh:[c+Tt*.45,250]},cx:c};
+ return{body:smooth([...R,[c,240],...LF],true),arms:[arm(1),arm(-1)],head:[c,38,16,20],bun:[c,15,7],hot:{arm:[c+B+A*.5,112],bust:[c+B*.5,124],waist:[c+Wa*.5,162],hips:[c+H*.55,204],thigh:[c+Tt*.45,250]},cx:c};
 }
 function sideGeo(m){
  const c=84,Db=m.bust*.29,Dw=m.waist*.26,Dh=m.hips*.25,Dt=m.thigh*.42,A=m.arm*.36;
@@ -851,11 +1135,11 @@ function sideGeo(m){
 function silSVG(m,prev,view){
  const geo=view==='side'?sideGeo:frontGeo,G=geo(m),Gp=prev?geo(prev):null;
  const lx=view==='side'?172:198,LY=view==='side'?{arm:90,bust:128,waist:174,hips:216,thigh:258}:{arm:94,bust:132,waist:166,hips:206,thigh:252};
- const NM={arm:'Arm',bust:'Bust',waist:'Waist',hips:'Hips',thigh:'Thigh'};
+ const NM={arm:L('Arm','Bras'),bust:L('Bust','Poitrine'),waist:L('Waist','Taille'),hips:L('Hips','Hanches'),thigh:L('Thigh','Cuisse')};
  const arms=G.arms.map(d=>`<path d="${d}" fill="#EBCFD2" stroke="#500E24" stroke-width="1.1" stroke-opacity=".5"/>`).join('');
  const [hx,hy,hrx,hry]=G.head,[bx,by,br]=G.bun;
  const prevO=Gp?`<g fill="none" stroke="#783548" stroke-width="1.5" stroke-dasharray="4 4"><path d="${Gp.body}"/>${Gp.arms.map(d=>`<path d="${d}" stroke-opacity=".6"/>`).join('')}</g>`:'';
- const hots=Object.keys(NM).map(k=>{const [x,y]=G.hot[k],ly=LY[k];return`<g class="hot" data-a="logbody" data-f="${k}" role="button" tabindex="0" aria-label="Update ${NM[k].toLowerCase()} measurement, now ${m[k]} centimetres"><path d="M${x.toFixed(1)} ${y.toFixed(1)}L${lx-8} ${ly-4}" stroke="#783548" stroke-width=".9" stroke-dasharray="2 3" fill="none"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14" fill="transparent"/><circle class="r" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5"/><text x="${lx}" y="${ly-7}">${NM[k]}</text><text class="lv" x="${lx}" y="${ly+12}">${m[k]} cm</text></g>`}).join('');
+ const hots=Object.keys(NM).map(k=>{const [x,y]=G.hot[k],ly=LY[k];return`<g class="hot" data-a="logbody" data-f="${k}" role="button" tabindex="0" aria-label="${L(`Update ${NM[k].toLowerCase()} measurement, now ${m[k]} centimetres`,`Mettre à jour : ${NM[k].toLowerCase()}, actuellement ${m[k]} centimètres`)}"><path d="M${x.toFixed(1)} ${y.toFixed(1)}L${lx-8} ${ly-4}" stroke="#783548" stroke-width=".9" stroke-dasharray="2 3" fill="none"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14" fill="transparent"/><circle class="r" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5"/><text x="${lx}" y="${ly-7}">${NM[k]}</text><text class="lv" x="${lx}" y="${ly+12}">${m[k]} cm</text></g>`}).join('');
  return`<svg class="sil" viewBox="0 0 260 410" role="img" aria-label="Illustrated ${view==='side'?'profile':'front'} silhouette drawn from your measurements"><ellipse cx="${G.cx}" cy="400" rx="46" ry="5" fill="#500E24" opacity=".07"/>${view==='side'?'':arms}<circle cx="${bx}" cy="${by}" r="${br}" fill="#C9A0AA" stroke="#500E24" stroke-width="1.2" stroke-opacity=".6"/><path d="${G.body}" fill="#D8ADB4" opacity=".72" filter="url(#wcs)"/><path d="${G.body}" fill="none" stroke="#500E24" stroke-width="1.5" stroke-linejoin="round"/><ellipse cx="${hx}" cy="${hy}" rx="${hrx}" ry="${hry}" fill="#EBCFD2" stroke="#500E24" stroke-width="1.5"/>${view==='side'?arms:''}${prevO}${hots}</svg>`;
 }
 function lineChart(el,ser,o={}){
@@ -922,18 +1206,18 @@ VIEWS.welcome={notabs:true,html:()=>WELCOME};
 VIEWS.ob={notabs:true,html(p){
  const i=p.i||0,O=UI.ob;
  if(i>=QS.length){
-  const w=Math.floor(Math.max(0,dayDiff(pd(O.birth),T0()))/7)+1,ph=phase(w),g=(O.goals||[]).map(x=>x.toLowerCase());
-  return`<div class="ob"><div class="ob-top"></div><div class="ready"><div class="spin"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#logo"/></svg></div><h1>Your journey is ready, ${esc(O.name)}.</h1><p class="help" style="margin-top:14px">Week ${w} since birth: ${ph[0].toLowerCase()}. ${g.length?`Your programme is shaped around feeling ${g.length>1?g.slice(0,-1).join(', ')+' and '+g[g.length-1]:g[0]}.`:'Your care team will shape your programme with you.'}</p><p class="small muted" style="margin-top:16px">So you can explore, your account includes sample appointments and history.</p></div><div class="ob-foot" style="margin-top:auto"><button class="btn block" data-a="obenter">Enter Almavia</button></div></div>`;
+  const w=Math.floor(Math.max(0,dayDiff(pd(O.birth),T0()))/7)+1,ph=phase(w),g=(O.goals||[]).map(x=>trText(x).toLowerCase()),gl=g.length>1?g.slice(0,-1).join(', ')+L(' and ',' et ')+g[g.length-1]:g[0];
+  return`<div class="ob"><div class="ob-top"></div><div class="ready"><div class="spin"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#logo"/></svg></div><h1>${L(`Your journey is ready, ${esc(O.name)}.`,`Votre parcours est prêt, ${esc(O.name)}.`)}</h1><p class="help" style="margin-top:14px">${L(`Week ${w} since birth: ${ph[0].toLowerCase()}.`,`Semaine ${w} depuis la naissance\u00a0: ${ph[0].toLowerCase()}.`)} ${g.length?L(`Your programme is shaped around feeling ${gl}.`,`Votre programme est construit autour de ces envies\u00a0: ${gl}.`):L('Your care team will shape your programme with you.','Votre équipe soignante construira votre programme avec vous.')}</p><p class="small muted" style="margin-top:16px">Next: a two-minute check-in, then book your first assessment at the clinic.</p></div><div class="ob-foot" style="margin-top:auto"><button class="btn block" data-a="obenter">Enter Almavia</button></div></div>`;
  }
  const q=QS[i],v=O[q.k];let body='';
  if(q.type==='text')body=`<label class="vh" for="obin">${q.ph}</label><input class="inp" id="obin" data-in="ob" data-k="${q.k}" value="${esc(v)}" placeholder="${q.ph}" autocomplete="given-name" maxlength="40">`;
  if(q.type==='num')body=`<label class="vh" for="obin">Age in years</label><div class="unit"><input class="inp" id="obin" type="number" inputmode="numeric" min="16" max="60" data-in="ob" data-k="${q.k}" value="${esc(v)}" placeholder="Age"><span>years</span></div>`;
  if(q.type==='date')body=`<label class="vh" for="obin">Birth date</label><input class="inp" id="obin" type="date" data-in="ob" data-k="${q.k}" value="${esc(v)}" max="${todayK()}" min="${ymd(addD(T0(),-900))}">`;
  if(q.type==='one')body=`<div class="chips" role="radiogroup">${q.o.map(o=>`<button class="chip ${v===o?'on':''}" role="radio" aria-checked="${v===o}" data-a="obone" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
- if(q.type==='many')body=`<div class="chips">${q.o.map(o=>`<button class="chip ${(v||[]).includes(o)?'on':''}" aria-pressed="${(v||[]).includes(o)}" data-a="obmany" data-v="${esc(o)}">${(v||[]).includes(o)?ic('check'):''}${esc(o)}</button>`).join('')}</div>${q.max?`<p class="small muted" style="margin-top:12px">${(v||[]).length} of ${q.max} chosen</p>`:''}`;
+ if(q.type==='many')body=`<div class="chips">${q.o.map(o=>`<button class="chip ${(v||[]).includes(o)?'on':''}" aria-pressed="${(v||[]).includes(o)}" data-a="obmany" data-v="${esc(o)}">${(v||[]).includes(o)?ic('check'):''}${esc(o)}</button>`).join('')}</div>${q.max?`<p class="small muted" style="margin-top:12px">${L(`${(v||[]).length} of ${q.max} chosen`,`${(v||[]).length} sur ${q.max}`)}</p>`:''}`;
  if(q.type==='scale')body=`<div class="scale" role="radiogroup">${W5[q.w].map((w,j)=>`<button class="${v===j+1?'on':''}" role="radio" aria-checked="${v===j+1}" data-a="obscale" data-v="${j+1}">${moodDot({v:j+2,c:['#783548','#B07985','#C9A0AA','#D8ADB4','#DFCCB7'][j]})}${w}</button>`).join('')}</div>`;
  const can=!q.req||(v&&String(v).trim());
- return`<div class="ob"><div class="ob-top"><button class="iconbtn" data-a="obback" aria-label="Back">${ic('back')}</button><div class="ob-bar" role="progressbar" aria-valuemin="1" aria-valuemax="${QS.length}" aria-valuenow="${i+1}"><i style="width:${(i+1)/QS.length*100}%"></i></div><span class="ob-step">${i+1} of ${QS.length}</span></div>
+ return`<div class="ob"><div class="ob-top"><button class="iconbtn" data-a="obback" aria-label="Back">${ic('back')}</button><div class="ob-bar" role="progressbar" aria-valuemin="1" aria-valuemax="${QS.length}" aria-valuenow="${i+1}"><i style="width:${(i+1)/QS.length*100}%"></i></div><span class="ob-step">${i+1}/${QS.length}</span></div>
  <div class="ob-art"><svg viewBox="0 0 150 96" aria-hidden="true"><path d="${blobPath(i*5+1,52,50,36)}" fill="#D8ADB4" opacity=".55" filter="url(#wc)"/><path d="${blobPath(i*5+2,92,42,26)}" fill="#DFCCB7" opacity=".75" filter="url(#wc)"/></svg><svg class="ic" style="position:absolute;left:24px;top:28px;width:38px;height:38px;color:var(--bord);stroke-width:1.3" aria-hidden="true"><use href="#i-${q.art}"/></svg></div>
  ${q.opt?'<span class="optional">Optional</span>':''}<h1>${q.q}</h1>${q.help?`<p class="help">${q.help}</p>`:''}
  <div class="ob-body">${body}</div>
@@ -941,34 +1225,34 @@ VIEWS.ob={notabs:true,html(p){
 },after(p){const el=$('#obin');if(el&&!(p.i===2))setTimeout(()=>{try{el.focus({preventScroll:true})}catch(e){}},300)}};
 
 VIEWS.home={tab:'home',html(){
- const P=S.profile,h=new Date().getHours(),g=h<12?'Good morning':h<18?'Good afternoon':'Good evening',part=h<12?'this morning':h<18?'this afternoon':'this evening';
+ const P=S.profile,h=new Date().getHours(),g=h<12?L('Good morning','Bonjour'):h<18?L('Good afternoon','Bonjour'):L('Good evening','Bonsoir'),part=h<12?L('this morning','ce matin'):h<18?L('this afternoon','cet après-midi'):L('this evening','ce soir');
  const w=weekNo(),ph=phase(w),td=S.days[todayK()],nots=allNotifs(),unread=nots.filter(n=>!S.readN[n.id]),up=upcoming().slice(0,3);
- const wl=weekLog(),ws=wkStart();
+ const wl=weekLog(),ws=wkStart(),rec=S.recs[0];
  const lastJ=S.journal.slice().sort((a,b)=>b.d.localeCompare(a.d))[0];
  const goals=(P.goals||[]).filter(x=>GOALMAP[x]);
- const recD=S.recs[0]?pd(S.recs[0].d):T0();
- const days=Array.from({length:7},(_,i)=>{const d=ymd(addD(ws,i)),L=wl.filter(l=>l.d===d);return`<div class="col ${d===todayK()?'today':''}" aria-label="${dfmt(addD(ws,i),{weekday:'long'})}: ${plural(L.length,'activity').replace('activitys','activities')}"><span class="d">${'MTWTFSS'[i]}</span>${L.slice(0,5).map(l=>pip(l.k)).join('')}</div>`}).join('');
- const exRow=id=>{const e=EX[id],m=MODS.find(x=>x.id===e.mod),dn=doneToday(id);return`<div class="rec-act">${motif(m.icon,'#D8ADB4',hashS(id))}<button class="plain" data-a="go" data-v="mod" data-id="${m.id}"><div class="t1">${e.t}</div><div class="t2">${e.min} min, ${m.n.toLowerCase()}</div></button><button class="donebtn ${dn?'on':''}" data-a="done" data-x="${id}" aria-pressed="${dn}" aria-label="Mark ${e.t} as done">${ic('check')}</button></div>`};
+ const todayEx=rec?['conn','hold','towel']:['b360','exhale','feed'];
+ const days=Array.from({length:7},(_,i)=>{const d=ymd(addD(ws,i)),LL=wl.filter(l=>l.d===d);return`<div class="col ${d===todayK()?'today':''}" aria-label="${dfmt(addD(ws,i),{weekday:'long'})}: ${plural(LL.length,'activity')}"><span class="d">${L('MTWTFSS','LMMJVSD')[i]}</span>${LL.slice(0,5).map(l=>pip(l.k)).join('')}</div>`}).join('');
+ const exRow=id=>{const e=EX[id],m=MODS.find(x=>x.id===e.mod),dn=doneToday(id);return`<div class="rec-act">${motif(m.icon,'#D8ADB4',hashS(id))}<button class="plain" data-a="go" data-v="mod" data-id="${m.id}"><div class="t1">${e.t}</div><div class="t2">${e.min} min, ${m.n.toLowerCase()}</div></button><button class="donebtn ${dn?'on':''}" data-a="done" data-x="${id}" aria-pressed="${dn}" aria-label="${L(`Mark ${e.t} as done`,`Marquer « ${e.t} » comme fait`)}">${ic('check')}</button></div>`};
  const medDone=S.log.some(l=>l.d===todayK()&&l.x==='held');
  return`<div class="view">
  <header class="home-hd"><div><p class="date">${dfmt(new Date(),{weekday:'long',day:'numeric',month:'long'})}</p><h1>${g}, ${esc(P.name)}.</h1><p class="sub">Your recovery, your pace.</p></div>
- <div class="acts"><button class="iconbtn" data-a="go" data-v="notifs" aria-label="Notifications, ${unread.length} unread">${ic('bell')}${unread.length?`<span class="badge">${unread.length}</span>`:''}</button><button class="iconbtn" style="padding:0;border:0" data-a="go" data-v="profile" aria-label="Your profile">${avatar(P.name,'#D8ADB4',3,'av44')}</button></div></header>
- <button class="journey" data-a="tab" data-v="recovery" aria-label="Your postpartum journey: week ${w}, ${ph[0]}">${spiralSVG(since())}<div><div class="wk">Week ${w}</div><div class="since">${sinceTxt()}</div><div class="ph">${ph[0]}</div><div class="phd">${ph[1]}</div></div></button>
- <section class="sec"><div class="sec-h"><h2>${td?'Today you feel':`How are you feeling ${part}?`}</h2></div>
+ <div class="acts"><button class="iconbtn" data-a="go" data-v="notifs" aria-label="${L(`Notifications, ${unread.length} unread`,`Notifications, ${unread.length} non lues`)}">${ic('bell')}${unread.length?`<span class="badge">${unread.length}</span>`:''}</button><button class="iconbtn" style="padding:0;border:0" data-a="go" data-v="profile" aria-label="Your profile">${avatar(P.name,'#D8ADB4',3,'av44')}</button></div></header>
+ <button class="journey" data-a="tab" data-v="recovery" aria-label="${L(`Your postpartum journey: week ${w}, ${ph[0]}`,`Votre parcours post-partum : semaine ${w}, ${ph[0]}`)}">${spiralSVG(since())}<div><div class="wk">${L('Week','Semaine')} ${w}</div><div class="since">${sinceTxt()}</div><div class="ph">${ph[0]}</div><div class="phd">${ph[1]}</div></div></button>
+ <section class="sec"><div class="sec-h"><h2>${td&&td.mood?L('Today you feel','Aujourd’hui, vous vous sentez'):L(`How are you feeling ${part}?`,`Comment vous sentez-vous ${part}\u00a0?`)}</h2></div>
   <div class="mood5" role="group" aria-label="Daily check-in">${MOODS.map(m=>`<button data-a="mood" data-v="${m.v}" class="${td&&td.mood===m.v?'on':''}" aria-pressed="${!!(td&&td.mood===m.v)}">${moodDot(m)}${m.n}</button>`).join('')}</div>
   ${td&&td.mood?`<div class="kind">${ic('heart')}<div><q>${KIND[td.mood]}</q><div><button class="lnk" data-a="tab" data-v="mind">${td.mood<=2?'See support and ways to talk':'Add more in My Mind'}</button></div></div></div>`:''}</section>
  <section class="sec"><div class="sec-h"><h2>Coming up</h2><button class="lnk" data-a="go" data-v="book" data-tab="mine">All appointments</button></div>
-  <div class="card"><div class="list">${up.length?up.map(b=>`<div class="li"><div class="time">${b.time}</div><div class="grow"><div class="t1">${SVC[b.svc].n}</div><div class="t2">${relDay(b.date)} with ${first(PRO[b.pro].name)}</div></div></div>`).join(''):'<div class="empty">No sessions booked yet.</div>'}</div><button class="btn soft block" style="margin-top:12px" data-a="book">${ic('plus')}Book a session</button></div></section>
+  <div class="card"><div class="list">${up.length?up.map(b=>`<div class="li"><div class="time">${b.time}</div><div class="grow"><div class="t1">${SVC[b.svc].n}</div><div class="t2">${L(`${relDay(b.date)} with ${first(PRO[b.pro].name)}`,`${relDay(b.date)} avec ${first(PRO[b.pro].name)}`)}</div></div></div>`).join(''):'<p class="muted" style="padding:4px 0 2px">No sessions booked yet. A first assessment with our physiotherapist is a good place to start.</p>'}</div><button class="btn soft block" style="margin-top:12px" data-a="book"${up.length?'':' data-svc="physio"'}>${ic('plus')}${up.length?'Book a session':'Book my first assessment'}</button></div></section>
  <section class="sec"><div class="sec-h"><h2>For today</h2></div>
-  <p class="note" style="margin-bottom:8px">${ic('check')}<span>From your programme, approved by Camille Rochat, physiotherapist, on ${dfmt(recD,{day:'numeric',month:'long'})}.</span></p>
-  <div class="card" style="padding:4px 16px">${['conn','hold','towel'].map(exRow).join('')}<div class="rec-act">${motif('mind','#C9A0AA',77)}<button class="plain" data-a="go" data-v="med" data-id="held"><div class="t1">Held</div><div class="t2">6 min guided meditation</div></button><button class="donebtn ${medDone?'on':''}" style="${medDone?'':'color:var(--bord)'}" data-a="go" data-v="med" data-id="held" aria-label="Start the meditation">${ic(medDone?'check':'play')}</button></div></div></section>
- <section class="sec"><div class="sec-h"><h2>Your goals</h2><button class="lnk" data-a="editob" data-i="9">Change</button></div>
-  <div class="card list" style="padding:4px 16px">${goals.length?goals.map(x=>{const gm=GOALMAP[x],c=Math.min(gm.n,wl.filter(gm.f).length);return`<div class="li"><div class="grow"><div class="t1">${esc(x)}</div><div class="t2">${gm.t}: ${c} of ${gm.n} this week</div></div>${pdots(c,gm.n)}</div>`}).join(''):'<div class="empty" style="margin:12px 0">Choose what you would like to feel again.</div>'}</div></section>
+  <p class="note" style="margin-bottom:8px">${ic('check')}<span>${rec?L(`From your programme, approved by ${PRO[rec.pro].name}, ${PRO[rec.pro].role.toLowerCase()}, on ${dfmt(pd(rec.d),{day:'numeric',month:'long'})}.`,`Issu de votre programme, validé par ${PRO[rec.pro].name}, ${PRO[rec.pro].role.toLowerCase()}, le ${dfmt(pd(rec.d),{day:'numeric',month:'long'}).toLowerCase()}.`):'Gentle starter practices. Your physiotherapist will adapt your programme at your first visit.'}</span></p>
+  <div class="card" style="padding:4px 16px">${todayEx.map(exRow).join('')}<div class="rec-act">${motif('mind','#C9A0AA',77)}<button class="plain" data-a="go" data-v="med" data-id="held"><div class="t1">${MEDS[0].t}</div><div class="t2">${L('6 min guided meditation','Méditation guidée de 6 min')}</div></button><button class="donebtn ${medDone?'on':''}" style="${medDone?'':'color:var(--bord)'}" data-a="go" data-v="med" data-id="held" aria-label="Start the meditation">${ic(medDone?'check':'play')}</button></div></div></section>
+ <section class="sec"><div class="sec-h"><h2>This week</h2><span class="small muted">${L(`${wl.length} ${wl.length===1?'moment':'moments'} of care`,`${wl.length} ${wl.length>1?'moments':'moment'} pour vous`)}</span></div>
+  <div class="card wkc"><div class="wk7">${days}</div><div class="legend"><span>${pip('move')}Programme</span><span>${pip('mind')}Mind</span><span>${pip('journal')}Journal</span><span>${pip('clinic')}Clinic</span></div>
+  ${goals.length?`<div class="list" style="margin-top:12px;border-top:1px solid var(--line)">${goals.map(x=>{const gm=GOALMAP[x],c=Math.min(gm.n,wl.filter(gm.f).length);return`<div class="li"><div class="grow"><div class="t1">${esc(x)}</div><div class="t2">${L(`${gm.t}: ${c} of ${gm.n}`,`${gm.t}\u00a0: ${c} sur ${gm.n}`)}</div></div>${pdots(c,gm.n)}</div>`}).join('')}</div><div style="text-align:right"><button class="lnk" data-a="editob" data-i="9">Change my goals</button></div>`:'<p class="muted" style="margin-top:14px">Choose what you would like to feel again, and we will track it here. <button class="lnk" data-a="editob" data-i="9">Choose my goals</button></p>'}</div></section>
  <div class="band"><svg class="sp" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo"/></svg><q>${QUOTES[doy()%QUOTES.length]}</q><p class="who">Today's note from Almavia</p></div>
- <section class="sec"><button class="jq" data-a="newj">${ic('book')}<div class="grow"><div style="font:400 20px/1.1 var(--serif);color:var(--bord)">Write in your journal</div><div class="small muted" style="margin-top:5px">${lastJ?`Last entry: ${relDay(lastJ.d)}`:'A few lines, just for you.'}</div></div>${ic('chev')}</button><div style="text-align:right"><button class="lnk" data-a="go" data-v="journal">Open journal</button></div></section>
- <section class="sec"><div class="sec-h"><h2>Your week</h2><span class="small muted">${plural(wl.length,'moment')} of care</span></div><div class="wk7">${days}</div><div class="legend"><span>${pip('move')}Programme</span><span>${pip('mind')}Mind</span><span>${pip('journal')}Journal</span><span>${pip('clinic')}Clinic</span></div></section>
- <section class="sec"><div class="sec-h"><h2>Notifications</h2><button class="lnk" data-a="go" data-v="notifs">See all</button></div><div class="card" style="padding:2px 16px">${(unread.length?unread:nots).slice(0,2).map(n=>`<button class="notif plain ${S.readN[n.id]?'read':''}" style="width:100%" data-a="notif" data-id="${esc(n.id)}"><span class="dotu"></span><div><div class="t1">${esc(n.t)}</div><div class="t2 small muted">${esc(n.d)}</div></div></button>`).join('')||'<div class="empty" style="margin:12px 0">You are all caught up.</div>'}</div></section>
- <p class="sample">Sample appointments and history are shown so you can explore.</p><div class="foot-space"></div></div>`;
+ <section class="sec"><button class="jq" data-a="newj">${ic('book')}<div class="grow"><div style="font:400 20px/1.1 var(--serif);color:var(--bord)">Write in your journal</div><div class="small muted" style="margin-top:5px">${lastJ?L(`Last entry: ${relDay(lastJ.d)}`,`Dernière page\u00a0: ${relDay(lastJ.d).toLowerCase()}`):'A few lines, just for you.'}</div></div>${ic('chev')}</button>${S.journal.length?'<div style="text-align:right"><button class="lnk" data-a="go" data-v="journal">Open journal</button></div>':''}</section>
+ ${unread.length?`<section class="sec"><div class="sec-h"><h2>For your attention</h2><button class="lnk" data-a="go" data-v="notifs">All</button></div><div class="card" style="padding:2px 16px">${unread.slice(0,2).map(n=>`<button class="notif plain" style="width:100%" data-a="notif" data-id="${esc(n.id)}"><span class="dotu"></span><div><div class="t1">${esc(n.t)}</div><div class="t2 small muted">${esc(n.d)}</div></div></button>`).join('')}</div></section>`:''}
+ ${S.demo?'<p class="sample">Demo account: appointments and history are sample content.</p>':''}<div class="foot-space"></div></div>`;
 }};
 
 const METRICS=[['waist','Waist'],['bust','Bust'],['hips','Hips'],['thigh','Thigh'],['arm','Arm'],['comfort','Comfort'],['mobility','Mobility']];
@@ -980,9 +1264,9 @@ function cmpEntry(E,p){
 VIEWS.body={tab:'body',html(){
  const E=bodySorted(),last=E[E.length-1];
  const head=`<header class="hd"><h1>My Body</h1><p class="sub">Notice how your body is changing, without judgement and without pressure.</p></header>`;
- if(!last)return`<div class="view">${head}<section class="sec"><div class="empty">Your first check-in draws your silhouette.<br><button class="btn" style="margin-top:14px" data-a="logbody">Add a check-in</button></div></section></div>`;
+ if(!last){const G=frontGeo({bust:92,waist:80,hips:98,thigh:56,arm:27});return`<div class="view">${head}<div class="sil-card"><svg class="sil" style="height:360px" viewBox="0 0 260 410" aria-hidden="true"><g transform="translate(38 0)"><path d="${G.body}" fill="#D8ADB4" opacity=".28" filter="url(#wcs)"/>${G.arms.map(d=>`<path d="${d}" fill="none" stroke="#783548" stroke-width="1.2" stroke-dasharray="4 5" opacity=".5"/>`).join('')}<path d="${G.body}" fill="none" stroke="#783548" stroke-width="1.4" stroke-dasharray="4 5" opacity=".6"/><ellipse cx="${G.head[0]}" cy="${G.head[1]}" rx="${G.head[2]}" ry="${G.head[3]}" fill="none" stroke="#783548" stroke-width="1.4" stroke-dasharray="4 5" opacity=".6"/></g></svg><div style="text-align:center;padding:0 22px 12px"><p style="font:400 22px/1.2 var(--serif);color:var(--bord)">Your first check-in draws your silhouette.</p><p class="small muted" style="margin-top:8px">Five measurements and a few notes, about three minutes. It is an illustration, never a medical scan.</p><button class="btn" style="margin-top:16px" data-a="logbody">${ic('plus')}Add my first check-in</button></div></div><p class="note" style="margin:16px 20px 0">${ic('heart')}<span>This space is about understanding your body, not about weight or appearance.</span></p><div class="foot-space"></div></div>`}
  const prev=cmpEntry(E,UI.cmp),days={'1w':7,'1m':30,'3m':91,'6m':182}[UI.cmp],short=prev&&dayDiff(pd(prev.d),T0())<days-14;
- const cm=k=>{const d=+(last[k]-prev[k]).toFixed(1);return d===0?'Same':`${d>0?'+':'−'}${Math.abs(d).toFixed(1)} cm`};
+ const cm=k=>{const d=+(last[k]-prev[k]).toFixed(1);return d===0?L('Same','Identique'):`${d>0?'+':'−'}${Math.abs(d).toFixed(1)} cm`};
  const photos=(S.photos||[]).slice(-5).reverse();
  const lastPel=E.slice().reverse().find(e=>e.pelvic);
  return`<div class="view">${head}
@@ -993,7 +1277,7 @@ VIEWS.body={tab:'body',html(){
  <section class="sec"><button class="btn block" data-a="logbody">${ic('plus')}Add today's check-in</button></section>
  <section class="sec"><div class="sec-h"><h2>Compare</h2></div><div class="seg" role="tablist" aria-label="Comparison period">${[['1w','1 week'],['1m','1 month'],['3m','3 months'],['6m','6 months']].map(([k,n])=>`<button role="tab" aria-selected="${UI.cmp===k}" class="${UI.cmp===k?'on':''}" data-a="cmp" data-v="${k}">${n}</button>`).join('')}</div>
   ${prev?`<div class="card" style="margin-top:12px;padding:8px 16px"><table class="cmp"><thead><tr><th>Measure</th><th>${dfmt(pd(prev.d),{day:'numeric',month:'short'})}</th><th>Now</th><th>Change</th></tr></thead><tbody>${METRICS.slice(0,5).map(([k,n])=>`<tr><td>${n}</td><td>${prev[k]} cm</td><td>${last[k]} cm</td><td class="chg">${cm(k)}</td></tr>`).join('')}</tbody></table></div>
-  <p class="small muted" style="margin-top:10px">${short?`Your history starts on ${dfmt(pd(prev.d),{day:'numeric',month:'long'})}, so this compares with your first check-in. `:''}Comfort went from ${W5.comfort[prev.comfort-1].toLowerCase()} to ${W5.comfort[last.comfort-1].toLowerCase()}, and mobility from ${W5.mobility[prev.mobility-1].toLowerCase()} to ${W5.mobility[last.mobility-1].toLowerCase()}.</p>`:'<p class="muted" style="margin-top:12px">Add a second check-in to compare.</p>'}
+  <p class="small muted" style="margin-top:10px">${short?L(`Your history starts on ${dfmt(pd(prev.d),{day:'numeric',month:'long'})}, so this compares with your first check-in. `,`Votre historique commence le ${dfmt(pd(prev.d),{day:'numeric',month:'long'}).toLowerCase()} : la comparaison se fait donc avec votre premier relevé. `):''}${L(`Comfort went from ${W5.comfort[prev.comfort-1].toLowerCase()} to ${W5.comfort[last.comfort-1].toLowerCase()}, and mobility from ${W5.mobility[prev.mobility-1].toLowerCase()} to ${W5.mobility[last.mobility-1].toLowerCase()}.`,`Le confort est passé de « ${W5.comfort[prev.comfort-1].toLowerCase()} » à « ${W5.comfort[last.comfort-1].toLowerCase()} », et la mobilité de « ${W5.mobility[prev.mobility-1].toLowerCase()} » à « ${W5.mobility[last.mobility-1].toLowerCase()} ».`)}</p>`:'<p class="muted" style="margin-top:12px">Add a second check-in to compare.</p>'}
   <p class="note" style="margin-top:12px">${ic('heart')}<span>Changes are information, not grades. A smaller number is never, on its own, a sign of success.</span></p></section>
  <section class="sec"><div class="sec-h"><h2>Over time</h2></div><div class="chips">${METRICS.map(([k,n])=>`<button class="chip ${UI.metric===k?'on':''}" aria-pressed="${UI.metric===k}" data-a="metric" data-v="${k}">${n}</button>`).join('')}</div><div class="card" style="margin-top:12px;padding:12px 8px 4px"><div class="fig chart" id="bchart"></div></div></section>
  <section class="sec"><div class="sec-h"><h2>How it feels</h2><span class="small muted">${dfmt(pd(last.d),{day:'numeric',month:'short'})}</span></div><div class="card">
@@ -1002,13 +1286,13 @@ VIEWS.body={tab:'body',html(){
   <div style="margin-top:18px"><div class="k small muted">Sensations and changes</div><p style="margin-top:4px">${esc(last.sens||'No notes')}</p></div></div></section>
  <section class="sec"><div class="sec-h"><h2>Pelvic floor notes</h2><span class="row small muted" style="gap:6px">${ic('lock')}Private</span></div><div class="card rose">${lastPel?`<p style="${UI.showPel?'':'filter:blur(6px);user-select:none'}" aria-hidden="${!UI.showPel}">${esc(lastPel.pelvic)}</p><div class="row" style="justify-content:space-between;margin-top:10px"><span class="small muted">${dfmt(pd(lastPel.d),{day:'numeric',month:'short'})}</span><button class="lnk" data-a="pel">${UI.showPel?'Hide':'Show note'}</button></div>`:'<p class="muted">Nothing noted yet. Notes stay private unless you choose to share them with Camille.</p>'}</div></section>
  <section class="sec"><div class="sec-h"><h2>Private photos</h2>${photos.length?`<button class="lnk" data-a="ph">${UI.showPh?'Hide':'Show'}</button>`:''}</div>
-  <div class="photos ${UI.showPh?'':'hide'}">${photos.map(e=>`<div class="ph"><img src="${String(e.url).startsWith('data:image/')?e.url:''}" alt="Your photo from ${dfmt(pd(e.d),{day:'numeric',month:'short'})}"><span class="cap">${dfmt(pd(e.d),{day:'numeric',month:'short'})}</span></div>`).join('')}<button class="ph" data-a="addph" aria-label="Add a photo">${ic('photo')}</button></div>
+  <div class="photos ${UI.showPh?'':'hide'}">${photos.map(e=>`<div class="ph"><img src="${String(e.url).startsWith('data:image/')?e.url:''}" alt="${L('Your photo from','Votre photo du')} ${dfmt(pd(e.d),{day:'numeric',month:'short'})}"><span class="cap">${dfmt(pd(e.d),{day:'numeric',month:'short'})}</span></div>`).join('')}<button class="ph" data-a="addph" aria-label="Add a photo">${ic('photo')}</button></div>
   <input type="file" id="phin" accept="image/*" data-ch="photo" hidden><p class="note" style="margin-top:10px">${ic('lock')}<span>Optional. Photos stay on this device and are blurred until you choose to show them.</span></p></section>
- <section class="sec"><div class="sec-h"><h2>History</h2><span class="small muted">${plural(E.length,'check-in')}</span></div><div class="tl">${E.slice().reverse().slice(0,8).map(e=>`<div class="it"><div class="dt">${dfmt(pd(e.d),{weekday:'short',day:'numeric',month:'long'})}, week ${Math.floor(Math.max(0,dayDiff(pd(S.profile.birth),pd(e.d)))/7)+1}</div><div class="tx">${esc(e.sens||'Check-in')}</div><div class="small muted">Waist ${e.waist}, hips ${e.hips}, bust ${e.bust} cm. Comfort: ${W5.comfort[e.comfort-1].toLowerCase()}.</div></div>`).join('')}</div></section>
+ <section class="sec"><div class="sec-h"><h2>History</h2><span class="small muted">${plural(E.length,'check-in')}</span></div><div class="tl">${E.slice().reverse().slice(0,8).map(e=>`<div class="it"><div class="dt">${dfmt(pd(e.d),{weekday:'short',day:'numeric',month:'long'})}, ${L('week','semaine')} ${Math.floor(Math.max(0,dayDiff(pd(S.profile.birth),pd(e.d)))/7)+1}</div><div class="tx">${esc(e.sens||'Check-in')}</div><div class="small muted">${L(`Waist ${e.waist}, hips ${e.hips}, bust ${e.bust} cm. Comfort: ${W5.comfort[e.comfort-1].toLowerCase()}.`,`Taille ${e.waist}, hanches ${e.hips}, poitrine ${e.bust} cm. Confort\u00a0: ${W5.comfort[e.comfort-1].toLowerCase()}.`)}</div></div>`).join('')}</div></section>
  <div class="foot-space"></div></div>`;
 },after(){
  const E=bodySorted(),k=UI.metric,lvl=k==='comfort'||k==='mobility';
- lineChart($('#bchart'),[{pts:E.map(e=>[pd(e.d),e[k]]),c:'#783548'}],lvl?{min:1,max:5,ticks:[1,3,5],yl:v=>W5[k][v-1].split(' ')[0],yw:84,area:true,vf:v=>W5[k][v-1].split(' ').pop(),r:76,label:`${k} over time`}:{area:true,vf:v=>v+' cm',label:`${k} over time, centimetres`});
+ lineChart($('#bchart'),[{pts:E.map(e=>[pd(e.d),e[k]]),c:'#783548'}],lvl?{min:1,max:5,ticks:[1,3,5],yl:v=>W5[k][v-1].split(' ')[0],yw:84,area:true,vf:v=>W5[k][v-1].split(' ').pop(),r:76,label:L(`${k} over time`,'Évolution dans le temps')}:{area:true,vf:v=>v+' cm',label:L(`${k} over time, centimetres`,'Évolution dans le temps, en centimètres')});
 }};
 
 VIEWS.recovery={tab:'recovery',html(){
@@ -1016,25 +1300,25 @@ VIEWS.recovery={tab:'recovery',html(){
  const done=goals.reduce((a,g)=>a+g.c,0),total=goals.reduce((a,g)=>a+g.n,0),pw=Math.max(1,weekNo()-6),rec=S.recs[0];
  const keys=Array.from({length:14},(_,i)=>ymd(addD(T0(),i-13)));
  const trk=[['comfort','Comfort'],['energy','Energy'],['sleep','Sleep']].map(([k,n])=>{const vals=keys.map(d=>S.days[d]?S.days[d][k]??null:null);const lv=vals.filter(v=>v!=null).pop();return`<div class="trk"><span class="lab">${n}</span>${spark(vals)}<span class="now">${lv?W5[k][lv-1]:'No entry'}</span></div>`}).join('');
- const hist2=[...pastB().filter(b=>b.st!=='cancelled').slice(0,4).map(b=>({d:b.date,t:SVC[b.svc].n,s:`At the clinic with ${first(PRO[b.pro].name)}`,k:'clinic'})),...S.log.filter(l=>l.k==='move').slice(-6).map(l=>({d:l.d,t:l.t,s:'Home practice',k:'move'}))].sort((a,b)=>b.d.localeCompare(a.d)).slice(0,7);
+ const hist2=[...pastB().filter(b=>b.st!=='cancelled').slice(0,4).map(b=>({d:b.date,t:SVC[b.svc].n,s:L(`At the clinic with ${first(PRO[b.pro].name)}`,`À la clinique avec ${first(PRO[b.pro].name)}`),k:'clinic'})),...S.log.filter(l=>l.k==='move').slice(-6).map(l=>({d:l.d,t:EX[l.x]?EX[l.x].t:l.t,s:'Home practice',k:'move'}))].sort((a,b)=>b.d.localeCompare(a.d)).slice(0,7);
  const rj=S.journal.filter(j=>j.type==='recovery').sort((a,b)=>b.d.localeCompare(a.d)).slice(0,2);
  return`<div class="view"><header class="hd"><h1>My Recovery</h1><p class="sub">Your programme, set and adjusted by your care team. Your pace, always.</p></header>
- <div class="wkcard">${ringSVG(done,total)}<div><div class="big">${done} of ${total}</div><div class="muted" style="margin-top:4px">practices this week</div><p class="small muted" style="margin-top:10px">Programme week ${pw}${rec?`. Reviewed by ${PRO[rec.pro].name} on ${dfmt(pd(rec.d),{day:'numeric',month:'long'})}`:''}.</p></div></div>
+ <div class="wkcard">${ringSVG(done,total)}<div><div class="big">${L(`${done} of ${total}`,`${done} sur ${total}`)}</div><div class="muted" style="margin-top:4px">practices this week</div><p class="small muted" style="margin-top:10px">${L(`Programme week ${pw}`,`Semaine ${pw} du programme`)}${rec?L(`. Reviewed by ${PRO[rec.pro].name} on ${dfmt(pd(rec.d),{day:'numeric',month:'long'})}`,`. Revu par ${PRO[rec.pro].name} le ${dfmt(pd(rec.d),{day:'numeric',month:'long'}).toLowerCase()}`):''}.</p></div></div>
  <section class="sec"><div class="sec-h"><h2>This week's goals</h2></div><div class="card list" style="padding:2px 16px">${goals.map(g=>`<div class="li"><div class="grow"><div class="t1">${g.t}</div><div class="t2">${g.c} of ${g.n}</div></div>${pdots(g.c,g.n)}</div>`).join('')}</div></section>
- <section class="sec"><div class="sec-h"><h2>Your programme</h2></div><div class="mods">${MODS.map(m=>{const c=wl.filter(l=>l.k==='move'&&l.m===m.id).length;return`<button class="mod" style="background:${m.bg}" data-a="go" data-v="mod" data-id="${m.id}">${ic(m.icon)}<span><span class="n" style="display:block">${m.n}</span><span class="m" style="display:block;margin-top:4px">${plural(m.ex.length,'exercise')}, ${c} done this week</span></span></button>`}).join('')}</div></section>
+ <section class="sec"><div class="sec-h"><h2>Your programme</h2></div><div class="mods">${MODS.map(m=>{const c=wl.filter(l=>l.k==='move'&&l.m===m.id).length;return`<button class="mod" style="background:${m.bg}" data-a="go" data-v="mod" data-id="${m.id}">${ic(m.icon)}<span><span class="n" style="display:block">${m.n}</span><span class="m" style="display:block;margin-top:4px">${L(`${plural(m.ex.length,'exercise')}, ${c} done this week`,`${plural(m.ex.length,'exercise')}, dont ${c} cette semaine`)}</span></span></button>`}).join('')}</div></section>
  <section class="sec"><div class="sec-h"><h2>How you feel</h2><button class="lnk" data-a="logtrk">Log today</button></div><div class="card" style="padding:2px 16px">${trk}</div><p class="small muted" style="margin-top:8px">Last 14 days.</p></section>
- <section class="sec"><div class="sec-h"><h2>From your care team</h2></div><div class="card" style="padding:2px 16px">${S.recs.map(r=>`<div class="rec">${avatar(PRO[r.pro].name,PRO[r.pro].col,hashS(r.pro))}<div><div class="t1">${PRO[r.pro].name}</div><div class="small muted">${PRO[r.pro].role}, ${dfmt(pd(r.d),{day:'numeric',month:'short'})}</div><p class="tx">${esc(r.t)}</p></div></div>`).join('')}</div></section>
- <section class="sec"><div class="sec-h"><h2>Session history</h2></div><div class="card list" style="padding:2px 16px">${hist2.map(x=>`<div class="li">${pip(x.k)}<div class="grow"><div class="t1">${esc(x.t)}</div><div class="t2">${x.s}</div></div><span class="small muted nowrap">${relDay(x.d)}</span></div>`).join('')}</div></section>
+ <section class="sec"><div class="sec-h"><h2>From your care team</h2></div><div class="card" style="padding:2px 16px">${S.recs.length?'':'<p class="muted" style="padding:14px 0">Notes from your physiotherapist, midwife or dietitian will appear here after your first sessions.</p>'}${S.recs.map(r=>`<div class="rec">${avatar(PRO[r.pro].name,PRO[r.pro].col,hashS(r.pro))}<div><div class="t1">${PRO[r.pro].name}</div><div class="small muted">${PRO[r.pro].role}, ${dfmt(pd(r.d),{day:'numeric',month:'short'})}</div><p class="tx">${esc(r.t)}</p></div></div>`).join('')}</div></section>
+ <section class="sec"><div class="sec-h"><h2>Session history</h2></div><div class="card list" style="padding:2px 16px">${hist2.length?'':'<p class="muted" style="padding:14px 0">Your clinic sessions and home practices will be listed here.</p>'}${hist2.map(x=>`<div class="li">${pip(x.k)}<div class="grow"><div class="t1">${esc(x.t)}</div><div class="t2">${x.s}</div></div><span class="small muted nowrap">${relDay(x.d)}</span></div>`).join('')}</div></section>
  <section class="sec"><div class="sec-h"><h2>Recovery journal</h2><button class="lnk" data-a="newj" data-t="recovery">Write</button></div>${rj.map(j=>`<button class="jr plain" style="width:100%" data-a="editj" data-id="${j.id}"><div class="jh"><span class="small muted">${relDay(j.d)}</span></div><p class="tx">${esc(trunc(j.text,160))}</p></button>`).join('')||'<div class="empty">Notes about how practice feels help your physiotherapist adjust.</div>'}</section>
  <div class="safety">${ic('sos')}<p class="small">Almavia never decides on its own whether you are medically ready for an activity: your care team does. If something hurts, or you notice bleeding, heaviness or leaking that worries you, pause and contact them.</p></div>
- <p class="sample">Programme and notes from the care team are sample content.</p><div class="foot-space"></div></div>`;
+ ${S.demo?'<p class="sample">Demo account: programme and notes from the care team are sample content.</p>':''}<div class="foot-space"></div></div>`;
 }};
 
 VIEWS.mod={tab:'recovery',html(p){
  const M=MODS.find(m=>m.id===p.id)||MODS[0],rec=S.recs[0];
  return`<div class="view">${topbar(M.n)}<header class="hd"><h1>${M.n}</h1><p class="sub">${M.d}</p></header>
- <section class="sec" style="margin-top:16px"><p class="note">${ic('check')}<span>Set by Camille Rochat, physiotherapist${rec?`, updated ${dfmt(pd(rec.d),{day:'numeric',month:'long'})}`:''}. Follow her adjustments over anything you read here.</span></p>
- ${M.ex.map(e=>{const dn=doneToday(e.id);return`<div class="ex"><div class="row"><div class="grow"><h3 style="font-size:21px">${e.t}</h3><div class="small muted" style="margin-top:3px">${e.min} min</div></div><button class="donebtn ${dn?'on':''}" data-a="done" data-x="${e.id}" aria-pressed="${dn}" aria-label="Mark ${e.t} as done today">${ic('check')}</button></div><ol>${e.steps.map(s=>`<li>${s}</li>`).join('')}</ol><div class="pn">${e.note}</div></div>`}).join('')}</section>
+ <section class="sec" style="margin-top:16px"><p class="note">${ic('check')}<span>${L(`Set by Camille Rochat, physiotherapist${rec?`, updated ${dfmt(pd(rec.d),{day:'numeric',month:'long'})}`:''}. Follow her adjustments over anything you read here.`,`Défini par Camille Rochat, physiothérapeute${rec?`, mis à jour le ${dfmt(pd(rec.d),{day:'numeric',month:'long'}).toLowerCase()}`:''}. Ses ajustements priment toujours sur ce que vous lisez ici.`)}</span></p>
+ ${M.ex.map(e=>{const dn=doneToday(e.id);return`<div class="ex"><div class="row"><div class="grow"><h3 style="font-size:21px">${e.t}</h3><div class="small muted" style="margin-top:3px">${e.min} min</div></div><button class="donebtn ${dn?'on':''}" data-a="done" data-x="${e.id}" aria-pressed="${dn}" aria-label="${L(`Mark ${e.t} as done today`,`Marquer « ${e.t} » comme fait aujourd’hui`)}">${ic('check')}</button></div><ol>${e.steps.map(s=>`<li>${s}</li>`).join('')}</ol><div class="pn">${e.note}</div></div>`}).join('')}</section>
  <div class="safety">${ic('sos')}<p class="small">Stop if anything hurts or feels wrong, and tell your care team. Progress is never measured by pushing through pain.</p></div><div class="foot-space"></div></div>`;
 }};
 
@@ -1051,19 +1335,29 @@ VIEWS.mind={tab:'mind',html(){
   <p style="font-weight:500;margin-top:18px">Which words fit?</p><div class="chips" style="margin-top:10px">${EMOS.map(w=>`<button class="chip ${dr.words.includes(w)?'on':''}" aria-pressed="${dr.words.includes(w)}" data-a="dword" data-v="${w}">${w}</button>`).join('')}</div>
   <div style="margin-top:16px">${slider('m-stress','stress',dr.stress,'Stress','stress')}${slider('m-anx','anxiety',dr.anxiety,'Anxiety','anxiety')}${slider('m-sleep','sleep',dr.sleep,'Sleep last night','sleep')}${slider('m-en','energy',dr.energy,'Energy','energy')}</div>
   <button class="btn block" style="margin-top:16px" data-a="savecheck">${td.mood?'Update check-in':'Save check-in'}</button></div></section>
- <section class="sec"><div class="sec-h"><h2>Your last ${UI.mindR} days</h2></div><div class="seg">${[7,14,21].map(n=>`<button class="${UI.mindR===n?'on':''}" data-a="mrange" data-v="${n}">${n} days</button>`).join('')}</div>
-  <div class="card" style="margin-top:12px;padding:12px 8px 10px"><div class="fig chart" id="mchart"></div><div class="legend" style="padding:0 8px"><span><i class="pip" style="background:#500E24"></i>Mood</span><span><i class="pip" style="background:#D8ADB4"></i>Stress</span><span><i class="pip" style="background:#C6A987"></i>Anxiety</span></div></div></section>
+ ${moodCalHTML()}
  <section class="sec"><div class="sec-h"><h2>Guided meditations</h2></div><div class="hscroll meds">${MEDS.map((m,i)=>`<button class="snap" style="background:${m.c}" data-a="go" data-v="med" data-id="${m.id}"><svg class="bg" viewBox="0 0 236 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="${blobPath(i*9+4,180,40,70)}" fill="#D8ADB4" opacity=".35" filter="url(#wc)"/><path d="${blobPath(i*9+5,40,190,60)}" fill="#DFCCB7" opacity=".25" filter="url(#wc)"/></svg><span class="row" style="justify-content:space-between;position:relative"><span class="m">${m.m} min</span>${ic('play')}</span><span class="t">${m.t}</span></button>`).join('')}</div></section>
  <section class="sec"><div class="sec-h"><h2>Breathe</h2></div><div class="card list" style="padding:2px 16px">${BREATHS.map((b,i)=>`<button class="li plain" style="width:100%" data-a="go" data-v="breathe" data-id="${b.id}">${motif('breath',['#D8ADB4','#DFCCB7','#C9A0AA'][i],i+31)}<div class="grow"><div class="t1">${b.n}</div><div class="t2">${b.d}</div></div>${ic('chev')}</button>`).join('')}</div></section>
  <section class="sec"><div class="sec-h"><h2>Affirmations</h2></div><div class="hscroll affs" id="affs">${AFFS.map(a=>`<div class="snap"><p class="a">${a}</p><svg viewBox="0 0 100 100" style="width:30px;height:30px;color:#C6A987;align-self:flex-end" aria-hidden="true"><use href="#logo"/></svg></div>`).join('')}</div><div class="navbtns"><button class="iconbtn" data-a="aff" data-v="-1" aria-label="Previous affirmation">${ic('back')}</button><button class="iconbtn" data-a="aff" data-v="1" aria-label="Next affirmation">${ic('chev')}</button></div></section>
  <section class="sec"><div class="sec-h"><h2>Practices</h2></div><div class="practice"><button data-a="conf">${ic('heart')}<span class="n">Self-confidence exercises</span></button><button data-a="newj" data-t="gratitude">${ic('flower')}<span class="n">Gratitude journal</span></button><button data-a="reflect">${ic('book')}<span class="n">Reflection prompts</span></button><button data-a="support">${ic('circle')}<span class="n">Emotional support</span></button></div></section>
  <section class="sec"><div class="card bord"><h2 style="font-size:23px">Talk to someone</h2><p style="margin-top:8px;color:rgba(245,239,230,.85)">Inès Fontaine, our perinatal psychologist, sees mothers at the clinic or online.</p><button class="btn soft block" style="margin-top:14px" data-a="book" data-svc="psy" data-pro="ines">Book a consultation</button></div></section>
  ${sosHTML()}<div class="foot-space"></div></div>`;
-},after(){
- const keys=Array.from({length:UI.mindR},(_,i)=>ymd(addD(T0(),i-UI.mindR+1))).filter(k=>S.days[k]);
- const P=f=>keys.filter(k=>S.days[k][f]).map(k=>[pd(k),S.days[k][f]]);
- lineChart($('#mchart'),[{pts:P('mood'),c:'#500E24',w:2.6},{pts:P('stress'),c:'#D8ADB4'},{pts:P('anxiety'),c:'#C6A987',dash:'5 4'}],{min:1,max:5,ticks:[1,3,5],yl:v=>({1:'Low',3:'Mid',5:'High'})[v],end:false,r:14,yw:42,label:'Mood, stress and anxiety over recent days'});
 }};
+function moodCalHTML(){
+ const t=T0(),start=addD(wkStart(),-21),keys=Array.from({length:28},(_,i)=>ymd(addD(start,i)));
+ const E=keys.map(k=>S.days[k]).filter(e=>e&&e.mood);
+ const avg=f=>{const v=E.map(e=>e[f]).filter(Boolean);return v.length?Math.round(v.reduce((x,y)=>x+y,0)/v.length):null};
+ const wc={};E.forEach(e=>(e.words||[]).forEach(w=>wc[w]=(wc[w]||0)+1));
+ const top=Object.entries(wc).sort((x,y)=>y[1]-x[1]).slice(0,3).map(x=>trText(x[0]).toLowerCase());
+ const list=a=>a.length>1?a.slice(0,-1).join(', ')+L(' and ',' et ')+a[a.length-1]:a[0];
+ const cells=keys.map(k=>{const d=pd(k),e=S.days[k],fut=d>t,m=e&&e.mood?MOODS[e.mood-1]:null;return`<button class="mc ${k===todayK()?'td':''}" data-a="mday" data-v="${k}" ${fut?'disabled':''} aria-label="${dfmt(d,{weekday:'long',day:'numeric',month:'long'})}${m?', '+m.n:fut?'':L(', no check-in',', pas de relevé')}">${m?moodDot(m):'<i></i>'}<span>${d.getDate()}</span></button>`}).join('');
+ const st=(k,f)=>{const v=avg(f);return`<div><div class="k">${k}</div><div class="v">${v?W5[f][v-1]:'No data'}</div></div>`};
+ return`<section class="sec"><div class="sec-h"><h2>Your last four weeks</h2><span class="small muted">${L(`${E.length} of 28 days`,`${E.length} jours sur 28`)}</span></div><div class="card">
+ <div class="mcal">${[...L('MTWTFSS','LMMJVSD')].map(x=>`<span class="wd">${x}</span>`).join('')}${cells}</div>
+ <div class="legend" style="justify-content:center">${MOODS.map(m=>`<span><i class="pip" style="background:${m.c}"></i>${m.n}</span>`).join('')}</div>
+ ${E.length?`<div class="kv" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)">${st('Usual stress','stress')}${st('Usual anxiety','anxiety')}${st('Usual sleep','sleep')}${st('Usual energy','energy')}</div>${top.length?`<p style="margin-top:14px">${L('Words you used most:','Les mots que vous avez le plus utilisés\u00a0:')} ${list(top)}.</p>`:''}`:'<p class="muted" style="margin-top:14px;text-align:center">Each check-in colours one day. Patterns appear after a week or two.</p>'}
+ <p class="small muted" style="margin-top:10px">Tap a day to see what you noted.</p></div></section>`;
+}
 const sosHTML=()=>`<div class="sos" id="sos"><h2>If you need help now</h2><p class="small" style="margin-top:6px;color:var(--ink)">If you have thoughts of harming yourself or your baby, call 144 now or go to the nearest emergency department.</p>
  <div class="num" style="margin-top:6px"><span class="n">144</span><div><div class="t1">Medical emergency</div><div class="t2">Ambulance, free of charge, in Switzerland</div></div></div>
  <div class="num"><span class="n">112</span><div><div class="t1">European emergency number</div><div class="t2">Works from any phone</div></div></div>
@@ -1074,7 +1368,7 @@ VIEWS.med={tab:'mind',notabs:true,html(p){
  const M=MEDS.find(m=>m.id===p.id)||MEDS[0],tot=M.steps.reduce((a,s)=>a+s[0],0);
  UI.med={id:M.id,t:0,run:false,step:0,voice:UI.med&&UI.med.voice||false,done:false};
  const C=2*Math.PI*108;
- return`<div class="view">${topbar(M.t)}<div class="player"><div class="ring"><svg viewBox="0 0 240 240" aria-hidden="true"><path d="${blobPath(hashS(M.id),120,120,104,.06,9)}" fill="#F2E2E2" filter="url(#wc)"/><circle cx="120" cy="120" r="108" fill="none" stroke="#DFCCB7" stroke-width="3"/><circle id="medring" cx="120" cy="120" r="108" fill="none" stroke="#783548" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 ${C.toFixed(1)}" transform="rotate(-90 120 120)"/></svg><div class="ct"><span id="medt">${Math.floor(tot/60)}:${String(tot%60).padStart(2,'0')}</span><small>${M.m} min guided meditation</small></div></div>
+ return`<div class="view">${topbar(M.t)}<div class="player"><div class="ring"><svg viewBox="0 0 240 240" aria-hidden="true"><path d="${blobPath(hashS(M.id),120,120,104,.06,9)}" fill="#F2E2E2" filter="url(#wc)"/><circle cx="120" cy="120" r="108" fill="none" stroke="#DFCCB7" stroke-width="3"/><circle id="medring" cx="120" cy="120" r="108" fill="none" stroke="#783548" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 ${C.toFixed(1)}" transform="rotate(-90 120 120)"/></svg><div class="ct"><span id="medt">${Math.floor(tot/60)}:${String(tot%60).padStart(2,'0')}</span><small>${L(`${M.m} min guided meditation`,`Méditation guidée de ${M.m} min`)}</small></div></div>
  <p class="step" id="medstep" aria-live="polite">${M.steps[0][1]}</p>
  <div class="ctrl"><button class="iconbtn" data-a="medre" aria-label="Start again">${ic('redo')}</button><button class="play" data-a="medplay" id="medplay" aria-label="Play">${ic('play')}</button><button class="iconbtn" data-a="medvoice" id="medvoice" aria-pressed="${UI.med.voice}" aria-label="Read each step aloud" style="${UI.med.voice?'background:var(--bord);color:var(--ivory)':''}" ${TTS?'':'hidden'}>${ic('sound')}</button></div>
  <p class="small muted" style="margin-top:18px">${TTS?'Turn on the speaker to hear each step read aloud.':'Read each step slowly and let it guide you. The text changes on its own.'}</p></div></div>`;
@@ -1085,17 +1379,17 @@ VIEWS.breathe={tab:'mind',notabs:true,html(p){
  return`<div class="view">${topbar('Breathe')}<div class="breathe"><div class="seg">${BREATHS.map(b=>`<button class="${b.id===B.id?'on':''}" data-a="bpat" data-id="${b.id}">${b.s}</button>`).join('')}</div>
  <h1 style="font-size:28px;margin-top:22px">${B.n}</h1><p class="muted" style="margin-top:6px">${B.d}</p>
  <div class="orbw"><div class="orb" id="orb"></div><div class="lbl" id="blbl" aria-live="polite">Ready when you are</div></div>
- <p class="small muted" style="margin-top:30px" id="bcount">${B.ph.map(x=>`${x[0]} ${x[1]}`).join(', ')}</p>
+ <p class="small muted" style="margin-top:30px" id="bcount">${B.ph.map(x=>`${PHN()[x[0]]} ${x[1]}`).join(', ')}</p>
  <button class="btn block" style="margin-top:16px" data-a="bplay" id="bplay">Begin</button></div></div>`;
 }};
 
 VIEWS.clinic={tab:'clinic',html(){
  const f=UI.svcF,cats=f==='all'?['med','well']:[f];
  const row=s=>`<button class="svc" data-a="svc" data-id="${s.id}">${motif(s.icon,s.col,hashS(s.id))}<span><span class="nm" style="display:block">${s.n}</span><span class="ds" style="display:block">${s.d}</span></span><span class="pr"><b>${chf(s.price)}</b><span>${durTxt(s.dur)}</span></span></button>`;
- const seen=[...new Set(S.bookings.map(b=>b.pro))].slice(0,5);
+ let seen=[...new Set(S.bookings.map(b=>b.pro))].slice(0,5);if(!seen.length)seen=['camille','ines','sophie','ana'];
  return`<div class="view"><div class="scene">${clinicScene()}</div>
  <header class="cl-hd"><h1>The Almavia Clinic</h1><p class="muted" style="margin-top:8px">A house for mothers in Geneva. Velvet, stone, wood and daylight, and people who take their time with you.</p>
- <div class="facts"><div><div class="k">Open</div><div class="v">Mon to Sat</div></div><div><div class="k">Where</div><div class="v">Geneva</div></div><div><div class="k">Team</div><div class="v">${PROS.length} people</div></div></div></header>
+ <div class="facts"><div><div class="k">Open</div><div class="v">Mon to Sat</div></div><div><div class="k">Where</div><div class="v">Geneva</div></div><div><div class="k">Team</div><div class="v">${PROS.length} ${L('people','personnes')}</div></div></div></header>
  <section class="sec"><div class="sec-h"><h2>Inside the clinic</h2></div><div class="hscroll spaces">${SPACES.map(s=>`<div class="snap"><div class="vg">${vignette(s.k)}</div><div class="n">${s.n}</div><div class="d">${s.d}</div></div>`).join('')}</div></section>
  <section class="sec"><div class="sec-h"><h2>Care and experiences</h2></div><div class="seg" role="tablist">${[['all','All'],['med','Medical care'],['well','Wellbeing']].map(([k,n])=>`<button role="tab" aria-selected="${f===k}" class="${f===k?'on':''}" data-a="svcf" data-v="${k}">${n}</button>`).join('')}</div>
  ${cats.map(c=>`<div style="margin-top:18px"><div class="catnote ${c}">${ic(c==='med'?'check':'flower')}<span>${c==='med'?'<b>Medical care.</b> Delivered by licensed health professionals. Ask us about insurance reimbursement.':'<b>Wellbeing and community.</b> These activities complement medical care and never replace it.'}</span></div><div class="list">${SVCS.filter(s=>s.cat===c).map(row).join('')}</div></div>`).join('')}</section>
@@ -1108,8 +1402,8 @@ VIEWS.team={tab:'clinic',html(){
  const seen=new Set(S.bookings.map(b=>b.pro));
  const row=p=>`<button class="pro" data-a="go" data-v="pro" data-id="${p.id}">${avatar(p.name,p.col,hashS(p.id))}<span><span class="nm" style="display:block">${p.name}</span><span class="rl">${p.role}</span></span>${ic('chev')}</button>`;
  return`<div class="view">${topbar('My Care Team')}<header class="hd"><h1>Your care team</h1><p class="sub">Specialists who know your story, so you never have to start from the beginning.</p></header>
- <section class="sec"><div class="sec-h"><h2>People you see</h2></div><div class="list">${PROS.filter(p=>seen.has(p.id)).map(row).join('')}</div></section>
- <section class="sec"><div class="sec-h"><h2>The rest of the team</h2></div><div class="list">${PROS.filter(p=>!seen.has(p.id)).map(row).join('')}</div></section>
+ ${seen.size?`<section class="sec"><div class="sec-h"><h2>People you see</h2></div><div class="list">${PROS.filter(p=>seen.has(p.id)).map(row).join('')}</div></section>
+ <section class="sec"><div class="sec-h"><h2>The rest of the team</h2></div><div class="list">${PROS.filter(p=>!seen.has(p.id)).map(row).join('')}</div></section>`:`<section class="sec"><div class="list">${PROS.map(row).join('')}</div></section>`}
  <section class="sec"><div class="card beige"><h2 style="font-size:22px">Reception</h2><p class="muted" style="margin-top:6px">Monday to Friday 8:00 to 19:00, Saturday 9:00 to 13:00.</p><div class="row" style="margin-top:14px">${ic('phone')}<span class="nowrap">+41 22 555 01 20</span></div><div class="row" style="margin-top:10px">${ic('pin')}<span>Almavia Clinic, Geneva</span></div><button class="btn block" style="margin-top:16px" data-a="go" data-v="thread" data-id="reception">${ic('chat')}Message reception</button></div></section>
  <p class="sample">Team members, hours and phone number are sample content.</p><div class="foot-space"></div></div>`;
 }};
@@ -1119,17 +1413,17 @@ VIEWS.pro={tab:'clinic',html(p){
  const P=PRO[p.id]||PROS[0],offers=SVCS.filter(s=>s.pros.includes(P.id)),nx=nextSlot(P.id,offers[0].id);
  return`<div class="view">${topbar('')}<div class="pro-hero">${avatar(P.name,P.col,hashS(P.id))}<h1>${P.name}</h1><p class="rl">${P.role}</p></div>
  <section class="sec"><div class="card"><p>${P.bio}</p><div class="kv" style="margin-top:16px"><div><div class="k">Focus</div><div style="margin-top:3px">${P.focus}</div></div><div><div class="k">Languages</div><div style="margin-top:3px">${P.langs}</div></div></div></div></section>
- <section class="sec"><div class="sec-h"><h2>Sessions with ${first(P.name)}</h2></div><div class="list">${offers.map(s=>`<button class="svc" data-a="svc" data-id="${s.id}">${motif(s.icon,s.col,hashS(s.id))}<span><span class="nm" style="display:block">${s.n}</span><span class="ds" style="display:block">${s.cat==='med'?'Medical care':'Wellbeing'}</span></span><span class="pr"><b>${chf(s.price)}</b><span>${durTxt(s.dur)}</span></span></button>`).join('')}</div></section>
- ${nx?`<section class="sec"><p class="note">${ic('cal')}<span>Next available: ${relDay(nx.date)} at ${nx.time}.</span></p></section>`:''}
- <section class="sec" style="display:grid;gap:10px"><button class="btn block" data-a="book" data-svc="${offers[0].id}" data-pro="${P.id}">Book with ${first(P.name)}</button><button class="btn ghost block" data-a="go" data-v="thread" data-id="${P.id}">${ic('chat')}Send a message</button></section><div class="foot-space"></div></div>`;
+ <section class="sec"><div class="sec-h"><h2>${L('Sessions with','Séances avec')} ${first(P.name)}</h2></div><div class="list">${offers.map(s=>`<button class="svc" data-a="svc" data-id="${s.id}">${motif(s.icon,s.col,hashS(s.id))}<span><span class="nm" style="display:block">${s.n}</span><span class="ds" style="display:block">${s.cat==='med'?'Medical care':'Wellbeing'}</span></span><span class="pr"><b>${chf(s.price)}</b><span>${durTxt(s.dur)}</span></span></button>`).join('')}</div></section>
+ ${nx?`<section class="sec"><p class="note">${ic('cal')}<span>${L(`Next available: ${relDay(nx.date)} at ${nx.time}.`,`Prochaine disponibilité\u00a0: ${relDay(nx.date).toLowerCase()} à ${nx.time}.`)}</span></p></section>`:''}
+ <section class="sec" style="display:grid;gap:10px"><button class="btn block" data-a="book" data-svc="${offers[0].id}" data-pro="${P.id}">${L('Book with','Réserver avec')} ${first(P.name)}</button><button class="btn ghost block" data-a="go" data-v="thread" data-id="${P.id}">${ic('chat')}Send a message</button></section><div class="foot-space"></div></div>`;
 }};
 
-const WHO=id=>id==='reception'?{name:'Almavia reception',role:'Front desk',col:'#DFCCB7',id}:PRO[id]||PROS[0];
+const WHO=id=>id==='reception'?{name:L('Almavia reception','Accueil Almavia'),role:L('Front desk','Accueil'),col:'#DFCCB7',id}:PRO[id]||PROS[0];
 VIEWS.thread={tab:'clinic',notabs:true,html(p){
- const W=WHO(p.id),M=S.msgs[p.id]||[];
- const tm=at=>{const d=new Date(at);return`${relDay(ymd(d))}, ${d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}`};
+ const W=WHO(p.id),M=S.msgs[p.id]||[];if(p.id==='reception')W.name=L('Almavia reception','Accueil Almavia');
+ const tm=at=>{const d=new Date(at);return`${relDay(ymd(d))}, ${d.toLocaleTimeString(LANG==='fr'?'fr-CH':'en-GB',{hour:'2-digit',minute:'2-digit'})}`};
  return`<div class="view" style="display:flex;flex-direction:column;min-height:100%">${topbar(W.name)}<p class="small muted" style="text-align:center;padding:0 20px">${W.role}</p>
- <div class="thread" id="thread" style="flex:1">${M.length?M.map(m=>`<div class="bub ${m.me?'':'them'}">${esc(m.t)}<span class="tm">${tm(m.at)}</span></div>`).join(''):`<div class="empty" style="margin-top:20px">Write to ${esc(first(W.name))} about your care, a booking or anything on your mind.</div>`}</div>
+ <div class="thread" id="thread" style="flex:1">${M.length?M.map(m=>`<div class="bub ${m.me?'':'them'}">${esc(m.t)}<span class="tm">${tm(m.at)}</span></div>`).join(''):`<div class="empty" style="margin-top:20px">${L(`Write to ${esc(first(W.name))} about your care, a booking or anything on your mind.`,`Écrivez à ${esc(first(W.name))} au sujet de vos soins, d’une réservation ou de tout ce qui vous préoccupe.`)}</div>`}</div>
  <p class="small muted" style="text-align:center;padding:0 24px 6px">Prototype: messages stay on this device and are not sent to anyone.</p>
  <form class="composer" data-f="send" data-id="${esc(p.id)}"><label class="vh" for="msgin">Message</label><input class="inp" id="msgin" placeholder="Write a message" autocomplete="off" maxlength="600"><button class="iconbtn" style="background:var(--bord);color:var(--ivory);width:50px;height:50px;border:0" aria-label="Send message">${ic('chev')}</button></form></div>`;
 },after(){scr.scrollTop=scr.scrollHeight}};
@@ -1153,15 +1447,15 @@ VIEWS.book={tab:'clinic',html(){
  const tabs=`<div class="seg" style="margin:6px 20px 0">${[['new',bk.edit?'Reschedule':'New booking'],['mine','My appointments']].map(([k,n])=>`<button class="${UI.bkTab===k?'on':''}" data-a="bktab" data-v="${k}">${n}</button>`).join('')}</div>`;
  if(UI.bkTab==='mine'){
   const up=upcoming(),pa=pastB();
-  return`<div class="view">${topbar('Book a Session')}${tabs}<section class="sec" style="margin-top:20px"><h2 class="h">Upcoming</h2>${up.map(b=>`<div class="appt"><div class="when"><span class="time">${b.time}</span><div><div class="t1">${SVC[b.svc].n}</div><div class="small muted">${relDay(b.date)}${relDay(b.date).length<10?', '+dfmt(pd(b.date),{day:'numeric',month:'long'}):''}, with ${PRO[b.pro].name}</div></div></div><div class="bt"><button class="btn ghost sm" data-a="bkres" data-id="${b.id}">${ic('redo')}Reschedule</button><button class="btn ghost sm" data-a="bkcancel" data-id="${b.id}">Cancel</button>${b.remind?`<span class="row small muted" style="gap:5px;margin-left:auto">${ic('bell')}Reminder on</span>`:''}</div></div>`).join('')||'<div class="empty" style="margin-top:10px">Nothing booked. Your next session will appear here and on your Home screen.</div>'}</section>
-  <section class="sec"><h2 class="h">Past</h2>${pa.map(b=>`<div class="appt past"><div class="when"><span class="small muted nowrap" style="min-width:64px">${dfmt(pd(b.date),{day:'numeric',month:'short'})}</span><div class="grow"><div class="t1">${SVC[b.svc].n}</div><div class="small muted">${b.st==='cancelled'?'Cancelled':'Attended'}, with ${first(PRO[b.pro].name)}</div></div><button class="lnk" data-a="book" data-svc="${b.svc}" data-pro="${b.pro}">Book again</button></div></div>`).join('')}</section><div class="foot-space"></div></div>`;
+  return`<div class="view">${topbar('Book a Session')}${tabs}<section class="sec" style="margin-top:20px"><h2 class="h">Upcoming</h2>${up.map(b=>`<div class="appt"><div class="when"><span class="time">${b.time}</span><div><div class="t1">${SVC[b.svc].n}</div><div class="small muted">${relDay(b.date)}${dayDiff(T0(),pd(b.date))<=1?', '+dfmt(pd(b.date),{day:'numeric',month:'long'}).toLowerCase():''}, ${L('with','avec')} ${PRO[b.pro].name}</div></div></div><div class="bt"><button class="btn ghost sm" data-a="bkres" data-id="${b.id}">${ic('redo')}Reschedule</button><button class="btn ghost sm" data-a="bkcancel" data-id="${b.id}">Cancel</button>${b.remind?`<span class="row small muted" style="gap:5px;margin-left:auto">${ic('bell')}Reminder on</span>`:''}</div></div>`).join('')||'<div class="empty" style="margin-top:10px">Nothing booked. Your next session will appear here and on your Home screen.</div>'}</section>
+  <section class="sec"><h2 class="h">Past</h2>${pa.map(b=>`<div class="appt past"><div class="when"><span class="small muted nowrap" style="min-width:64px">${dfmt(pd(b.date),{day:'numeric',month:'short'})}</span><div class="grow"><div class="t1">${SVC[b.svc].n}</div><div class="small muted">${b.st==='cancelled'?L('Cancelled','Annulée'):L('Attended','Effectuée')}, ${L('with','avec')} ${first(PRO[b.pro].name)}</div></div><button class="lnk" data-a="book" data-svc="${b.svc}" data-pro="${b.pro}">Book again</button></div></div>`).join('')}</section><div class="foot-space"></div></div>`;
  }
  const pros=s?s.pros:[];const sl=bk.date?slotsFor(bk.pro,bk.date,bk.svc):[];const ok=bk.svc&&bk.pro&&bk.date&&bk.time&&sl.includes(bk.time);
  return`<div class="view">${topbar('Book a Session')}${tabs}<div style="padding:0 20px">
- <div class="bk-sec"><h2>Activity</h2><button class="pick" data-a="bkpick">${s?motif(s.icon,s.col,hashS(s.id)):motif('plus','#ECE2D5',5)}<span><span class="nm" style="display:block">${s?s.n:'Choose an activity'}</span><span class="small muted">${s?`${durTxt(s.dur)}, ${chf(s.price)}, ${s.cat==='med'?'medical care':'wellbeing'}`:'Care, movement, workshops and circles'}</span></span>${ic('chev')}</button></div>
+ <div class="bk-sec"><h2>Activity</h2><button class="pick" data-a="bkpick">${s?motif(s.icon,s.col,hashS(s.id)):motif('plus','#ECE2D5',5)}<span><span class="nm" style="display:block">${s?s.n:'Choose an activity'}</span><span class="small muted">${s?`${durTxt(s.dur)}, ${chf(s.price)}, ${s.cat==='med'?L('medical care','soin médical'):L('wellbeing','bien-être')}`:'Care, movement, workshops and circles'}</span></span>${ic('chev')}</button></div>
  ${s?`<div class="bk-sec"><h2>With</h2><div class="chips">${pros.map(id=>`<button class="chip ${bk.pro===id?'on':''}" aria-pressed="${bk.pro===id}" data-a="bkpro" data-v="${id}">${PRO[id].name}</button>`).join('')}</div></div>`:''}
  ${s&&bk.pro?`<div class="bk-sec"><h2>Date</h2><div class="card" style="padding:12px">${calHTML(bk)}</div></div>`:''}
- ${bk.date?`<div class="bk-sec"><h2>Time on ${dfmt(pd(bk.date),{weekday:'long',day:'numeric',month:'long'})}</h2>${sl.length?`<div class="slots">${sl.map(t=>`<button class="slot ${bk.time===t?'on':''}" aria-pressed="${bk.time===t}" data-a="bktime" data-v="${t}">${t}</button>`).join('')}</div>`:'<p class="muted">No times left that day. Try another date.</p>'}</div>`:''}
+ ${bk.date?`<div class="bk-sec"><h2>${L('Time on','Horaire du')} ${LANG==='fr'?dfmt(pd(bk.date),{weekday:'long',day:'numeric',month:'long'}).toLowerCase():dfmt(pd(bk.date),{weekday:'long',day:'numeric',month:'long'})}</h2>${sl.length?`<div class="slots">${sl.map(t=>`<button class="slot ${bk.time===t?'on':''}" aria-pressed="${bk.time===t}" data-a="bktime" data-v="${t}">${t}</button>`).join('')}</div>`:'<p class="muted">No times left that day. Try another date.</p>'}</div>`:''}
  <div class="bk-sec"><h2>Summary</h2><div class="card">${ok?`<div class="sumrow"><span class="k">Activity</span><span class="v">${s.n}</span></div><div class="sumrow"><span class="k">With</span><span class="v">${PRO[bk.pro].name}</span></div><div class="sumrow"><span class="k">When</span><span class="v">${dfmt(pd(bk.date),{weekday:'short',day:'numeric',month:'long'})}, ${bk.time}</span></div><div class="sumrow"><span class="k">Duration</span><span class="v">${durTxt(s.dur)}</span></div><div class="sumrow"><span class="k">Where</span><span class="v">Almavia Clinic, Geneva</span></div><div class="sumrow" style="align-items:baseline"><span class="k">Indicative price</span><span class="total nowrap">${chf(s.price)}</span></div>`:'<p class="muted">Choose an activity, a person, a date and a time.</p>'}
   <div class="setrow" style="border-top:1px solid var(--line);margin-top:6px"><span><span style="font-weight:500;display:block">Reminder</span><span class="small muted">The day before, in your notifications</span></span><button class="switch ${bk.remind?'on':''}" role="switch" aria-checked="${bk.remind}" aria-label="Reminder" data-a="bkremind"></button></div>
   <div class="field"><label for="bknote">Note for your practitioner <span class="opt">(optional)</span></label><textarea class="inp" id="bknote" data-in="bknote" rows="3" placeholder="Anything you would like them to know">${esc(bk.note)}</textarea></div></div></div>
@@ -1171,16 +1465,16 @@ function calHTML(bk){
  const m=pd(bk.month),y=m.getFullYear(),mo=m.getMonth(),n=new Date(y,mo+1,0).getDate(),lead=(new Date(y,mo,1).getDay()+6)%7,t=T0(),max=addD(t,90);
  const canPrev=new Date(y,mo,1)>new Date(t.getFullYear(),t.getMonth(),1),canNext=new Date(y,mo+1,1)<=max;
  let cells='';for(let i=0;i<lead;i++)cells+='<span></span>';
- for(let d=1;d<=n;d++){const dt=new Date(y,mo,d),k=ymd(dt),dis=dt<t||dt>max||dt.getDay()===0,av=!dis&&slotsFor(bk.pro,k,bk.svc).length>0;cells+=`<button class="${av?'av':''} ${bk.date===k?'sel':''} ${k===todayK()?'td':''}" data-a="bkdate" data-v="${k}" ${dis||!av?'disabled':''} aria-label="${dfmt(dt,{weekday:'long',day:'numeric',month:'long'})}${av?', available':', unavailable'}">${d}</button>`}
- return`<div class="cal-h"><button class="iconbtn" data-a="bkmon" data-v="-1" ${canPrev?'':'disabled'} aria-label="Previous month">${ic('back')}</button><b>${new Date(y,mo,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</b><button class="iconbtn" data-a="bkmon" data-v="1" ${canNext?'':'disabled'} aria-label="Next month">${ic('chev')}</button></div><div class="cal">${['M','T','W','T','F','S','S'].map(x=>`<span class="wd">${x}</span>`).join('')}${cells}</div><p class="small muted" style="margin-top:8px">Dots mark days with free times. The clinic is closed on Sundays.</p>`;
+ for(let d=1;d<=n;d++){const dt=new Date(y,mo,d),k=ymd(dt),dis=dt<t||dt>max||dt.getDay()===0,av=!dis&&slotsFor(bk.pro,k,bk.svc).length>0;cells+=`<button class="${av?'av':''} ${bk.date===k?'sel':''} ${k===todayK()?'td':''}" data-a="bkdate" data-v="${k}" ${dis||!av?'disabled':''} aria-label="${dfmt(dt,{weekday:'long',day:'numeric',month:'long'})}${av?L(', available',', disponible'):L(', unavailable',', indisponible')}">${d}</button>`}
+ return`<div class="cal-h"><button class="iconbtn" data-a="bkmon" data-v="-1" ${canPrev?'':'disabled'} aria-label="Previous month">${ic('back')}</button><b>${dfmt(new Date(y,mo,1),{month:'long',year:'numeric'})}</b><button class="iconbtn" data-a="bkmon" data-v="1" ${canNext?'':'disabled'} aria-label="Next month">${ic('chev')}</button></div><div class="cal">${[...L('MTWTFSS','LMMJVSD')].map(x=>`<span class="wd">${x}</span>`).join('')}${cells}</div><p class="small muted" style="margin-top:8px">Dots mark days with free times. The clinic is closed on Sundays.</p>`;
 }
 
 VIEWS.journal={tab:'home',html(){
- const f=UI.jf,L=S.journal.filter(j=>f==='all'||j.type===f).sort((a,b)=>b.d.localeCompare(a.d));
+ const f=UI.jf,JL=S.journal.filter(j=>f==='all'||j.type===f).sort((a,b)=>b.d.localeCompare(a.d));
  return`<div class="view">${topbar('Journal')}<header class="hd"><h1>Your journal</h1><p class="sub">Private. Only you can read it.</p></header>
  <section class="sec" style="margin-top:18px"><div class="chips">${[['all','All'],...Object.entries(JTYPES)].map(([k,n])=>`<button class="chip ${f===k?'on':''}" aria-pressed="${f===k}" data-a="jf" data-v="${k}">${n}</button>`).join('')}</div>
  <button class="btn block" style="margin-top:16px" data-a="newj" data-t="${f==='all'?'personal':f}">${ic('edit')}New entry</button>
- ${L.map(j=>`<button class="jr plain" style="width:100%" data-a="editj" data-id="${j.id}"><span class="jh"><span class="tag ${j.type==='recovery'?'well':''}">${JTYPES[j.type]}</span><span class="row small muted" style="gap:8px">${j.mood?moodDot(MOODS[j.mood-1],20):''}${relDay(j.d)}</span></span><p class="tx">${esc(j.text)}</p></button>`).join('')||'<div class="empty" style="margin-top:14px">No entries here yet.</div>'}</section><div class="foot-space"></div></div>`;
+ ${JL.map(j=>`<button class="jr plain" style="width:100%" data-a="editj" data-id="${j.id}"><span class="jh"><span class="tag ${j.type==='recovery'?'well':''}">${JTYPES[j.type]}</span><span class="row small muted" style="gap:8px">${j.mood?moodDot(MOODS[j.mood-1],20):''}${relDay(j.d)}</span></span><p class="tx">${esc(j.text)}</p></button>`).join('')||'<div class="empty" style="margin-top:14px">No entries here yet.</div>'}</section><div class="foot-space"></div></div>`;
 }};
 
 VIEWS.notifs={tab:'home',html(){
@@ -1188,18 +1482,20 @@ VIEWS.notifs={tab:'home',html(){
  return`<div class="view">${topbar('Notifications',`<button class="lnk" data-a="readall" style="width:auto">Mark read</button>`)}<section class="sec" style="margin-top:10px"><div class="card" style="padding:2px 16px">${N.map(n=>`<button class="notif plain ${S.readN[n.id]?'read':''}" style="width:100%" data-a="notif" data-id="${esc(n.id)}"><span class="dotu"></span><div class="grow"><div class="t1">${esc(n.t)}</div><div class="small muted">${esc(n.d)}</div><div class="small muted" style="margin-top:4px">${relDay(n.at)}</div></div></button>`).join('')||'<div class="empty" style="margin:12px 0">You are all caught up.</div>'}</div></section><div class="foot-space"></div></div>`;
 }};
 
-const ansTxt=(k,v)=>{if(v==null||v===''||(Array.isArray(v)&&!v.length))return'Not answered';if(k==='energy'||k==='sleep')return W5[k][v-1];if(k==='birth')return dfmt(pd(v),{day:'numeric',month:'long',year:'numeric'});if(k==='age')return v+' years';return Array.isArray(v)?v.join(', '):v};
+const ansTxt=(k,v)=>{if(v==null||v===''||(Array.isArray(v)&&!v.length))return'Not answered';if(k==='energy'||k==='sleep')return W5[k][v-1];if(k==='birth')return dfmt(pd(v),{day:'numeric',month:'long',year:'numeric'});if(k==='age')return v+L(' years',' ans');return Array.isArray(v)?v.map(trText).join(', '):trText(v)};
 VIEWS.profile={tab:'home',html(){
  const P=S.profile;
- return`<div class="view">${topbar('Profile')}<div class="prof">${avatar(P.name,'#D8ADB4',3)}<div><h1 style="font-size:30px">${esc(P.name)}</h1><p class="muted">Week ${weekNo()} since birth</p></div></div>
+ return`<div class="view">${topbar('Profile')}<div class="prof">${avatar(P.name,'#D8ADB4',3)}<div><h1 style="font-size:30px">${esc(P.name)}</h1><p class="muted">${L(`Week ${weekNo()} since birth`,`Semaine ${weekNo()} depuis la naissance`)}</p></div></div>
  <section class="sec"><div class="sec-h"><h2>Your answers</h2><button class="lnk" data-a="editob" data-i="0">Edit</button></div><div class="card list ans" style="padding:2px 16px">${QS.map((q,i)=>`<button class="li plain" style="width:100%" data-a="editob" data-i="${i}"><div class="grow"><div class="k">${QLAB[q.k]}</div><div style="margin-top:2px">${esc(ansTxt(q.k,P[q.k]))}</div></div>${ic('edit')}</button>`).join('')}</div></section>
- <section class="sec"><div class="sec-h"><h2>Preferences</h2></div><div class="card" style="padding:2px 16px">${[['remind','Appointment reminders','The day before each session'],['checkin','Daily check-in reminder','A gentle evening prompt'],['kind','Kind messages','A short note on Home and in My Mind']].map(([k,n,d])=>`<div class="setrow"><span><span style="font-weight:500;display:block">${n}</span><span class="small muted">${d}</span></span><button class="switch ${S.prefs[k]?'on':''}" role="switch" aria-checked="${!!S.prefs[k]}" aria-label="${n}" data-a="pref" data-v="${k}"></button></div>`).join('')}</div></section>
- <section class="sec"><div class="sec-h"><h2>Your data</h2></div><div class="card"><p class="note">${ic('lock')}<span>In this prototype, everything you enter stays in this browser, on this device.</span></p><div style="display:grid;gap:8px;margin-top:14px"><button class="btn ghost block" data-a="signout">Sign out</button><button class="lnk" style="justify-self:center" data-a="reset">Reset sample data</button></div></div></section><div class="foot-space"></div></div>`;
+ <section class="sec"><div class="sec-h"><h2>Preferences</h2></div><div class="card" style="padding:2px 16px"><div class="setrow"><span><span style="font-weight:500;display:block">Language</span><span class="small muted">Français or English</span></span><div class="seg" style="min-width:132px"><button data-a="lang" data-v="fr">FR</button><button data-a="lang" data-v="en">EN</button></div></div>${[['remind','Appointment reminders','The day before each session'],['checkin','Daily check-in reminder','A gentle evening prompt'],['kind','Kind messages','A short note on Home and in My Mind']].map(([k,n,d])=>`<div class="setrow"><span><span style="font-weight:500;display:block">${n}</span><span class="small muted">${d}</span></span><button class="switch ${S.prefs[k]?'on':''}" role="switch" aria-checked="${!!S.prefs[k]}" aria-label="${n}" data-a="pref" data-v="${k}"></button></div>`).join('')}</div></section>
+ <section class="sec"><div class="sec-h"><h2>Your data</h2></div><div class="card"><p class="note">${ic('lock')}<span>In this prototype, everything you enter stays in this browser, on this device.</span></p><div style="display:grid;gap:8px;margin-top:14px"><button class="btn ghost block" data-a="signout">Sign out</button>${S.demo?'<button class="lnk" style="justify-self:center" data-a="reset">Reset sample data</button>':'<button class="lnk" style="justify-self:center" data-a="wipe">Delete my data from this device</button>'}</div></div></section><div class="foot-space"></div></div>`;
 }};
 
 /* ---------- engine ---------- */
 const scr=$('#scr'),tabsEl=$('#tabs'),sheet=$('#sheet'),sheetp=$('#sheetp'),toastEl=$('#toast'),app=$('#app');
-const WELCOME=scr.innerHTML;
+const WELCOME=scr.innerHTML,TABS_HTML=tabsEl.innerHTML,panelEl=$('.panel'),PANEL_HTML=panelEl?panelEl.innerHTML:'';
+function langUI(){document.querySelectorAll('[data-a=lang]').forEach(b=>{const on=b.dataset.v===LANG;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+function translateChrome(){tabsEl.setAttribute('aria-label',L('Main','Principal'));tabsEl.innerHTML=TABS_HTML;if(panelEl){panelEl.innerHTML=PANEL_HTML;translate(panelEl)}translate(tabsEl)}
 function render(keep){
  const st=keep?scr.scrollTop:0;
  TIMERS.forEach(t=>{clearInterval(t);clearTimeout(t)});TIMERS=[];
@@ -1207,7 +1503,7 @@ function render(keep){
  if(TTS&&!keep){try{TTS.stop()}catch(e){}}
  UI.brRun=false;
  const V=VIEWS[cur.v]||VIEWS.home;
- scr.innerHTML=V.html(cur.p||{});
+ scr.innerHTML=V.html(cur.p||{});translate(scr);tabsEl.innerHTML=TABS_HTML;translate(tabsEl);langUI();
  const show=!!(S&&S.signed)&&!V.notabs;
  tabsEl.hidden=!show;scr.classList.toggle('has-tabs',show);
  tabsEl.querySelectorAll('.tab').forEach(t=>{const on=t.dataset.v===V.tab;t.classList.toggle('on',on);if(on)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
@@ -1215,22 +1511,36 @@ function render(keep){
  if(V.after)V.after(cur.p||{});
 }
 const rerender=()=>render(true);
-function go(v,p={}){
- if(TABS.includes(v)||v==='welcome'||v==='ob')hist.length=0;
- else if(cur.v!=='welcome'&&cur.v!=='ob'&&!(cur.v===v&&JSON.stringify(cur.p)===JSON.stringify(p)))hist.push(cur);
+let pushed=0;
+const hpush=()=>{try{history.pushState({almavia:1},'');pushed++}catch(e){}};
+function go(v,p={},o={}){
+ const prev=cur,same=prev.v===v&&JSON.stringify(prev.p)===JSON.stringify(p);
+ const deeper=!TABS.includes(v)&&v!=='welcome'&&v!=='ob'&&prev.v!=='welcome'&&prev.v!=='ob'&&!same;
+ const obFwd=v==='ob'&&prev.v==='ob'&&(p.i||0)>(prev.p.i||0);
+ const tabAway=TABS.includes(v)&&v!=='home'&&prev.v==='home';
+ if(TABS.includes(v)||v==='welcome'||v==='ob')hist.length=0;else if(deeper)hist.push(prev);
  cur={v,p};render();
+ if(!o.pop&&(deeper||obFwd||tabAway))hpush();
 }
+window.addEventListener('popstate',()=>{
+ pushed=Math.max(0,pushed-1);
+ if(!sheet.hidden){closeSheet();hpush();return}
+ if(cur.v==='ob'&&(cur.p.i||0)>0){go('ob',{i:cur.p.i-1},{pop:true});return}
+ if(hist.length){cur=hist.pop();render();return}
+ if(TABS.includes(cur.v)&&cur.v!=='home'&&S&&S.signed){go('home',{},{pop:true});return}
+ history.back();
+});
 function back(){const h=hist.pop();if(h){cur=h;render()}else go(S&&S.signed?'home':'welcome')}
 function openSheet(html){
- sheetp.innerHTML='<div class="grab" aria-hidden="true"></div>'+html;sheet.hidden=false;sheetp.scrollTop=0;
+ sheetp.innerHTML='<div class="grab" aria-hidden="true"></div>'+html;translate(sheetp);langUI();sheet.hidden=false;sheetp.scrollTop=0;
  requestAnimationFrame(()=>requestAnimationFrame(()=>sheet.classList.add('open')));
  setTimeout(()=>{const f=sheetp.querySelector('[data-autofocus]');if(f)try{f.focus({preventScroll:true})}catch(e){}},340);
 }
 function closeSheet(){sheet.classList.remove('open');setTimeout(()=>{if(!sheet.classList.contains('open')){sheet.hidden=true;sheetp.innerHTML=''}},280)}
 const closeSheetIf=()=>{if(!sheet.hidden)closeSheet()};
 sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
-let tt;function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),2400)}
-const speak=t=>{if(!TTS)return;try{Promise.resolve(TTS.speak(t,{voice:'airy',rate:.9,language:'en'})).catch(()=>{})}catch(e){}};
+let tt;function toast(m){toastEl.textContent=trText(m);toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),2400)}
+const speak=t=>{if(!TTS)return;try{Promise.resolve(TTS.speak(t,{voice:'airy',rate:.9,language:LANG})).catch(()=>{})}catch(e){}};
 function readPhoto(file,cb){
  const fr=new FileReader();
  fr.onload=()=>{const img=new Image();img.onload=()=>{try{const s=Math.min(1,520/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.74))}catch(e){cb(null)}};img.onerror=()=>cb(null);img.src=fr.result};
@@ -1279,7 +1589,7 @@ function jRender(){
 function stopBreath(){
  UI.brRun=false;clearTimeout(UI.brTo);const orb=$('#orb'),l=$('#blbl'),b=$('#bplay');
  if(orb){orb.style.transitionDuration='1.2s';orb.style.transform='scale(1)'}
- if(l)l.textContent='Well done';if(b)b.textContent='Begin again';
+ if(l)l.textContent=L('Well done','Bravo');if(b)b.textContent=L('Begin again','Recommencer');
  if(Date.now()-(UI.brT0||Date.now())>=60000){const B=BREATHS.find(x=>x.id===UI.br);S.log.push({d:todayK(),k:'mind',m:'breathe',x:B.id,t:B.n});save();toast('Added to your week')}
 }
 function medTick(){
@@ -1288,17 +1598,19 @@ function medTick(){
  const C=2*Math.PI*108,ring=$('#medring');if(ring)ring.setAttribute('stroke-dasharray',`${(C*Math.min(1,m.t/tot)).toFixed(1)} ${C.toFixed(1)}`);
  const left=Math.max(0,tot-m.t),te=$('#medt');if(te)te.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
  if(st!==m.step&&m.t<tot){m.step=st;setStep(M.steps[st][1]);if(m.voice)speak(M.steps[st][1])}
- if(m.t>=tot){m.run=false;m.done=true;clearInterval(m.iv);setStep('Complete. Take a moment before you move on.');const b=$('#medplay');if(b){b.innerHTML=ic('redo');b.setAttribute('aria-label','Start again')}S.log.push({d:todayK(),k:'mind',m:'meditate',x:M.id,t:M.t+', a guided meditation'});save();toast('Meditation complete')}
+ if(m.t>=tot){m.run=false;m.done=true;clearInterval(m.iv);setStep(L('Complete. Take a moment before you move on.','Terminé. Prenez un moment avant de reprendre.'));const b=$('#medplay');if(b){b.innerHTML=ic('redo');b.setAttribute('aria-label',L('Start again','Recommencer'))}S.log.push({d:todayK(),k:'mind',m:'meditate',x:M.id,t:M.t});save();toast('Meditation complete')}
 }
 function setStep(t){const e=$('#medstep');if(!e)return;e.style.opacity=0;setTimeout(()=>{e.textContent=t;e.style.opacity=1},380)}
 
 /* ---------- actions ---------- */
 const A={
- start(){UI.ob={name:'',age:'',birth:'',birthType:'',bodyNow:'',emotions:[],energy:null,sleep:null,discomforts:[],goals:[],activities:[],support:[]};UI.obEdit=false;go('ob',{i:0})},
- signin(){S=load()||demo();S.signed=true;save();go('home')},
+ start(){closeSheetIf();UI.ob={name:'',age:'',birth:'',birthType:'',bodyNow:'',emotions:[],energy:null,sleep:null,discomforts:[],goals:[],activities:[],support:[]};UI.obEdit=false;go('ob',{i:0})},
+ signin(){const a=load();if(a){S=a;S.signed=true;save();go('home');return}openSheet(`${sheetHead('No account on this device')}<p style="margin-top:6px">In this prototype, an account is saved on the device where it was created. Create yours in two minutes, or explore the demo account.</p><div style="display:grid;gap:8px;margin-top:20px"><button class="btn block" data-a="start">Create my account</button><button class="btn ghost block" data-a="demo">Explore the demo</button></div>`)},
+ demo(){closeSheetIf();S=load(DKEY)||demo();S.signed=true;UI.draft=null;UI.bk=null;save();go('home')},
  tab(el){closeSheetIf();go(el.dataset.v)},
+ lang(el){const l=el.dataset.v;if(l===LANG)return;LANG=l;try{localStorage.setItem('almavia.lang',l)}catch(e){}applyLang();if(S&&S.demo){const sg=S.signed;S=demo();S.signed=sg;save()}UI.draft=null;UI.bk=null;translateChrome();render(true);if(!sheet.hidden){closeSheet()}toast(L('English','Français'))},
  go(el){closeSheetIf();const v=el.dataset.v;if(el.dataset.tab)UI.bkTab=el.dataset.tab;if(v==='book'&&!UI.bk)UI.bk=newBk();go(v,el.dataset.id?{id:el.dataset.id}:{})},
- back(){closeSheetIf();back()},
+ back(){closeSheetIf();if(pushed>0)history.back();else back()},
  close(){closeSheet()},
  mood(el){const v=+el.dataset.v,k=todayK();S.days[k]={...(S.days[k]||{}),mood:v};if(UI.draft&&UI.draft.day===k)UI.draft.mood=v;save();rerender()},
  done(el){const x=el.dataset.x,e=EX[x],k=todayK(),i=S.log.findIndex(l=>l.d===k&&l.x===x);if(i>=0)S.log.splice(i,1);else{S.log.push({d:k,k:'move',m:e.mod,x,t:e.t});toast('Lovely. Marked as done.')}save();rerender()},
@@ -1352,40 +1664,43 @@ const A={
   const bk=UI.bk,s=SVC[bk.svc];if(!(bk.svc&&bk.pro&&bk.date&&bk.time))return;let b=null;
   if(bk.edit){b=S.bookings.find(x=>x.id===bk.edit);if(b)Object.assign(b,{svc:bk.svc,pro:bk.pro,date:bk.date,time:bk.time,remind:bk.remind,note:bk.note,st:'up'})}
   if(!b){b={id:uid(),svc:bk.svc,pro:bk.pro,date:bk.date,time:bk.time,st:'up',remind:bk.remind,note:bk.note};S.bookings.push(b)}
-  const nid=uid(),wasEdit=!!bk.edit;S.notifs.unshift({id:nid,t:wasEdit?'Session moved':'Booking confirmed',d:`${s.n}, ${dfmt(pd(b.date))} at ${b.time} with ${first(PRO[b.pro].name)}.`,at:todayK(),go:'book'});S.readN[nid]=true;
+  const nid=uid(),wasEdit=!!bk.edit;S.notifs.unshift({id:nid,t:wasEdit?L('Session moved','Séance déplacée'):L('Booking confirmed','Réservation confirmée'),d:L(`${s.n}, ${dfmt(pd(b.date))} at ${b.time} with ${first(PRO[b.pro].name)}.`,`${s.n}, ${dfmt(pd(b.date))} à ${b.time} avec ${first(PRO[b.pro].name)}.`),at:todayK(),go:'book'});S.readN[nid]=true;
   UI.bk=newBk();save();rerender();
-  openSheet(`<div class="confirm"><div class="sp"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#logo"/></svg></div><h2 style="font-size:30px">${wasEdit?'Your session has moved':'You\'re booked'}</h2><p style="margin-top:10px">${s.n} with ${PRO[b.pro].name}</p><p class="total" style="margin-top:12px">${dfmt(pd(b.date),{weekday:'long',day:'numeric',month:'long'})}, ${b.time}</p><p class="muted" style="margin-top:12px">It now appears on your Home screen.${b.remind?' We will remind you the day before.':''}</p><div style="display:grid;gap:8px;margin-top:22px"><button class="btn block" data-a="tab" data-v="home">Back to Home</button><button class="btn ghost block" data-a="bkmine">See my appointments</button></div></div>`);
+  openSheet(`<div class="confirm"><div class="sp"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#logo"/></svg></div><h2 style="font-size:30px">${wasEdit?L('Your session has moved','Votre séance a été déplacée'):L('You\'re booked','C’est réservé')}</h2><p style="margin-top:10px">${s.n} ${L('with','avec')} ${PRO[b.pro].name}</p><p class="total" style="margin-top:12px">${dfmt(pd(b.date),{weekday:'long',day:'numeric',month:'long'})}, ${b.time}</p><p class="muted" style="margin-top:12px">${L('It now appears on your Home screen.','Elle apparaît maintenant sur votre accueil.')}${b.remind?L(' We will remind you the day before.',' Nous vous la rappellerons la veille.'):''}</p><div style="display:grid;gap:8px;margin-top:22px"><button class="btn block" data-a="tab" data-v="home">Back to Home</button><button class="btn ghost block" data-a="bkmine">See my appointments</button></div></div>`);
  },
  bknew(){UI.bk=newBk();rerender()},
  bkmine(){closeSheetIf();UI.bkTab='mine';if(cur.v==='book')render();else go('book')},
  bkres(el){const b=S.bookings.find(x=>x.id===el.dataset.id);if(!b)return;const d=pd(b.date);UI.bk={...newBk({svc:b.svc,pro:b.pro,edit:b.id}),date:b.date,time:b.time,note:b.note||'',remind:b.remind,month:ymd(new Date(d.getFullYear(),d.getMonth(),1))};UI.bkTab='new';render()},
- bkcancel(el){const b=S.bookings.find(x=>x.id===el.dataset.id);if(!b)return;openSheet(`${sheetHead('Cancel this session?')}<p style="margin-top:8px">${SVC[b.svc].n} with ${PRO[b.pro].name}, ${dfmt(pd(b.date),{weekday:'long',day:'numeric',month:'long'})} at ${b.time}.</p><p class="small muted" style="margin-top:8px">You can book again at any time.</p><div style="display:grid;gap:8px;margin-top:20px"><button class="btn block" data-a="bkcancel2" data-id="${b.id}">Cancel session</button><button class="btn ghost block" data-a="close">Keep it</button></div>`)},
- bkcancel2(el){const b=S.bookings.find(x=>x.id===el.dataset.id);if(b){b.st='cancelled';const nid=uid();S.notifs.unshift({id:nid,t:'Session cancelled',d:`${SVC[b.svc].n}, ${dfmt(pd(b.date))} at ${b.time}.`,at:todayK(),go:'book'});S.readN[nid]=true;save()}closeSheet();toast('Session cancelled');rerender()},
+ bkcancel(el){const b=S.bookings.find(x=>x.id===el.dataset.id);if(!b)return;openSheet(`${sheetHead('Cancel this session?')}<p style="margin-top:8px">${L(`${SVC[b.svc].n} with ${PRO[b.pro].name}, ${dfmt(pd(b.date),{weekday:'long',day:'numeric',month:'long'})} at ${b.time}.`,`${SVC[b.svc].n} avec ${PRO[b.pro].name}, ${dfmt(pd(b.date),{weekday:'long',day:'numeric',month:'long'}).toLowerCase()} à ${b.time}.`)}</p><p class="small muted" style="margin-top:8px">You can book again at any time.</p><div style="display:grid;gap:8px;margin-top:20px"><button class="btn block" data-a="bkcancel2" data-id="${b.id}">Cancel session</button><button class="btn ghost block" data-a="close">Keep it</button></div>`)},
+ bkcancel2(el){const b=S.bookings.find(x=>x.id===el.dataset.id);if(b){b.st='cancelled';const nid=uid();S.notifs.unshift({id:nid,t:L('Session cancelled','Séance annulée'),d:L(`${SVC[b.svc].n}, ${dfmt(pd(b.date))} at ${b.time}.`,`${SVC[b.svc].n}, ${dfmt(pd(b.date))} à ${b.time}.`),at:todayK(),go:'book'});S.readN[nid]=true;save()}closeSheet();toast('Session cancelled');rerender()},
  newj(el){jOpen(null,el.dataset.t||'personal')},
  editj(el){const j=S.journal.find(x=>x.id===el.dataset.id);if(j)jOpen(j)},
  jtype(el){const ta=$('#jtext');if(ta)UI.jd.text=ta.value;UI.jd.type=el.dataset.v;jRender()},
  jprompt(el){const ta=$('#jtext');if(!ta)return;ta.value=(ta.value.trim()?ta.value.trimEnd()+'\n\n':'')+el.dataset.v+'\n';UI.jd.text=ta.value;try{ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}catch(e){}},
  jmood(el){const v=+el.dataset.v;UI.jd.mood=UI.jd.mood===v?null:v;document.querySelectorAll('#jmood button').forEach(b=>{const on=+b.dataset.v===UI.jd.mood;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})},
- jsave(){const t=(($('#jtext')||{}).value||'').trim();if(!t){toast('Write a few words first');return}const d=UI.jd;if(d.id){const j=S.journal.find(x=>x.id===d.id);if(j)Object.assign(j,{type:d.type,text:t,mood:d.mood})}else{S.journal.push({id:uid(),d:todayK(),type:d.type,text:t,mood:d.mood});S.log.push({d:todayK(),k:'journal',m:d.type,x:'',t:'Journal entry'})}save();closeSheet();toast('Saved to your journal');rerender()},
- jdel(el){if(el.dataset.sure!=='1'){el.dataset.sure='1';el.textContent='Tap again to delete';return}S.journal=S.journal.filter(j=>j.id!==UI.jd.id);save();closeSheet();toast('Entry deleted');rerender()},
+ jsave(){const t=(($('#jtext')||{}).value||'').trim();if(!t){toast('Write a few words first');return}const d=UI.jd;if(d.id){const j=S.journal.find(x=>x.id===d.id);if(j)Object.assign(j,{type:d.type,text:t,mood:d.mood})}else{S.journal.push({id:uid(),d:todayK(),type:d.type,text:t,mood:d.mood});S.log.push({d:todayK(),k:'journal',m:d.type,x:'',t:L('Journal entry','Page de journal')})}save();closeSheet();toast('Saved to your journal');rerender()},
+ jdel(el){if(el.dataset.sure!=='1'){el.dataset.sure='1';el.textContent=L('Tap again to delete','Touchez encore pour supprimer');return}S.journal=S.journal.filter(j=>j.id!==UI.jd.id);save();closeSheet();toast('Entry deleted');rerender()},
  jf(el){UI.jf=el.dataset.v;rerender()},
  notif(el){const id=el.dataset.id,n=allNotifs().find(x=>x.id===id);S.readN[id]=true;save();if(n&&n.go){if(n.go==='book'){UI.bkTab='mine';if(!UI.bk)UI.bk=newBk()}go(n.go)}else rerender()},
  readall(){allNotifs().forEach(n=>S.readN[n.id]=true);save();rerender()},
  pref(el){const k=el.dataset.v;S.prefs[k]=!S.prefs[k];save();rerender()},
  editob(el){UI.ob=JSON.parse(JSON.stringify(S.profile));UI.obEdit=true;go('ob',{i:+(el.dataset.i||0)})},
  signout(){S.signed=false;save();S=null;UI.bk=null;UI.draft=null;go('welcome')},
- reset(el){if(el.dataset.sure!=='1'){el.dataset.sure='1';el.textContent='Tap again to reset everything';return}S=demo();save();UI.draft=null;UI.bk=null;toast('Sample data restored');go('home')},
- obback(){const i=cur.p.i||0;if(i>0)go('ob',{i:i-1});else if(UI.obEdit){UI.obEdit=false;go('profile')}else go('welcome')},
+ wipe(el){if(el.dataset.sure!=='1'){el.dataset.sure='1';el.textContent=L('Tap again to delete everything','Touchez encore pour tout supprimer');return}try{localStorage.removeItem(KEY);localStorage.setItem(LKEY,'')}catch(e){}S=null;UI.bk=null;UI.draft=null;toast('Your data was deleted from this device');go('welcome')},
+ mday(el){const k=el.dataset.v,e=S.days[k],d=pd(k),m=e&&e.mood?MOODS[e.mood-1]:null;openSheet(`${sheetHead(dfmt(d,{weekday:'long',day:'numeric',month:'long'}))}${m?`<div class="row" style="gap:14px;margin-top:6px">${moodDot(m,56)}<div><div style="font:400 24px/1.1 var(--serif);color:var(--bord)">${m.n}</div>${(e.words||[]).length?`<div class="small muted" style="margin-top:4px">${e.words.map(esc).join(', ')}</div>`:''}</div></div><div class="kv" style="margin-top:18px">${[['stress','Stress'],['anxiety','Anxiety'],['sleep','Sleep'],['energy','Energy']].map(([f,n])=>`<div><div class="k">${n}</div><div class="v">${e[f]?W5[f][e[f]-1]:'Not noted'}</div></div>`).join('')}</div>`:'<p class="muted" style="margin-top:8px">No check-in that day.</p>'}${k===todayK()?`<button class="btn block" style="margin-top:20px" data-a="checknow">${m?'Update today’s check-in':'Check in now'}</button>`:''}`)},
+ checknow(){closeSheet();setTimeout(()=>{const c=$('#dmood');if(c)c.scrollIntoView({behavior:'smooth',block:'center'})},300)},
+ reset(el){if(el.dataset.sure!=='1'){el.dataset.sure='1';el.textContent=L('Tap again to reset everything','Touchez encore pour tout réinitialiser');return}S=demo();S.signed=true;save();UI.draft=null;UI.bk=null;toast('Sample data restored');go('home')},
+ obback(){const i=cur.p.i||0;if(i>0&&pushed>0){history.back();return}if(i>0)go('ob',{i:i-1});else if(UI.obEdit){UI.obEdit=false;go('profile')}else go('welcome')},
  obnext(){const i=cur.p.i||0;if(UI.obEdit&&i>=QS.length-1){A.obsave();return}go('ob',{i:i+1})},
  obsave(){S.profile={...S.profile,...UI.ob};save();UI.obEdit=false;toast('Your answers are updated');go('profile')},
  obskip(){const q=QS[cur.p.i||0];UI.ob[q.k]=q.type==='many'?[]:q.type==='scale'?null:'';A.obnext()},
  obone(el){UI.ob[QS[cur.p.i].k]=el.dataset.v;rerender()},
- obmany(el){const q=QS[cur.p.i],v=el.dataset.v;let a=(UI.ob[q.k]||[]).slice();if(a.includes(v))a=a.filter(x=>x!==v);else{if(q.none&&v===q.none)a=[];else a=a.filter(x=>x!==q.none);if(q.max&&a.length>=q.max){toast(`Choose up to ${q.max}`);return}a.push(v)}UI.ob[q.k]=a;rerender()},
+ obmany(el){const q=QS[cur.p.i],v=el.dataset.v;let a=(UI.ob[q.k]||[]).slice();if(a.includes(v))a=a.filter(x=>x!==v);else{if(q.none&&v===q.none)a=[];else a=a.filter(x=>x!==q.none);if(q.max&&a.length>=q.max){toast(L(`Choose up to ${q.max}`,`${q.max} choix au maximum`));return}a.push(v)}UI.ob[q.k]=a;rerender()},
  obscale(el){UI.ob[QS[cur.p.i].k]=+el.dataset.v;rerender()},
- obenter(){const O=UI.ob,D=Math.max(0,dayDiff(pd(O.birth),T0()));S=demo(D);S.profile={...S.profile,...O,energy:O.energy||3,sleep:O.sleep||3};S.signed=true;UI.draft=null;UI.bk=null;save();go('home')},
+ obenter(){S=freshAccount(UI.ob);UI.draft=null;UI.bk=null;save();go('home')},
  medplay(){
   if(!UI.med)return;if(UI.med.done){A.medre();return}
-  const M=MEDS.find(m=>m.id===UI.med.id);UI.med.run=!UI.med.run;const b=$('#medplay');b.innerHTML=ic(UI.med.run?'pause':'play');b.setAttribute('aria-label',UI.med.run?'Pause':'Play');
+  const M=MEDS.find(m=>m.id===UI.med.id);UI.med.run=!UI.med.run;const b=$('#medplay');b.innerHTML=ic(UI.med.run?'pause':'play');b.setAttribute('aria-label',UI.med.run?L('Pause','Pause'):L('Play','Lecture'));
   if(UI.med.run){if(UI.med.voice)speak(M.steps[UI.med.step][1]);UI.med.iv=setInterval(medTick,1000);TIMERS.push(UI.med.iv)}else{clearInterval(UI.med.iv);try{TTS&&TTS.stop()}catch(e){}}
  },
  medre(){if(UI.med)clearInterval(UI.med.iv);try{TTS&&TTS.stop()}catch(e){}render(true)},
@@ -1393,8 +1708,8 @@ const A={
  bpat(el){cur.p={id:el.dataset.id};render(true)},
  bplay(){
   if(UI.brRun){stopBreath();return}
-  const B=BREATHS.find(b=>b.id===UI.br),orb=$('#orb'),lbl=$('#blbl'),cnt=$('#bcount');UI.brRun=true;UI.brT0=Date.now();$('#bplay').textContent='Stop';let i=0,cycles=0;
-  const step=()=>{if(!UI.brRun)return;const ph=B.ph[i%B.ph.length];if(i>0&&i%B.ph.length===0)cycles++;lbl.textContent=ph[0];orb.style.transitionDuration=ph[1]+'s';if(ph[0]==='Breathe in')orb.style.transform='scale(1.75)';if(ph[0]==='Breathe out')orb.style.transform='scale(1)';cnt.textContent=cycles?`${plural(cycles,'round')} completed`:'Follow the circle';i++;UI.brTo=setTimeout(step,ph[1]*1000);TIMERS.push(UI.brTo)};
+  const B=BREATHS.find(b=>b.id===UI.br),orb=$('#orb'),lbl=$('#blbl'),cnt=$('#bcount');UI.brRun=true;UI.brT0=Date.now();$('#bplay').textContent=L('Stop','Arrêter');let i=0,cycles=0;
+  const P=PHN(),step=()=>{if(!UI.brRun)return;const ph=B.ph[i%B.ph.length];if(i>0&&i%B.ph.length===0)cycles++;lbl.textContent=P[ph[0]];orb.style.transitionDuration=ph[1]+'s';if(ph[0]==='in')orb.style.transform='scale(1.75)';if(ph[0]==='out')orb.style.transform='scale(1)';cnt.textContent=cycles?L(`${plural(cycles,'round')} completed`,`${plural(cycles,'round')} ${cycles>1?'terminés':'terminé'}`):L('Follow the circle','Suivez le cercle');i++;UI.brTo=setTimeout(step,ph[1]*1000);TIMERS.push(UI.brTo)};
   step();
  }
 };
@@ -1421,15 +1736,19 @@ app.addEventListener('keydown',e=>{
 });
 
 /* ---------- boot ---------- */
+translateChrome();translate(scr);langUI();
 const clk=()=>{const n=new Date(),e=$('#clock');if(e)e.textContent=`${n.getHours()}:${String(n.getMinutes()).padStart(2,'0')}`};clk();setInterval(clk,15000);
 try{const c=window.claude;if(c&&typeof c.use==='function')Promise.resolve(c.use('tts')).then(t=>{TTS=t||null;const b=$('#medvoice');if(TTS&&b)b.hidden=false}).catch(()=>{})}catch(e){}
 try{const H=window.claude&&window.claude.hot;if(H&&H.snapshot)H.snapshot(()=>({S,cur}))}catch(e){}
+try{const o=load(KEY);if(o&&o.demo===undefined){o.demo=true;localStorage.setItem(DKEY,JSON.stringify(o));localStorage.removeItem(KEY);if(o.signed)localStorage.setItem(LKEY,'demo')}}catch(e){}
+try{const last=localStorage.getItem(LKEY),a=last==='demo'?load(DKEY):last==='main'?load(KEY):null;if(a&&a.signed){S=a;go('home')}}catch(e){}
 const start=d=>{try{if(d&&d.S&&d.S.v===1&&d.S.signed){S=d.S;const c=d.cur&&VIEWS[d.cur.v]&&!['welcome','ob','med','breathe'].includes(d.cur.v)?d.cur:{v:'home',p:{}};go(c.v,c.p||{})}}catch(e){}};
 try{const H=window.claude&&window.claude.hot;if(H&&H.ready)H.ready(start);else start(H&&H.data)}catch(e){}
 
 })();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script>try{if(window.QRCode){new QRCode(document.getElementById('qrc'),{text:location.href.split('#')[0],width:200,height:200,colorDark:'#500E24',colorLight:'#F5EFE6',correctLevel:QRCode.CorrectLevel.M});document.getElementById('qrb').hidden=false}}catch(e){}</script>
+<script>try{if(window.QRCode){new QRCode(document.getElementById('qrc'),{text:location.href.split('#')[0],width:200,height:200,colorDark:'#500E24',colorLight:'#F5EFE6',correctLevel:QRCode.CorrectLevel.M});document.getElementById('qrb').hidden=false}}catch(e){}
+if('serviceWorker' in navigator&&/\.github\.io$/.test(location.hostname)){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 </body>
 </html>
