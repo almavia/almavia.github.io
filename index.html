@@ -756,6 +756,55 @@ button.jr.plain .jh{display:flex}
 [data-theme=dark] .kind q,[data-theme=dark] .gentle q{color:var(--head)!important}
 [data-theme=dark] .avatar{background:linear-gradient(145deg,#5A1B1E,#3B0D0F);color:var(--sand)}
 [data-theme=dark] .toast{background:rgba(244,230,216,.92);color:#2A0806}
+
+/* home: immersive today header, essentials, next session, for you */
+.hh{position:relative;height:calc(468px + var(--sat));margin-top:calc(0px - var(--sat));color:#fff;overflow:hidden;background:#3B0D0F}
+.hh>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:hhIn 1.6s var(--spring) both}
+@keyframes hhIn{from{transform:scale(1.07);opacity:.6}to{transform:none;opacity:1}}
+.hh::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(39,7,4,.5) 0%,rgba(39,7,4,0) 24%,rgba(39,7,4,0) 40%,rgba(39,7,4,.55) 70%,rgba(39,7,4,.86) 100%)}
+.hh-top{position:absolute;top:calc(var(--sat) + 6px);left:20px;right:16px;z-index:2;display:flex;justify-content:space-between;align-items:center}
+.hh-top .date{color:rgba(255,255,255,.92);font:500 14px var(--sans);text-transform:capitalize}
+.hh .iconbtn{background:rgba(255,255,255,.2);color:#fff;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.35)}
+.hh-txt{position:absolute;left:20px;right:20px;bottom:104px;z-index:2;animation:vFade .9s .25s var(--spring) both}
+.hh h1{color:#fff;font-size:38px;line-height:1.04;text-wrap:balance;text-shadow:0 2px 24px rgba(39,7,4,.35)}
+.hh-sc{font:400 29px/1.1 var(--script);color:var(--sand);margin-top:6px}
+.hh-bar{position:absolute;left:14px;right:14px;bottom:16px;z-index:2;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;border-radius:24px;background:rgba(39,7,4,.32);backdrop-filter:saturate(160%) blur(22px);-webkit-backdrop-filter:saturate(160%) blur(22px);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.28);animation:vFade .9s .45s var(--spring) both}
+.hh-bar .t1{color:#fff;font-size:15px}
+.hh-bar .t2{color:rgba(255,255,255,.82);font-size:13px}
+.hh-ring{position:relative;width:46px;height:46px;flex:none}
+.hh-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.hh-ring b{position:absolute;inset:0;display:grid;place-items:center;font:600 12.5px var(--sans);color:#fff}
+.hh-go{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 12px 0 16px;border:0;border-radius:999px;background:#F6EEE7;color:#5A1B1E;font:600 15px var(--sans);transition:transform .25s var(--spring)}
+.hh-go:active{transform:scale(.95)}
+.hh-go .ic{width:17px;height:17px}
+.moment{position:relative;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto auto;align-items:end;width:100%;min-height:150px;padding:18px;border:0;border-radius:24px;text-align:left;color:#F6EEE7;overflow:hidden;background:radial-gradient(120% 120% at 100% 0%,rgba(233,209,184,.22),transparent 55%),linear-gradient(150deg,var(--mc),#270704);box-shadow:0 18px 34px -20px rgba(39,7,4,.7);transition:transform .3s var(--spring)}
+.moment:active{transform:scale(.98)}
+.moment .lg{position:absolute;right:-8px;top:-18px;width:86px;height:143px;color:rgba(233,209,184,.14)}
+.moment .mk{grid-column:1/-1;font:400 24px/1 var(--script);color:var(--tan);position:relative}
+.moment .mt{grid-column:1;font:400 24px/1.12 var(--serif);margin-top:8px;position:relative;text-wrap:balance}
+.moment .mm{grid-column:1;font:500 13.5px var(--sans);color:rgba(246,238,231,.78);margin-top:6px;position:relative}
+.moment .mp{grid-column:2;grid-row:2/4;width:52px;height:52px;border-radius:50%;background:#F6EEE7;color:#5A1B1E;display:grid;place-items:center;position:relative;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+.moment .mp .ic{width:22px;height:22px}
+.moment .mp.ok{background:rgba(246,238,231,.2);color:#F6EEE7}
+.thumb{width:48px;height:48px;border-radius:14px;overflow:hidden;flex:none;display:grid;place-items:center;background:var(--blush);color:var(--bord)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb.mood-th svg{width:30px;height:30px}
+.ess .rec-act{grid-template-columns:48px minmax(0,1fr) auto}
+.nx{display:grid;grid-template-columns:104px minmax(0,1fr);width:100%;border:0;padding:0;border-radius:22px;overflow:hidden;background:var(--card);box-shadow:var(--shadow);text-align:left;color:var(--ink);transition:transform .3s var(--spring)}
+.nx:active{transform:scale(.98)}
+.nx img{width:104px;height:100%;min-height:128px;object-fit:cover}
+.nx .in{padding:14px 16px;display:block}
+.nx .cd{display:inline-block;font:600 12px var(--sans);padding:4px 10px;border-radius:999px;background:var(--deep);color:var(--sand)}
+.nx .when{display:block;font:400 21px/1.15 var(--serif);color:var(--head);margin-top:4px}
+.fy .snap{width:172px;border:0;background:none;padding:0;text-align:left;color:var(--ink);transition:transform .3s var(--spring)}
+.fy .snap:active{transform:scale(.97)}
+.fyi{display:block;height:214px;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);background:var(--beige2)}
+.fyi img{width:100%;height:100%;object-fit:cover}
+.fyt{display:block;font:400 17px/1.15 var(--serif);color:var(--head);margin-top:10px}
+.fym{display:block;font-size:13px;color:var(--mute);margin-top:3px}
+[data-theme=dark] .hh-ring circle:first-child{stroke:rgba(255,255,255,.28)}
+[data-theme=dark] .hh .ringarc{stroke:#F6EEE7}
+@media (prefers-reduced-motion:reduce){.hh>img,.hh-txt,.hh-bar{animation:none}}
 </style>
 <script>
 (()=>{
@@ -1368,32 +1417,48 @@ VIEWS.ob={notabs:true,html(p){
 },after(p){const el=$('#obin');if(el&&!(p.i===2))setTimeout(()=>{try{el.focus({preventScroll:true})}catch(e){}},300)}};
 
 VIEWS.home={tab:'home',html(){
- const P=S.profile,h=new Date().getHours(),g=h<12?L('Good morning','Bonjour'):h<18?L('Good afternoon','Bonjour'):L('Good evening','Bonsoir'),part=h<12?L('this morning','ce matin'):h<18?L('this afternoon','cet après-midi'):L('this evening','ce soir');
- const w=weekNo(),ph=phase(w),td=S.days[todayK()],nots=allNotifs(),unread=nots.filter(n=>!S.readN[n.id]),up=upcoming().slice(0,3);
+ const P=S.profile,h=new Date().getHours(),night=h>=22||h<5,g=h<5?L('Good evening','Bonsoir'):h<12?L('Good morning','Bonjour'):h<18?L('Good afternoon','Bonjour'):L('Good evening','Bonsoir'),part=h<12?L('this morning','ce matin'):h<18?L('this afternoon','cet après-midi'):L('this evening','ce soir');
+ const w=weekNo(),td=S.days[todayK()],nots=allNotifs(),unread=nots.filter(n=>!S.readN[n.id]),up=upcoming().slice(0,3);
  const wl=weekLog(),ws=wkStart(),rec=S.recs[0];
  const lastJ=S.journal.slice().sort((a,b)=>b.d.localeCompare(a.d))[0];
  const goals=(P.goals||[]).filter(x=>GOALMAP[x]);
  const todayEx=rec?['conn','hold','towel']:['b360','exhale','feed'];
  const days=Array.from({length:7},(_,i)=>{const d=ymd(addD(ws,i)),LL=wl.filter(l=>l.d===d);return`<div class="col ${d===todayK()?'today':''}" aria-label="${dfmt(addD(ws,i),{weekday:'long'})}: ${plural(LL.length,'activity')}"><span class="d">${L('MTWTFSS','LMMJVSD')[i]}</span>${LL.slice(0,5).map(l=>pip(l.k)).join('')}</div>`}).join('');
- const exRow=id=>{const e=EX[id],m=MODS.find(x=>x.id===e.mod),dn=doneToday(id);return`<div class="rec-act">${motif(m.icon)}<button class="plain" data-a="go" data-v="mod" data-id="${m.id}"><div class="t1">${e.t}</div><div class="t2">${e.min} min, ${m.n.toLowerCase()}</div></button><button class="donebtn ${dn?'on':''}" data-a="done" data-x="${id}" aria-pressed="${dn}" aria-label="${L(`Mark ${e.t} as done`,`Marquer « ${e.t} » comme fait`)}">${ic('check')}</button></div>`};
- const medDone=S.log.some(l=>l.d===todayK()&&l.x==='held');
+ /* the moment of the day changes with the clock, like a daily session */
+ const mid=night?'night':h<12?'return':h<18?'held':'scan',M=MEDS.find(x=>x.id===mid)||MEDS[0],medDone=S.log.some(l=>l.d===todayK()&&l.x===M.id);
+ const mLab=night?L('For the night feed','Pour la tétée de nuit'):h<12?L('Your morning moment','Votre moment du matin'):h<18?L('A pause for you','Une pause pour vous'):L('Before sleep','Avant de dormir');
+ const photo=h>=5&&h<12?['welcome.jpg','50% 22%']:h>=12&&h<18?['home.jpg','62% 40%']:['lounge.jpg','50% 55%'];
+ const ex=todayEx.slice(0,2),exDone=ex.filter(id=>doneToday(id)).length,tot=4,dn=(medDone?1:0)+exDone+(td&&td.mood?1:0);
+ const R=18,C=2*Math.PI*R;
+ const thumb=(src,pos)=>`<span class="thumb"><img src="img/${src}" alt="" loading="lazy" style="object-position:${pos||'50% 50%'}"></span>`;
+ const exRow=id=>{const e=EX[id],m=MODS.find(x=>x.id===e.mod),d=doneToday(id);return`<div class="rec-act ess-row"><span class="thumb">${ic(m.icon)}</span><button class="plain" data-a="go" data-v="mod" data-id="${m.id}"><div class="t1">${e.t}</div><div class="t2">${e.min} min, ${m.n.toLowerCase()}</div></button><button class="donebtn ${d?'on':''}" data-a="done" data-x="${id}" aria-pressed="${d}" aria-label="${L(`Mark ${e.t} as done`,`Marquer « ${e.t} » comme fait`)}">${ic('check')}</button></div>`};
+ const next=up[0],dd=next?dayDiff(T0(),pd(next.date)):0,cd=!next?'':dd<=0?L('Today','Aujourd’hui'):dd===1?L('Tomorrow','Demain'):L(`In ${dd} days`,`Dans ${dd} jours`);
+ const picks=['yoga','relax','circle','massage','nature'].map(id=>SVC[id]).filter(Boolean);
  return`<div class="view">
- <header class="home-hd"><div><p class="date">${dfmt(new Date(),{weekday:'long',day:'numeric',month:'long'})}</p><h1>${g}, ${esc(P.name)}</h1><p class="sub">${L(`Week ${w}`,`Semaine ${w}`)}, ${sinceTxt().toLowerCase()}</p></div>
- <div class="acts"><button class="iconbtn" data-a="go" data-v="notifs" aria-label="${L(`Notifications, ${unread.length} unread`,`Notifications, ${unread.length} non lues`)}">${ic('bell')}${unread.length?`<span class="badge">${unread.length}</span>`:''}</button><button class="iconbtn" style="padding:0;border:0" data-a="go" data-v="profile" aria-label="Your profile">${avatar(P.name,'#D9B8A0',3,'av44')}</button></div></header>
- <button class="hero" data-a="tab" data-v="recovery"><img src="img/home.jpg" alt=""><span class="ht">${L('Your recovery, your pace.','Votre récupération, à votre rythme.')}</span><span class="hb">${L('Continue my plan','Continuer mon plan')}${ic('chev')}</span></button>
- <section class="sec"><div class="sec-h"><h2>${td&&td.mood?L('Today you feel','Aujourd’hui, vous vous sentez'):L(`How are you feeling ${part}?`,`Comment vous sentez-vous ${part}\u00a0?`)}</h2></div>
+ <header class="hh"><img src="img/${photo[0]}" alt="" style="object-position:${photo[1]}">
+  <div class="hh-top"><p class="date">${dfmt(new Date(),{weekday:'long',day:'numeric',month:'long'})}</p><div class="acts"><button class="iconbtn" data-a="go" data-v="notifs" aria-label="${L(`Notifications, ${unread.length} unread`,`Notifications, ${unread.length} non lues`)}">${ic('bell')}${unread.length?`<span class="badge">${unread.length}</span>`:''}</button><button class="iconbtn" style="padding:0;border:0" data-a="go" data-v="profile" aria-label="Your profile">${avatar(P.name,'#D9B8A0',3,'av44')}</button></div></div>
+  <div class="hh-txt"><h1>${g}, ${esc(P.name)}</h1><p class="hh-sc">${L('Your recovery, your pace.','Votre récupération, à votre rythme.')}</p></div>
+  <div class="hh-bar"><span class="hh-ring" role="img" aria-label="${L(`${dn} of ${tot} essentials done today`,`${dn} essentiels sur ${tot} faits aujourd’hui`)}"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="${R}" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="4"/><circle class="ringarc" cx="22" cy="22" r="${R}" fill="none" stroke="#F6EEE7" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 ${C.toFixed(1)}" data-to="${(C*dn/tot).toFixed(1)}"/></svg><b>${dn}/${tot}</b></span><span class="grow"><span class="t1" style="display:block">${L(`Week ${w}`,`Semaine ${w}`)}</span><span class="t2" style="display:block">${dn>=tot?L('Everything done today. Rest well.','Tout est fait aujourd’hui. Reposez-vous.'):L(`${tot-dn} gentle ${tot-dn>1?'steps':'step'} left today`,`Encore ${tot-dn} petit${tot-dn>1?'s':''} pas aujourd’hui`)}</span></span><button class="hh-go" data-a="tab" data-v="recovery">${L('Continue','Continuer')}${ic('chev')}</button></div>
+ </header>
+ <section class="sec" style="margin-top:22px"><div class="sec-h"><h2>${L('Your essentials','Vos essentiels du jour')}</h2><span class="small muted">${L(`${dn} of ${tot}`,`${dn} sur ${tot}`)}</span></div>
+  <button class="moment" data-a="go" data-v="med" data-id="${M.id}" style="--mc:${M.c}"><svg class="lg" aria-hidden="true"><use href="#logo"/></svg><span class="mk">${mLab}</span><span class="mt">${M.t}</span><span class="mm">${L(`${M.m} min guided meditation`,`Méditation guidée de ${M.m} min`)}</span><span class="mp ${medDone?'ok':''}">${ic(medDone?'check':'play')}</span></button>
+  <div class="card ess" style="padding:2px 16px;margin-top:10px">${ex.map(exRow).join('')}<div class="rec-act ess-row"><span class="thumb mood-th">${td&&td.mood?moodDot(MOODS[td.mood-1]):ic('heart')}</span><button class="plain" data-a="tab" data-v="mind"><div class="t1">${L('Daily check-in','Le point du jour')}</div><div class="t2">${td&&td.mood?L(`Today: ${MOODS[td.mood-1].n.toLowerCase()}`,`Aujourd’hui : ${MOODS[td.mood-1].n.toLowerCase()}`):L('30 seconds, just below','30 secondes, juste en dessous')}</div></button><span class="donebtn ${td&&td.mood?'on':''}" aria-hidden="true">${ic('check')}</span></div></div>
+  <p class="note" style="margin-top:10px">${ic('check')}<span>${rec?L(`Exercises from your programme, approved by ${PRO[rec.pro].name} on ${dfmt(pd(rec.d),{day:'numeric',month:'long'})}.`,`Exercices de votre programme, validé par ${PRO[rec.pro].name} le ${dfmt(pd(rec.d),{day:'numeric',month:'long'}).toLowerCase()}.`):'Gentle starter practices. Your physiotherapist will adapt your programme at your first visit.'}</span></p></section>
+ <section class="sec"><div class="sec-h"><h2>${td&&td.mood?L('Today you feel','Aujourd’hui, vous vous sentez'):L(`How are you feeling ${part}?`,`Comment vous sentez-vous ${part} ?`)}</h2></div>
   <div class="mood5" role="group" aria-label="Daily check-in">${MOODS.map(m=>`<button data-a="mood" data-v="${m.v}" class="${td&&td.mood===m.v?'on':''}" aria-pressed="${!!(td&&td.mood===m.v)}">${moodDot(m)}${m.n}</button>`).join('')}</div>
   ${td&&td.mood?`<div class="kind">${ic('heart')}<div><q>${KIND[td.mood]}</q><div><button class="lnk" data-a="tab" data-v="mind">${td.mood<=2?'See support and ways to talk':'Add more in My Mind'}</button></div></div></div>`:''}</section>
  <section class="sec"><div class="sec-h"><h2>Coming up</h2><button class="lnk" data-a="go" data-v="book" data-tab="mine">All appointments</button></div>
-  <div class="card"><div class="list">${up.length?up.map(b=>`<div class="li"><div class="time">${b.time}</div><div class="grow"><div class="t1">${SVC[b.svc].n}</div><div class="t2">${L(`${relDay(b.date)} with ${first(PRO[b.pro].name)}`,`${relDay(b.date)} avec ${first(PRO[b.pro].name)}`)}</div></div></div>`).join(''):'<p class="muted" style="padding:4px 0 2px">No sessions booked yet. A first assessment with our physiotherapist is a good place to start.</p>'}</div><button class="btn soft block" style="margin-top:12px" data-a="book"${up.length?'':' data-svc="physio"'}>${ic('plus')}${up.length?'Book a session':'Book my first assessment'}</button></div></section>
- <section class="sec"><div class="sec-h"><h2>For today</h2></div>
-  <p class="note" style="margin-bottom:8px">${ic('check')}<span>${rec?L(`From your programme, approved by ${PRO[rec.pro].name}, ${PRO[rec.pro].role.toLowerCase()}, on ${dfmt(pd(rec.d),{day:'numeric',month:'long'})}.`,`Issu de votre programme, validé par ${PRO[rec.pro].name}, ${PRO[rec.pro].role.toLowerCase()}, le ${dfmt(pd(rec.d),{day:'numeric',month:'long'}).toLowerCase()}.`):'Gentle starter practices. Your physiotherapist will adapt your programme at your first visit.'}</span></p>
-  <div class="card" style="padding:2px 16px">${todayEx.map(exRow).join('')}<div class="rec-act">${motif('mind')}<button class="plain" data-a="go" data-v="med" data-id="held"><div class="t1">${MEDS[0].t}</div><div class="t2">${L('6 min guided meditation','Méditation guidée de 6 min')}</div></button><button class="donebtn ${medDone?'on':''}" style="${medDone?'':'color:var(--bord)'}" data-a="go" data-v="med" data-id="held" aria-label="Start the meditation">${ic(medDone?'check':'play')}</button></div></div></section>
+  ${next?`<button class="nx" data-a="go" data-v="book" data-tab="mine"><img src="${svcImg(next.svc)}" alt=""><span class="in"><span class="cd">${cd}</span><span class="t1" style="display:block;margin-top:8px">${SVC[next.svc].n}</span><span class="when">${dfmt(pd(next.date),{weekday:'short',day:'numeric',month:'short'})}, ${next.time}</span><span class="t2" style="display:block">${L('with','avec')} ${PRO[next.pro].name}</span></span></button>
+  ${up.slice(1).length?`<div class="card list" style="padding:2px 16px;margin-top:10px">${up.slice(1).map(b=>`<div class="li"><div class="time">${b.time}</div><div class="grow"><div class="t1">${SVC[b.svc].n}</div><div class="t2">${L(`${relDay(b.date)} with ${first(PRO[b.pro].name)}`,`${relDay(b.date)} avec ${first(PRO[b.pro].name)}`)}</div></div></div>`).join('')}</div>`:''}
+  <button class="btn soft block" style="margin-top:12px" data-a="book">${ic('plus')}Book a session</button>`
+  :`<button class="nx" data-a="book" data-svc="physio"><img src="img/care.jpg" alt=""><span class="in"><span class="t1" style="display:block">${L('Your first assessment','Votre premier bilan')}</span><span class="t2" style="display:block;margin-top:4px">No sessions booked yet. A first assessment with our physiotherapist is a good place to start.</span><span class="lnk" style="display:inline-block;padding:8px 0 0;min-height:0">Book my first assessment</span></span></button>`}</section>
+ <section class="sec"><div class="sec-h"><h2>${L('For you','Pour vous')}</h2><button class="lnk nowrap" data-a="tab" data-v="clinic">${L('See all','Tout voir')}</button></div>
+  <div class="hscroll fy">${picks.map(s=>`<button class="snap" data-a="svc" data-id="${s.id}"><span class="fyi"><img src="${svcImg(s.id)}" alt="" loading="lazy"></span><span class="fyt">${s.n}</span><span class="fym">${durTxt(s.dur)}, ${chf(s.price)}</span></button>`).join('')}</div></section>
  <section class="sec"><div class="sec-h"><h2>This week</h2><span class="small muted">${L(`${wl.length} ${wl.length===1?'moment':'moments'} of care`,`${wl.length} ${wl.length>1?'moments':'moment'} pour vous`)}</span></div>
   <div class="card wkc"><div class="wk7">${days}</div><div class="legend"><span>${pip('move')}Programme</span><span>${pip('mind')}Mind</span><span>${pip('journal')}Journal</span><span>${pip('clinic')}Clinic</span></div>
-  ${goals.length?`<div class="list" style="margin-top:12px;border-top:1px solid var(--line)">${goals.map(x=>{const gm=GOALMAP[x],c=Math.min(gm.n,wl.filter(gm.f).length);return`<div class="li"><div class="grow"><div class="t1">${esc(x)}</div><div class="t2">${L(`${gm.t}: ${c} of ${gm.n}`,`${gm.t}\u00a0: ${c} sur ${gm.n}`)}</div></div>${pdots(c,gm.n)}</div>`}).join('')}</div><div style="text-align:right"><button class="lnk" data-a="editob" data-i="9">Change my goals</button></div>`:'<p class="muted" style="margin-top:14px">Choose what you would like to feel again, and we will track it here. <button class="lnk" data-a="editob" data-i="9">Choose my goals</button></p>'}</div></section>
+  ${goals.length?`<div class="list" style="margin-top:12px;border-top:1px solid var(--line)">${goals.map(x=>{const gm=GOALMAP[x],c=Math.min(gm.n,wl.filter(gm.f).length);return`<div class="li"><div class="grow"><div class="t1">${esc(x)}</div><div class="t2">${L(`${gm.t}: ${c} of ${gm.n}`,`${gm.t} : ${c} sur ${gm.n}`)}</div></div>${pdots(c,gm.n)}</div>`}).join('')}</div><div style="text-align:right"><button class="lnk" data-a="editob" data-i="9">Change my goals</button></div>`:'<p class="muted" style="margin-top:14px">Choose what you would like to feel again, and we will track it here. <button class="lnk" data-a="editob" data-i="9">Choose my goals</button></p>'}</div></section>
  <div class="band"><svg class="sp" aria-hidden="true"><use href="#logo"/></svg><q>${QUOTES[doy()%QUOTES.length]}</q><p class="who">Today's note from Almavia</p></div>
- <section class="sec"><button class="jq" data-a="newj"><span class="ji">${ic('edit')}</span><div class="grow"><div style="font:500 19px/1.15 var(--serif);color:var(--bord)">Write in your journal</div><div class="small muted" style="margin-top:5px">${lastJ?L(`Last entry: ${relDay(lastJ.d)}`,`Dernière page\u00a0: ${relDay(lastJ.d).toLowerCase()}`):'A few lines, just for you.'}</div></div>${ic('chev')}</button>${S.journal.length?'<div style="text-align:right"><button class="lnk" data-a="go" data-v="journal">Open journal</button></div>':''}</section>
+ <section class="sec"><button class="jq" data-a="newj"><span class="ji">${ic('edit')}</span><div class="grow"><div style="font:500 19px/1.15 var(--serif);color:var(--head)">Write in your journal</div><div class="small muted" style="margin-top:5px">${lastJ?L(`Last entry: ${relDay(lastJ.d)}`,`Dernière page : ${relDay(lastJ.d).toLowerCase()}`):'A few lines, just for you.'}</div></div>${ic('chev')}</button>${S.journal.length?'<div style="text-align:right"><button class="lnk" data-a="go" data-v="journal">Open journal</button></div>':''}</section>
  ${unread.length?`<section class="sec"><div class="sec-h"><h2>For your attention</h2><button class="lnk" data-a="go" data-v="notifs">All</button></div><div class="card" style="padding:2px 16px">${unread.slice(0,2).map(n=>`<button class="notif plain" style="width:100%" data-a="notif" data-id="${esc(n.id)}"><span class="dotu"></span><div><div class="t1">${esc(n.t)}</div><div class="t2 small muted">${esc(n.d)}</div></div></button>`).join('')}</div></section>`:''}
  ${S.demo?'<p class="sample">Demo account: appointments and history are sample content.</p>':''}<div class="foot-space"></div></div>`;
 }};
@@ -1680,14 +1745,14 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)');
 function chrome(){
  const v=scr.firstElementChild;scr.onscroll=null;app.classList.toggle('on-photo',cur.v==='welcome');
  if(!v||!v.classList.contains('view'))return;
- const h=v.querySelector(':scope>.hd h1,:scope>.home-hd h1,:scope>.cl-hero h1,:scope>.pro-hero h1'),top=v.querySelector(':scope>.top'),photo=!!v.querySelector(':scope>.cl-hero');
+ const h=v.querySelector(':scope>.hd h1,:scope>.home-hd h1,:scope>.cl-hero h1,:scope>.hh h1,:scope>.pro-hero h1'),top=v.querySelector(':scope>.top'),photo=!!v.querySelector(':scope>.cl-hero,:scope>.hh');
  let nb=null;
  if(top){if(h){top.classList.add('lt');const t=top.querySelector('.ttl');if(t&&!t.textContent.trim())t.textContent=h.textContent}else top.classList.add('solid')}
  else if(h){nb=document.createElement('div');nb.className='nb';nb.setAttribute('aria-hidden','true');nb.textContent=h.textContent;v.prepend(nb)}
  const upd=()=>{
   const y=scr.scrollTop;
   if(h){const on=h.getBoundingClientRect().bottom<scr.getBoundingClientRect().top+(parseFloat(getComputedStyle(app).getPropertyValue('--sat'))||0)+44;if(nb)nb.classList.toggle('show',on);if(top)top.classList.toggle('show',on)}
-  if(photo)app.classList.toggle('on-photo',y<230);
+  if(photo)app.classList.toggle('on-photo',y<(v.querySelector(':scope>.hh')?400:230));
  };
  scr.onscroll=upd;upd();
 }
