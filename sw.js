@@ -1,5 +1,5 @@
-const C='almavia-v2';
-const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
+const C='almavia-v3';
+const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','favicon.png','img/welcome.jpg','img/home.jpg','img/lounge.jpg','img/studio.jpg','img/circle.jpg','img/care.jpg','img/care-room.jpg','img/camille.jpg','img/leaves.jpg','fonts/kalnia-300.woff2','fonts/kalnia-400.woff2','fonts/kalnia-500.woff2','fonts/script.woff2','fonts/inter-400.woff2','fonts/inter-500.woff2','fonts/inter-600.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
