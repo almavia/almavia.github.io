@@ -32,7 +32,7 @@
 <link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/750x1334.png">
 
 <link rel="preload" href="fonts/kalnia-400.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{var t=localStorage.getItem('almavia.theme')||'auto';if(t==='auto')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem('almavia.theme')||'auto';if(t==='auto')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;document.documentElement.dataset.text=localStorage.getItem('almavia.text')||'std'}catch(e){}</script>
 <style>
 /* VOICE  calm, assured, few words: Apple's clarity with a Geneva clinic's warmth
    IDEA   the clinic's own iPhone app, dressed exactly like the Almavia presentation
@@ -277,7 +277,8 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 </defs>
 </svg>
 
-<div class="stage">
+<div class="stage" id="top">
+<nav class="stnav" id="stnav" aria-label="Almavia"></nav>
 <div class="stage-in">
 <aside class="panel" aria-label="About Almavia">
   <div class="brand"><svg class="pw" viewBox="0 0 718 178" role="img" aria-label="Almavia"><use href="#wm"/></svg><svg class="pm" viewBox="0 0 601 58" aria-hidden="true"><use href="#wm2"/></svg>
@@ -348,6 +349,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 </div>
 </div>
 </div>
+<div class="site" id="site"></div>
 <style>
 /* onboarding */
 .ob{display:flex;flex-direction:column;padding-left:22px;padding-right:22px;padding-bottom:26px}
@@ -805,6 +807,250 @@ button.jr.plain .jh{display:flex}
 [data-theme=dark] .hh-ring circle:first-child{stroke:rgba(255,255,255,.28)}
 [data-theme=dark] .hh .ringarc{stroke:#F6EEE7}
 @media (prefers-reduced-motion:reduce){.hh>img,.hh-txt,.hh-bar{animation:none}}
+
+/* ---------- plus: shapes for colour-blind reading ---------- */
+.pip.sq{border-radius:2.5px}
+.pip.dm{border-radius:2px;transform:rotate(45deg) scale(.86)}
+html[data-text=lg] #scr,html[data-text=lg] #sheetp{zoom:1.12}
+/* guided session */
+.ses-ph{margin:4px 20px 0;height:230px;border-radius:26px;overflow:hidden;position:relative;color:#fff;box-shadow:0 20px 40px -24px rgba(59,13,15,.6)}
+.ses-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ses-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(39,7,4,0) 30%,rgba(39,7,4,.78))}
+.ses-ph .in{position:absolute;left:20px;right:20px;bottom:18px;z-index:1;display:grid;gap:4px}
+.ses-ph .k{font-size:13px;color:rgba(255,255,255,.9);margin-bottom:4px;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.ses-ph h1{font-size:27px;color:#fff;line-height:1.08}
+.ses-ph .by{font-size:14px;color:rgba(255,255,255,.85)}
+.ses-pl{padding-top:20px}
+.ses-prog{display:flex;gap:4px;height:4px}
+.ses-prog i{display:block;border-radius:2px;background:rgba(59,13,15,.12);overflow:hidden}
+.ses-prog b{display:block;height:100%;width:0;background:var(--bord);transition:width .9s linear}
+.ses-meta{display:flex;justify-content:space-between;margin-top:12px;font-size:14px;color:var(--mute)}
+.ses-meta #sest{font:500 22px/1 var(--serif);color:var(--bord);font-variant-numeric:tabular-nums}
+.ses-pl .step{min-height:132px;margin-top:18px}
+.voicebtn{margin:16px auto 0;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:9px 16px;background:var(--card);color:var(--bord);font:500 14px var(--sans);box-shadow:inset 0 0 0 1px var(--line)}
+.voicebtn .ic{width:18px;height:18px}
+.voicebtn.on{background:var(--bord);color:var(--on-bord);box-shadow:none}
+.ses-steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:2px}
+.ses-steps li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;padding:12px 0;border-bottom:.5px solid var(--line);color:var(--mute);font-size:15px;line-height:1.4;transition:color .3s}
+.ses-steps li::before{content:counter(s);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:500 12px var(--sans);background:var(--beige2);color:var(--bord)}
+.ses-steps li.on{color:var(--ink)}
+.ses-steps li.on::before{background:var(--bord);color:var(--on-bord)}
+.ses-steps li.done::before{content:"✓";background:var(--blush)}
+.ses-steps em{font-style:normal;font-size:13px;white-space:nowrap}
+/* classes */
+.daystrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:16px}
+.daystrip button{border:0;border-radius:16px;padding:9px 0 8px;background:var(--card);color:var(--ink);display:grid;justify-items:center;gap:2px;box-shadow:inset 0 0 0 1px var(--line);transition:transform .25s var(--spring)}
+.daystrip button span{font-size:11.5px;color:var(--mute);text-transform:capitalize}
+.daystrip button b{font:500 19px/1 var(--serif)}
+.daystrip button.on{background:var(--bord);color:var(--on-bord);box-shadow:none}
+.daystrip button.on span{color:rgba(255,255,255,.75)}
+.daystrip button:disabled{opacity:.38}
+.daystrip button:active{transform:scale(.94)}
+.cls-list{display:grid;gap:10px;margin-top:14px}
+.cls{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px;border-radius:22px;background:var(--card);box-shadow:var(--shadow)}
+.cls .ct{display:grid;gap:3px;border-right:.5px solid var(--line);padding-right:8px}
+.cls .ct b{font:500 19px/1 var(--serif);color:var(--head);font-variant-numeric:tabular-nums}
+.cls .ct span{font-size:12px;color:var(--mute)}
+.cls .cm{display:grid;gap:2px;text-align:left;padding:0;background:none;border:0;color:inherit}
+.cls .t1{font-weight:500}
+.cls .t2{font-size:14px;color:var(--mute)}
+.cls .lf{font-size:13px;color:var(--clay)}
+.cls .lf.low{color:var(--wine);font-weight:500}
+.ses-feat{position:relative;display:block;width:100%;height:250px;margin-top:16px;border:0;padding:0;border-radius:26px;overflow:hidden;color:#fff;text-align:left;box-shadow:0 20px 40px -24px rgba(59,13,15,.6)}
+.ses-feat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ses-feat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(39,7,4,0) 35%,rgba(39,7,4,.8))}
+.ses-feat .in{position:absolute;left:20px;right:84px;bottom:18px;z-index:1;display:grid;gap:4px}
+.ses-feat .k{font-size:13px;color:rgba(255,255,255,.9);margin-bottom:4px}
+.ses-feat .t{font:400 24px/1.1 var(--serif);color:#fff}
+.ses-feat .m{font-size:14px;color:rgba(255,255,255,.85)}
+.ses-feat .pl{position:absolute;right:18px;bottom:18px;z-index:1;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.94);color:#5A1B1E;display:grid;place-items:center}
+.ses-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;margin-top:18px}
+.ses-c{border:0;padding:0;background:none;text-align:left;color:var(--ink);display:grid;gap:3px;transition:transform .3s var(--spring)}
+.ses-c:active{transform:scale(.97)}
+.ses-c .im{display:block;height:150px;border-radius:20px;overflow:hidden;background:var(--beige2);box-shadow:var(--shadow);margin-bottom:7px}
+.ses-c .im img{width:100%;height:100%;object-fit:cover}
+.ses-c .k{font-size:12.5px;color:var(--clay)}
+.ses-c .t{font:400 17px/1.15 var(--serif);color:var(--head)}
+.ses-c .m{font-size:13px;color:var(--mute)}
+.clsbanner{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;width:100%;min-height:150px;border:0;padding:18px;border-radius:24px;overflow:hidden;color:#fff;text-align:left;box-shadow:0 18px 36px -24px rgba(59,13,15,.6)}
+.clsbanner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.clsbanner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(39,7,4,.78),rgba(39,7,4,.15))}
+.clsbanner .in,.clsbanner>.ic{position:relative;z-index:1}
+.clsbanner .in{display:grid;gap:4px;max-width:250px}
+.clsbanner .t{font:400 22px/1.1 var(--serif)}
+.clsbanner .m{font-size:14px;color:rgba(255,255,255,.85)}
+/* coordinator */
+.coord{padding:18px;border-radius:26px;background:var(--card);box-shadow:var(--shadow)}
+.coord .k{display:block;font-size:13px;color:var(--clay)}
+.coord .nm{display:block;font:400 22px/1.15 var(--serif);color:var(--head);margin-top:2px}
+.av52{width:52px;height:52px;font-size:19px}
+.lastmsg{display:block;width:100%;text-align:left;margin-top:14px;padding:12px 14px;border:0;border-radius:16px;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.4}
+.lastmsg q{quotes:none}
+/* booking extras */
+.apx{display:grid;gap:6px;margin:8px 0 2px}
+.apx .vtag{display:inline-flex;align-items:center;gap:6px;justify-self:start;font-size:13px;font-weight:500;color:var(--bord);background:var(--blush);border-radius:999px;padding:4px 10px}
+.apx .vtag .ic{width:15px;height:15px}
+.vroom{display:flex;gap:14px;align-items:center;margin-top:6px;padding:14px;border-radius:20px;background:var(--bg)}
+/* partner */
+.ptip{padding:14px 0;border-bottom:.5px solid var(--line)}
+.ptip b{display:block;font:400 19px/1.2 var(--serif);color:var(--head)}
+.ptip p{margin-top:4px;color:var(--mute);font-size:15px}
+.ic.sm{width:15px;height:15px;display:inline-block;vertical-align:-2px}
+/* circles */
+.grpcard{position:relative;height:230px;border-radius:26px;overflow:hidden;color:#fff;box-shadow:0 20px 40px -24px rgba(59,13,15,.6)}
+.grpcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.grpcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(39,7,4,0) 25%,rgba(39,7,4,.82))}
+.grpcard .in{position:absolute;left:20px;right:20px;bottom:18px;z-index:1;display:grid;gap:3px;justify-items:start}
+.grpcard .k{font-size:13px;color:rgba(255,255,255,.8)}
+.grpcard .t{font:400 27px/1.05 var(--serif);text-transform:none}
+.grpcard .m{font-size:14px;color:rgba(255,255,255,.85);margin-bottom:8px}
+.grpcard .mem{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.grpcard .mem .ic{width:16px;height:16px}
+.meet{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:.5px solid var(--line)}
+.meet:last-child{border-bottom:0}
+.meet .dd{display:grid;justify-items:center;padding:7px 0;border-radius:14px;background:var(--bg)}
+.meet .dd b{font:500 20px/1 var(--serif);color:var(--head)}
+.meet .dd span{font-size:11.5px;color:var(--mute);text-transform:capitalize}
+.meet .t1{font-weight:500;line-height:1.25}
+.meet .t2{font-size:13.5px;color:var(--mute)}
+.meet .btn .ic{width:16px;height:16px}
+.post{margin-top:14px;padding:14px;border-radius:18px;background:var(--bg)}
+.post .by{display:block;font-size:13px;font-weight:500;color:var(--clay);margin-bottom:4px}
+.post.rep{margin-left:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.post.me{background:var(--blush);box-shadow:none}
+[data-theme=dark] .ses-prog i{background:rgba(233,209,184,.16)}
+[data-theme=dark] .daystrip button{box-shadow:inset 0 0 0 1px rgba(233,209,184,.12)}
+[data-theme=dark] .ses-feat .pl{color:#3B0D0F}
+
+/* ---------- the website around the app (wide screens only) ---------- */
+.stnav,.site{display:none}
+@media (min-width:1000px){
+html{scroll-behavior:smooth}
+body{overflow-y:auto;overflow-x:hidden}
+.stage{height:100vh;min-height:820px;padding:80px 24px 28px}
+.device{height:min(844px,calc(100dvh - 108px))}
+.device .wl-photo{height:calc(min(844px,100dvh - 108px) * .6);min-height:300px}
+@media (max-height:820px){.device .wl-photo{height:calc(min(844px,100dvh - 108px) * .5);min-height:260px}}
+.st-more{display:flex;justify-content:center;align-items:center;gap:6px;margin:26px auto 0;width:max-content;color:var(--sand);text-decoration:none;font-size:14.5px;padding:8px 16px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(233,209,184,.3);transition:background .25s}
+.st-more:hover{background:rgba(233,209,184,.1)}
+.st-more .ic{width:16px;height:16px;transform:rotate(90deg)}
+.stnav{display:flex;align-items:center;gap:28px;position:absolute;z-index:3;top:22px;left:48px;right:48px;color:var(--sand)}
+.stnav .st-brand{display:flex;color:var(--sand)}
+.stnav .lg{width:22px;height:37px}
+.st-links{display:flex;gap:26px;margin-left:auto}
+.st-links a{color:rgba(233,209,184,.8);text-decoration:none;font-size:14.5px;transition:color .2s}
+.st-links a:hover{color:#fff}
+.st-lang{display:flex;padding:3px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(233,209,184,.3)}
+.st-lang button{border:0;background:none;color:rgba(233,209,184,.75);font:500 12.5px var(--sans);padding:5px 10px;border-radius:999px}
+.st-lang button[aria-pressed=true]{background:var(--sand);color:var(--velvet)}
+.site{display:block;background:#F6EEE7;color:#270704}
+.st-sec{padding:120px 0;scroll-margin-top:0}
+.st-sec:not(.st-dark):not(.st-sand):not(.st-night)+.st-sec:not(.st-dark):not(.st-sand):not(.st-night){padding-top:24px}
+.st-intro .st-2{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.st-intro h2{max-width:13ch}
+.st-in{max-width:1180px;margin:0 auto;padding:0 56px}
+.st-2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:center}
+.site h2{font:300 56px/1.04 var(--serif);color:#3B0D0F;letter-spacing:-.02em;max-width:16ch}
+.site .st-h{margin-bottom:12px}
+.st-script{font:400 34px/1.1 var(--script);color:var(--clay);margin-bottom:6px}
+.st-lead{font-size:19px;line-height:1.6;color:rgba(39,7,4,.78);margin-top:22px;max-width:46ch}
+.st-sub{font-size:18px;line-height:1.55;color:rgba(39,7,4,.7);max-width:52ch}
+.st-facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:40px;margin:36px 0 0;padding-top:24px;border-top:1px solid rgba(59,13,15,.14)}
+.st-facts dt,.st-info dt{font-size:13.5px;color:#8A6E64}
+.st-facts dd{margin:4px 0 0;font:400 26px/1.1 var(--serif);color:#3B0D0F}
+.st-duo{margin:0;position:relative;padding-bottom:70px}
+.st-duo .a{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:30px}
+.st-duo .b{position:absolute;left:-44px;bottom:0;width:38%;aspect-ratio:4/5;object-fit:cover;border-radius:22px;border:10px solid #F6EEE7}
+.st-care{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px;align-items:start}
+.st-cc{background:#FDF9F5;border-radius:28px;padding:30px 32px 18px;box-shadow:0 1px 2px rgba(59,13,15,.05),0 24px 50px -30px rgba(59,13,15,.25)}
+.st-cc .hd{padding-bottom:18px;border-bottom:1px solid rgba(59,13,15,.1)}
+.st-cc .pill{display:inline-block;font-size:14px;font-weight:500;padding:6px 14px;border-radius:999px}
+.st-cc.med .pill{background:#5A1B1E;color:#F6EEE7}
+.st-cc.well .pill{box-shadow:inset 0 0 0 1.5px #B57B59;color:#5A1B1E}
+.st-cc .hd p{margin-top:10px;color:rgba(39,7,4,.68);font-size:15px}
+.st-cc ul{list-style:none;margin:0;padding:0}
+.st-cc li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:18px;row-gap:2px;padding:14px 0;border-bottom:1px solid rgba(59,13,15,.07)}
+.st-cc li:last-child{border-bottom:0}
+.st-cc .n{font:400 19px/1.25 var(--serif);color:#3B0D0F}
+.st-cc .d{grid-column:1;grid-row:2;font-size:14px;color:rgba(39,7,4,.62)}
+.st-cc .m{font-size:14px;color:#8A6E64;white-space:nowrap}
+.st-cc .p{font-weight:500;white-space:nowrap;color:#3B0D0F}
+.st-fine{margin-top:18px;font-size:14px;color:#8A6E64}
+.st-dark{background:#3B0D0F;color:#E9D1B8}
+.st-dark h2{color:#F6EEE7}
+.st-dark .st-sub{color:rgba(233,209,184,.78)}
+.st-mosaic{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:250px;gap:16px;margin-top:44px}
+.st-mosaic figure{margin:0;position:relative;border-radius:24px;overflow:hidden;background:#270704}
+.st-mosaic img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--spring)}
+.st-mosaic figure:hover img{transform:scale(1.03)}
+.st-mosaic figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 16px;background:linear-gradient(180deg,rgba(39,7,4,0),rgba(39,7,4,.82));display:grid;gap:2px}
+.st-mosaic b{font:400 21px/1.15 var(--serif);color:#F6EEE7}
+.st-mosaic span{font-size:13.5px;color:rgba(233,209,184,.82)}
+.st-mosaic .t0{grid-column:span 7;grid-row:span 2}
+.st-mosaic .t1,.st-mosaic .t2{grid-column:span 5}
+.st-mosaic .t3,.st-mosaic .t4,.st-mosaic .t5{grid-column:span 4}
+.st-apps{align-items:start}
+.st-feat{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:4px}
+.st-feat li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid rgba(59,13,15,.1)}
+.st-feat .ic-w{width:46px;height:46px;border-radius:50%;background:#F1E3D7;color:#5A1B1E;display:grid;place-items:center}
+.st-feat .ic-w .ic{width:22px;height:22px}
+.st-feat b{font:400 22px/1.2 var(--serif);color:#3B0D0F;font-weight:400}
+.st-feat p{margin-top:4px;color:rgba(39,7,4,.72);font-size:16px;line-height:1.5}
+.st-never{background:#3B0D0F;color:#E9D1B8;border-radius:30px;padding:38px 40px}
+.st-never h3{font:400 30px/1.1 var(--serif);color:#F6EEE7}
+.st-never ul{list-style:none;margin:22px 0 0;padding:0}
+.st-never li{padding:13px 0 13px 30px;border-bottom:1px solid rgba(233,209,184,.16);position:relative;font-size:16px;line-height:1.45}
+.st-never li::before{content:"";position:absolute;left:2px;top:22px;width:14px;height:1.5px;background:#B57B59}
+.st-qr{display:flex;gap:18px;align-items:center;margin-top:26px;padding:14px;border-radius:22px;background:rgba(39,7,4,.5)}
+.st-qr[hidden]{display:none}
+.st-qr #qrc2{flex:none;width:104px;height:104px;border-radius:16px;background:#F6EEE7;padding:7px}
+.st-qr #qrc2 img,.st-qr #qrc2 canvas{width:90px!important;height:90px!important}
+.st-qr p{font-size:14.5px;color:rgba(233,209,184,.88)}
+.st-sand{background:#E9D1B8}
+.st-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px;align-items:stretch}
+.st-plan{background:#F6EEE7;border-radius:28px;padding:34px 32px}
+.st-plan h3{font:400 34px/1 var(--serif);color:#3B0D0F}
+.st-plan .pr{margin-top:14px;color:#5A1B1E;font-size:16px}
+.st-plan .pr b{font:300 46px/1 var(--serif);letter-spacing:-.02em}
+.st-plan .pr span{color:#8A6E64}
+.st-plan ul{list-style:none;margin:24px 0 0;padding:20px 0 0;border-top:1px solid rgba(59,13,15,.12);display:grid;gap:12px}
+.st-plan li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font-size:15.5px;line-height:1.4}
+.st-plan li .ic{width:18px;height:18px;color:#B57B59;margin-top:2px}
+.st-plan.signature{background:#5A1B1E;color:#F6EEE7;transform:translateY(-12px);box-shadow:0 30px 60px -30px rgba(39,7,4,.6)}
+.st-plan.signature h3,.st-plan.signature .pr{color:#F6EEE7}
+.st-plan.signature .pr span{color:rgba(233,209,184,.75)}
+.st-plan.signature ul{border-top-color:rgba(233,209,184,.2)}
+.st-plan.signature li .ic{color:#D9B8A0}
+.st-team{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 24px}
+.st-team li{display:grid;gap:3px;justify-items:start}
+.st-team .st-av{width:72px;height:72px;font-size:24px;margin-bottom:10px}
+.st-team b{font:400 20px/1.2 var(--serif);color:#3B0D0F;font-weight:400}
+.st-team span{font-size:14.5px;color:#8A6E64}
+.st-faqw{align-items:start}
+.st-faq details{border-bottom:1px solid rgba(59,13,15,.12)}
+.st-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font:400 21px/1.3 var(--serif);color:#3B0D0F}
+.st-faq summary::-webkit-details-marker{display:none}
+.st-faq summary .ic{flex:none;width:20px;height:20px;color:#B57B59;transition:transform .3s var(--spring)}
+.st-faq details[open] summary .ic{transform:rotate(45deg)}
+.st-faq p{padding:0 40px 22px 0;color:rgba(39,7,4,.75);font-size:16.5px;line-height:1.6;max-width:60ch}
+.st-night{background:#270704;color:#E9D1B8}
+.st-night h2{color:#F6EEE7}
+.st-facade{margin:0}
+.st-facade img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:30px}
+.st-info{display:grid;gap:20px;margin:30px 0 0}
+.st-night .st-info dt{color:rgba(233,209,184,.6)}
+.st-info dd{margin:4px 0 0;font-size:18px;line-height:1.5;color:#F6EEE7}
+.st-info a{color:#F6EEE7;text-decoration:none;border-bottom:1px solid rgba(233,209,184,.4)}
+.st-sos{margin-top:34px;padding:20px 22px;border-radius:20px;box-shadow:inset 0 0 0 1px rgba(233,209,184,.25)}
+.st-sos b{font:400 21px/1.2 var(--serif);color:#F6EEE7;font-weight:400}
+.st-sos p{margin-top:6px;color:rgba(233,209,184,.85);font-size:15.5px}
+.st-foot{background:#270704;color:#E9D1B8;padding:70px 0 60px;border-top:1px solid rgba(233,209,184,.12);text-align:center}
+.st-foot .wm{width:220px;height:auto;margin:0 auto;color:#E9D1B8}
+.st-foot .st-script{margin-top:12px;color:#D9B8A0;font-size:30px}
+.st-copy{margin-top:22px;font-size:13px;color:rgba(233,209,184,.5)}
+.site a:focus-visible,.site summary:focus-visible,.stnav a:focus-visible,.stnav button:focus-visible{outline:2px solid #D9B8A0;outline-offset:4px}
+}
+@media (min-width:1000px) and (max-width:1180px){.st-links{gap:16px}.st-links a{font-size:13.5px}.site h2{font-size:48px}.st-2{gap:48px}.st-team{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <script>
 (()=>{
@@ -860,7 +1106,8 @@ const PROS=[
  {id:'nora',name:'Nora Haddad',role:'Art therapist',focus:'Art therapy and creative workshops',langs:'French, Arabic, English',col:'#CFA6B0',bio:'Nora uses colour, clay and collage to give shape to feelings that are hard to put into words. No artistic experience needed.'},
  {id:'julie',name:'Julie Favre',role:'Florist and nature guide',focus:'Flower workshops and nature escapes',langs:'French',col:'#C9D0BC',bio:'Julie brings the seasons into the clinic and takes mothers out into them, from winter branches in the atelier to slow walks above the lake.'},
  {id:'lou',name:'Lou Martin',role:'Ceramicist',focus:'Pottery workshops',langs:'French, English',col:'#E2CDB6',bio:'Lou teaches hand-building and the wheel in small groups. The clay is forgiving, and so is she.'},
- {id:'zoe',name:'Zoé Perret',role:'Wellbeing guide',focus:'Meditation, breathwork, circles and retreats',langs:'French, English, Italian',col:'#D9B8A0',bio:'Zoé hosts our meditation sessions, women\'s groups and retreats, holding space for honest conversation and real rest.'}
+ {id:'zoe',name:'Zoé Perret',role:'Wellbeing guide',focus:'Meditation, breathwork, circles and retreats',langs:'French, English, Italian',col:'#D9B8A0',bio:'Zoé hosts our meditation sessions, women\'s groups and retreats, holding space for honest conversation and real rest.'},
+ {id:'lea',name:'Léa Morel',role:'Care coordinator',focus:'Your single point of contact: bookings, questions, insurance paperwork',langs:'French, English, German',col:'#E9D1B8',bio:'Léa knows your file and your whole team. Write to her about anything: a session to move, a reimbursement form, or a question you are not sure who to ask. She replies within the day.'}
 ];
 const PRO=Object.fromEntries(PROS.map(p=>[p.id,p]));
 const SVCS=[
@@ -880,7 +1127,8 @@ const SVCS=[
  {id:'circle',n:'Mother & Baby Circles',cat:'well',dur:90,price:30,pros:['sophie'],icon:'baby',col:'#E3D3BE',fmt:'Group, babies welcome',d:'Meet other mothers. Bring your baby, or don\'t.',l:'A warm, guided circle hosted by our midwife. Each week has a theme: sleep, feeding, returning to work, couples. Coffee and pastries included.'},
  {id:'talk',n:'Women\'s Discussion Groups',cat:'well',dur:90,price:30,pros:['zoe'],icon:'circle',col:'#D9B8A0',fmt:'Group, adults only',d:'An evening circle about you, not the baby.',l:'Honest conversation between women about identity, desire, friendship, work and everything in between. Held in the Salon, without babies.'},
  {id:'relax',n:'Relaxation Experiences',cat:'well',dur:90,price:120,pros:['clara','zoe'],icon:'sun',col:'#E6C3C8',fmt:'Individual',d:'Warmth, sound and stillness in the Salt Room.',l:'Ninety minutes of deep rest: warm stones, a guided sound bath and time alone in the Salt Room with herbal tea.'},
- {id:'retreat',n:'Wellness Retreats',cat:'well',dur:2880,price:890,pros:['zoe','ana','clara'],icon:'retreat',col:'#E9D1B8',fmt:'Two days, 10 places',d:'Two days away: movement, massage, food and sleep.',l:'A two-day retreat in the mountains with yoga, massage, nourishing meals, a creative workshop and two full nights of uninterrupted sleep. Accommodation included.'}
+ {id:'retreat',n:'Wellness Retreats',cat:'well',dur:2880,price:890,pros:['zoe','ana','clara'],icon:'retreat',col:'#E9D1B8',fmt:'Two days, 10 places',d:'Two days away: movement, massage, food and sleep.',l:'A two-day retreat in the mountains with yoga, massage, nourishing meals, a creative workshop and two full nights of uninterrupted sleep. Accommodation included.'},
+ {id:'intro',n:'Free discovery call',cat:'intro',dur:15,price:0,pros:['lea'],icon:'phone',col:'#E9D1B8',fmt:'By phone or video',d:'Fifteen minutes to tell us about you, with no commitment.',l:'A short call with Léa, our care coordinator, to understand where you are, answer your questions and suggest where to begin. Free, with no commitment.'}
 ];
 const SVC=Object.fromEntries(SVCS.map(s=>[s.id,s]));
 const durTxt=m=>m>=1440?plural(Math.round(m/1440),'day'):m>=60?(m%60?`${Math.floor(m/60)} h ${m%60}`:`${m/60} h`):`${m} min`;
@@ -989,7 +1237,8 @@ function demo(D=188){
  const S={v:1,signed:true,demo:true,plan:'signature',
   profile:{name:'Emma',age:'34',birth:ymd(addD(t,-D)),birthType:'Unplanned caesarean',bodyNow:'Getting stronger',emotions:['Tender','Hopeful','Tired'],energy:3,sleep:2,discomforts:['Lower back pain','Scar sensitivity'],goals:['At home in my body','A strong core and pelvic floor','Rested','Creative'],activities:['Yoga','Walking in nature','Pottery'],support:['Midwife','Physiotherapist']},
   prefs:{remind:true,checkin:true,kind:true},
-  days:{},body:[],log:[],bookings:[],journal:[],notifs:[],msgs:{},recs:[],readN:{}};
+  days:{},body:[],log:[],bookings:[],journal:[],notifs:[],msgs:{},recs:[],readN:{},
+  partner:{name:'Marc',perms:{appts:true,remind:true,tips:true}},welcome:{tea:'verbena',room:'warm',music:'soft',note:''},circ:{joined:true,going:{m1:true},posts:{}}};
  const mood=[3,3,2,3,4,3,3,2,2,3,4,4,3,4,3,4,4,3,4,4],stress=[3,4,4,3,2,3,3,4,4,3,2,2,3,2,3,2,2,3,2,2],anx=[3,3,4,3,2,2,3,4,3,3,2,2,2,2,3,2,2,2,2,2],slp=[2,2,1,2,3,2,2,1,2,3,3,2,3,3,2,3,3,2,3,3],en=[2,3,2,2,3,3,2,2,2,3,3,3,3,3,3,4,3,3,4,3],com=[3,3,3,2,3,3,3,3,3,4,3,3,3,3,4,3,4,4,4,4];
  const wds={1:['Overwhelmed','Tired'],2:['Tired','Low'],3:['Tender','Tired'],4:['Calm','Hopeful'],5:['Joyful','Grateful']};
  for(let i=20;i>=1;i--){if(i>D)continue;const j=20-i;S.days[ymd(addD(t,-i))]={mood:mood[j],stress:stress[j],anxiety:anx[j],sleep:slp[j],energy:en[j],comfort:com[j],words:wds[mood[j]]}}
@@ -1011,7 +1260,7 @@ function demo(D=188){
  }
  S.log.push({d:ymd(t),k:'move',m:'pelvic',x:'conn',t:'Connection breath'});
  const B=(svc,pro,date,time,st)=>({id:uid(),svc,pro,date:ymd(date),time,st,remind:true,note:''});
- S.bookings=[B('pelvic','camille',nextOpen(addD(t,2)),'10:30','up'),B('yoga','ana',nextOpen(addD(t,4)),'09:15','up'),B('pottery','lou',nextOpen(addD(t,9)),'14:00','up'),
+ S.bookings=[{...B('pelvic','camille',nextOpen(addD(t,2)),'10:30','up'),note:L('Lifting the car seat still pulls on my lower back.','Porter le siège auto tire encore dans le bas du dos.'),care:true},{...B('psy','ines',nextOpen(addD(t,6)),'17:15','up'),mode:'video'},B('yoga','ana',nextOpen(addD(t,4)),'09:15','up'),B('pottery','lou',nextOpen(addD(t,9)),'14:00','up'),
   B('physio','camille',prevOpen(addD(t,-5)),'11:15','done'),B('psy','ines',prevOpen(addD(t,-12)),'16:45','done'),B('massage','clara',prevOpen(addD(t,-19)),'13:30','done'),B('circle','sophie',prevOpen(addD(t,-26)),'10:00','done')];
  S.bookings.filter(b=>b.st==='done'&&dayDiff(b.date,t)<=14).forEach(b=>S.log.push({d:b.date,k:'clinic',m:b.svc,x:b.id,t:SVC[b.svc].n}));
  const J=(a,type,text,mood)=>({id:uid(),d:ymd(addD(t,-a)),type,text,mood});
@@ -1028,6 +1277,7 @@ function demo(D=188){
   {id:'n3',t:L('Your evening check-in','Votre point du soir'),d:L('Two minutes to notice how you feel today.','Deux minutes pour noter comment vous vous sentez aujourd’hui.'),at:ymd(t),go:'mind'}];
  const fri=dfmt(nextOpen(addD(t,2)),{weekday:'long'});
  S.msgs={camille:[{me:false,t:L('Hi Emma, I\'ve moved your long holds to 8 seconds. Tell me how it feels after a few days.','Bonjour Emma, j’ai passé vos contractions longues à 8 secondes. Dites-moi comment ça se passe dans quelques jours.'),at:addD(t,-1).getTime()+9.5*36e5},{me:true,t:L('Thank you! I tried this morning and it felt good. A bit shaky on the last ones.','Merci ! J’ai essayé ce matin et c’était bien. Un peu tremblante sur les dernières.'),at:addD(t,-1).getTime()+12*36e5},{me:false,t:L(`Shaky at the end is perfect, it means you are working. See you on ${fri}.`,`Trembler à la fin, c’est parfait : ça veut dire que vous travaillez. À ${fri.toLowerCase()} !`),at:addD(t,-1).getTime()+13.2*36e5}]};
+ S.msgs.lea=[{me:false,t:L('Hello Emma, I am Léa, your care coordinator. If you need to move a session or want a reimbursement form for your insurance, just write to me here.','Bonjour Emma, je suis Léa, votre coordinatrice de soins. Pour déplacer une séance ou obtenir un justificatif pour votre assurance, écrivez-moi simplement ici.'),at:addD(t,-3).getTime()+10*36e5}];
  return S;
 }
 function freshAccount(O){
@@ -1035,7 +1285,7 @@ function freshAccount(O){
  return{v:1,signed:true,demo:false,
   profile:{name:'',age:'',birth:ymd(t),birthType:'',bodyNow:'',emotions:[],discomforts:[],goals:[],activities:[],support:[],...O,energy:O.energy||3,sleep:O.sleep||3},
   prefs:{remind:true,checkin:true,kind:true},
-  days:{},body:[],log:[],bookings:[],journal:[],photos:[],msgs:{},recs:[],readN:{},
+  days:{},body:[],log:[],bookings:[],journal:[],photos:[],msgs:{},recs:[],readN:{},circ:{joined:false,going:{},posts:{}},
   notifs:[{id:'w1',t:L('Welcome to Almavia','Bienvenue chez Almavia'),d:L('Your space is ready. Start with a two-minute check-in in My Mind.','Votre espace est prêt. Commencez par un point de deux minutes dans Mon esprit.'),at:ymd(t),go:'mind'},{id:'w2',t:L('Book your first assessment','Réservez votre premier bilan'),d:L('A first session with our physiotherapist shapes your recovery programme.','Une première séance avec notre physiothérapeute construit votre programme de récupération.'),at:ymd(t),go:'clinic'}]};
 }
 
@@ -1051,7 +1301,8 @@ const FRC={
   nora:{role:`Art-thérapeute`,focus:`Art-thérapie et ateliers créatifs`,langs:`Français, arabe, anglais`,bio:`Nora utilise la couleur, l’argile et le collage pour donner forme à ce qui est difficile à dire. Aucune expérience artistique n’est nécessaire.`},
   julie:{role:`Fleuriste et guide nature`,focus:`Ateliers floraux et escapades nature`,langs:`Français`,bio:`Julie fait entrer les saisons dans la clinique et emmène les mères à leur rencontre, des branches d’hiver de l’atelier aux balades tranquilles au-dessus du lac.`},
   lou:{role:`Céramiste`,focus:`Ateliers de poterie`,langs:`Français, anglais`,bio:`Lou enseigne le modelage et le tour en petits groupes. L’argile pardonne beaucoup, et elle aussi.`},
-  zoe:{role:`Guide bien-être`,focus:`Méditation, respiration, cercles et retraites`,langs:`Français, anglais, italien`,bio:`Zoé anime nos séances de méditation, nos groupes de femmes et nos retraites, et ouvre un espace pour des conversations sincères et un vrai repos.`}
+  zoe:{role:`Guide bien-être`,focus:`Méditation, respiration, cercles et retraites`,langs:`Français, anglais, italien`,bio:`Zoé anime nos séances de méditation, nos groupes de femmes et nos retraites, et ouvre un espace pour des conversations sincères et un vrai repos.`},
+  lea:{role:`Coordinatrice de soins`,focus:`Votre interlocutrice unique : rendez-vous, questions, démarches d’assurance`,langs:`Français, anglais, allemand`,bio:`Léa connaît votre dossier et toute votre équipe. Écrivez-lui pour tout : une séance à déplacer, un justificatif de remboursement, ou une question dont vous ne savez pas à qui la poser. Elle répond dans la journée.`}
  },
  svcs:{
   physio:{n:`Physiothérapie post-partum`,d:`Bilan et soins pour le dos, la sangle abdominale, la posture et la cicatrice.`,l:`Un bilan post-partum complet, suivi d’un traitement adapté à votre accouchement et à votre corps : posture, diastasis, douleurs de dos et du bassin, mobilité de la cicatrice. Vous repartez avec un court programme à faire chez vous, qui apparaît dans Ma récupération.`,fmt:`Individuel`},
@@ -1070,7 +1321,8 @@ const FRC={
   circle:{n:`Cercles mère-bébé`,d:`Rencontrer d’autres mères. Avec votre bébé, ou sans.`,l:`Un cercle chaleureux et guidé, animé par notre sage-femme. Chaque semaine a son thème : le sommeil, l’allaitement, la reprise du travail, le couple. Café et viennoiseries offerts.`,fmt:`Groupe, bébés bienvenus`},
   talk:{n:`Groupes de parole entre femmes`,d:`Une soirée en cercle consacrée à vous, pas au bébé.`,l:`Des conversations sincères entre femmes sur l’identité, le désir, l’amitié, le travail et tout le reste. Dans le Salon, sans bébés.`,fmt:`Groupe, adultes uniquement`},
   relax:{n:`Expériences de relaxation`,d:`Chaleur, sons et calme dans la Salle de sel.`,l:`Quatre-vingt-dix minutes de repos profond : pierres chaudes, bain sonore guidé et un moment seule dans la Salle de sel avec une tisane.`,fmt:`Individuel`},
-  retreat:{n:`Retraites bien-être`,d:`Deux jours loin de tout : mouvement, massage, repas et sommeil.`,l:`Une retraite de deux jours à la montagne avec yoga, massage, repas nourrissants, un atelier créatif et deux nuits complètes de sommeil ininterrompu. Hébergement inclus.`,fmt:`Deux jours, 10 places`}
+  retreat:{n:`Retraites bien-être`,d:`Deux jours loin de tout : mouvement, massage, repas et sommeil.`,l:`Une retraite de deux jours à la montagne avec yoga, massage, repas nourrissants, un atelier créatif et deux nuits complètes de sommeil ininterrompu. Hébergement inclus.`,fmt:`Deux jours, 10 places`},
+  intro:{n:`Appel découverte offert`,d:`Quinze minutes pour nous parler de vous, sans engagement.`,l:`Un court appel avec Léa, notre coordinatrice de soins, pour comprendre où vous en êtes, répondre à vos questions et vous proposer par où commencer. Offert et sans engagement.`,fmt:`Par téléphone ou en visio`}
  },
  mods:{
   pelvic:{n:`Périnée`,d:`Respirer, contracter, relâcher : retrouver force et contrôle.`,ex:[
@@ -1322,7 +1574,7 @@ function upcoming(){const td=todayK(),hm=nowHM();return S.bookings.filter(b=>b.s
 function pastB(){const up=new Set(upcoming().map(b=>b.id));return S.bookings.filter(b=>!up.has(b.id)).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time))}
 function allNotifs(){
  const t=T0(),dyn=[];
- if(S.prefs.remind)upcoming().filter(b=>b.remind&&dayDiff(t,pd(b.date))<=1).forEach(b=>dyn.push({id:'r-'+b.id+b.date+b.time,t:`${dayDiff(t,pd(b.date))===0?L('Today','Aujourd’hui'):L('Tomorrow','Demain')}${L(': ','\u00a0: ')}${SVC[b.svc].n}`,d:L(`${b.time} with ${PRO[b.pro].name} at the clinic.`,`${b.time} avec ${PRO[b.pro].name} à la clinique.`),at:todayK(),go:'book'}));
+ if(S.prefs.remind)upcoming().filter(b=>b.remind&&dayDiff(t,pd(b.date))<=1).forEach(b=>dyn.push({id:'r-'+b.id+b.date+b.time,t:`${dayDiff(t,pd(b.date))===0?L('Today','Aujourd’hui'):L('Tomorrow','Demain')}${L(': ','\u00a0: ')}${SVC[b.svc].n}`,d:b.mode==='video'?L(`${b.time} with ${PRO[b.pro].name}, by video.`,`${b.time} avec ${PRO[b.pro].name}, en visio.`):L(`${b.time} with ${PRO[b.pro].name} at the clinic.`,`${b.time} avec ${PRO[b.pro].name} à la clinique.`),at:todayK(),go:'book'}));
  return[...dyn,...S.notifs.filter(n=>n.id!=='n3'||S.prefs.checkin)].sort((a,b)=>b.at.localeCompare(a.at));
 }
 const moodDot=(m,sz)=>`<svg viewBox="0 0 100 100" aria-hidden="true"${sz?` style="width:${sz}px;height:${sz}px"`:''}><circle cx="50" cy="50" r="42" fill="${m.c}"/><circle cx="37" cy="35" r="15" fill="#fff" opacity=".2"/></svg>`;
@@ -1330,7 +1582,7 @@ const topbar=(t,right='')=>`<div class="top"><button class="backbtn" data-a="bac
 const pdots=(c,n)=>`<span class="pd" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i class="${i<c?'on':''}"></i>`).join('')}</span>`;
 const slider=(id,k,v,label,d='')=>`<div class="sl"><div class="sh"><label for="${id}" style="font-weight:500">${label}</label><span class="sv" id="${id}-w">${W5[k][v-1]}</span></div><input type="range" min="1" max="5" step="1" id="${id}" value="${v}" data-in="rngw" data-w="${k}"${d?` data-d="${d}"`:''} style="--p:${(v-1)*25}%"><div class="rngl"><span>${W5[k][0]}</span><span>${W5[k][4]}</span></div></div>`;
 const PIPC={move:'#5A1B1E',mind:'#D9B8A0',journal:'#B57B59',clinic:'clinic'};
-const pip=k=>PIPC[k]==='clinic'?'<i class="pip" style="background:var(--paper);box-shadow:inset 0 0 0 2.5px #5A1B1E"></i>':`<i class="pip" style="background:${PIPC[k]}"></i>`;
+const pip=k=>PIPC[k]==='clinic'?'<i class="pip" style="background:var(--paper);box-shadow:inset 0 0 0 2.5px #5A1B1E"></i>':`<i class="pip ${k==='mind'?'dm':k==='journal'?'sq':''}" style="background:${PIPC[k]}"></i>`;
 
 /* ---------- drawings ---------- */
 function ringSVG(done,total){
@@ -1447,12 +1699,12 @@ VIEWS.home={tab:'home',html(){
   <div class="mood5" role="group" aria-label="Daily check-in">${MOODS.map(m=>`<button data-a="mood" data-v="${m.v}" class="${td&&td.mood===m.v?'on':''}" aria-pressed="${!!(td&&td.mood===m.v)}">${moodDot(m)}${m.n}</button>`).join('')}</div>
   ${td&&td.mood?`<div class="kind">${ic('heart')}<div><q>${KIND[td.mood]}</q><div><button class="lnk" data-a="tab" data-v="mind">${td.mood<=2?'See support and ways to talk':'Add more in My Mind'}</button></div></div></div>`:''}</section>
  <section class="sec"><div class="sec-h"><h2>Coming up</h2></div>
-  ${next?`<button class="nx" data-a="go" data-v="book" data-tab="mine"><img src="${svcImg(next.svc)}" alt=""><span class="in"><span class="cd">${cd}</span><span class="t1" style="display:block;margin-top:8px">${SVC[next.svc].n}</span><span class="when">${dfmt(pd(next.date),{weekday:'short',day:'numeric',month:'short'})}, ${next.time}</span><span class="t2" style="display:block">${L('with','avec')} ${PRO[next.pro].name}</span></span></button>
+  ${next?`<button class="nx" data-a="go" data-v="book" data-tab="mine"><img src="${svcImg(next.svc)}" alt=""><span class="in"><span class="cd">${cd}</span><span class="t1" style="display:block;margin-top:8px">${SVC[next.svc].n}</span><span class="when">${dfmt(pd(next.date),{weekday:'short',day:'numeric',month:'short'})}, ${next.time}</span><span class="t2" style="display:block">${L('with','avec')} ${PRO[next.pro].name}${next.mode==='video'?L(', by video',', en visio'):''}</span></span></button>
   ${up.slice(1).length?`<div class="card list" style="padding:2px 16px;margin-top:10px">${up.slice(1).map(b=>`<div class="li"><div class="time">${b.time}</div><div class="grow"><div class="t1">${SVC[b.svc].n}</div><div class="t2">${L(`${relDay(b.date)} with ${first(PRO[b.pro].name)}`,`${relDay(b.date)} avec ${first(PRO[b.pro].name)}`)}</div></div></div>`).join('')}</div>`:''}
   <button class="btn soft block" style="margin-top:12px" data-a="book">${ic('plus')}Book a session</button>`
   :`<button class="nx" data-a="book" data-svc="physio"><img src="img/care.jpg" alt=""><span class="in"><span class="t1" style="display:block">${L('Your first assessment','Votre premier bilan')}</span><span class="t2" style="display:block;margin-top:4px">No sessions booked yet. A first assessment with our physiotherapist is a good place to start.</span><span class="lnk" style="display:inline-block;padding:8px 0 0;min-height:0">Book my first assessment</span></span></button>`}</section>
  <section class="sec"><div class="sec-h"><h2>${L('For you','Pour vous')}</h2></div>
-  <div class="hscroll fy">${picks.map(s=>`<button class="snap" data-a="svc" data-id="${s.id}"><span class="fyi"><img src="${svcImg(s.id)}" alt="" loading="lazy"></span><span class="fyt">${s.n}</span><span class="fym">${durTxt(s.dur)}, ${chf(s.price)}</span></button>`).join('')}</div></section>
+  <div class="hscroll fy">${picks.map(s=>`<button class="snap" data-a="svc" data-id="${s.id}"><span class="fyi"><img src="${svcImg(s.id)}" alt="" loading="lazy"></span><span class="fyt">${s.n}</span><span class="fym">${durTxt(s.dur)}, ${priceTxt(s)}</span></button>`).join('')}</div></section>
  <section class="sec"><div class="sec-h"><h2>This week</h2></div>
   <div class="card wkc"><div class="wk7">${days}</div><div class="legend"><span>${pip('move')}Programme</span><span>${pip('mind')}Mind</span><span>${pip('journal')}Journal</span><span>${pip('clinic')}Clinic</span></div>
   ${goals.length?`<div class="list" style="margin-top:12px;border-top:1px solid var(--line)">${goals.map(x=>{const gm=GOALMAP[x],c=Math.min(gm.n,wl.filter(gm.f).length);return`<div class="li"><div class="grow"><div class="t1">${esc(x)}</div><div class="t2">${L(`${gm.t}: ${c} of ${gm.n}`,`${gm.t} : ${c} sur ${gm.n}`)}</div></div>${pdots(c,gm.n)}</div>`}).join('')}</div><div style="text-align:right"><button class="lnk" data-a="editob" data-i="9">Change my goals</button></div>`:'<p class="muted" style="margin-top:14px">Choose what you would like to feel again, and we will track it here. <button class="lnk" data-a="editob" data-i="9">Choose my goals</button></p>'}</div></section>
@@ -1512,6 +1764,7 @@ VIEWS.recovery={tab:'recovery',html(){
  <div class="ringcard"><div class="rw">${ringSVG(done,total)}<div class="rn"><b>${done}/${total}</b><span>${L('this week','cette semaine')}</span></div></div><div><h2 style="font-size:22px">${L('Practices this week','Pratiques de la semaine')}</h2><p class="small muted" style="margin-top:8px">${L(`Programme week ${pw}`,`Semaine ${pw} du programme`)}</p></div></div>
  <section class="sec"><div class="sec-h"><h2>This week's goals</h2></div><div class="grp list">${goals.map(g=>`<div class="li"><div class="grow"><div class="t1">${g.t}</div><div class="t2">${g.c} of ${g.n}</div></div>${pdots(g.c,g.n)}</div>`).join('')}</div></section>
  <section class="sec"><div class="sec-h"><h2>Your programme</h2></div><div class="grp">${MODS.map(m=>{const n=m.ex.length,c=Math.min(n,new Set(wl.filter(l=>l.k==='move'&&l.m===m.id).map(l=>l.x)).size);return`<button class="modrow" data-a="go" data-v="mod" data-id="${m.id}">${motif(m.icon)}<span><span class="t1" style="display:block">${m.n}</span><span class="t2" style="display:block">${L(`${c} of ${n} exercises practised this week`,`${c} exercice${c>1?'s':''} sur ${n} pratiqué${c>1?'s':''} cette semaine`)}</span><span class="bar"><i style="width:${Math.round(c/n*100)}%"></i></span></span><span class="fr">${c}/${n}</span></button>`}).join('')}</div><p class="small muted" style="margin-top:10px">${L('These counts show what you practised, not how far you have healed.','Ces chiffres montrent ce que vous avez pratiqué, pas où en est votre guérison.')}</p></section>
+ <section class="sec"><button class="clsbanner" data-a="go" data-v="classes"><img src="img/yoga.jpg" alt=""><span class="in"><span class="t">${L('Classes and guided sessions','Cours et séances guidées')}</span><span class="m">${L('The clinic timetable, and sessions to follow at home','Le planning de la clinique, et des séances à suivre chez vous')}</span></span>${ic('chev')}</button></section>
  <section class="sec"><div class="sec-h"><h2>How you feel</h2><button class="lnk" data-a="logtrk">Log today</button></div><div class="card" style="padding:2px 16px">${trk}</div><p class="small muted" style="margin-top:8px">Last 14 days.</p></section>
  <section class="sec"><div class="sec-h"><h2>From your care team</h2></div><div class="card" style="padding:2px 16px">${S.recs.length?'':'<p class="muted" style="padding:14px 0">Notes from your physiotherapist, midwife or dietitian will appear here after your first sessions.</p>'}${S.recs.map(r=>`<div class="rec">${avatar(PRO[r.pro].name,PRO[r.pro].col,hashS(r.pro))}<div><div class="t1">${PRO[r.pro].name}</div><div class="small muted">${PRO[r.pro].role}, ${dfmt(pd(r.d),{day:'numeric',month:'short'})}</div><p class="tx">${esc(r.t)}</p></div></div>`).join('')}</div></section>
  <section class="sec"><div class="sec-h"><h2>Session history</h2></div><div class="card list" style="padding:2px 16px">${hist2.length?'':'<p class="muted" style="padding:14px 0">Your clinic sessions and home practices will be listed here.</p>'}${hist2.map(x=>`<div class="li">${pip(x.k)}<div class="grow"><div class="t1">${esc(x.t)}</div><div class="t2">${x.s}</div></div><span class="small muted nowrap">${relDay(x.d)}</span></div>`).join('')}</div></section>
@@ -1524,7 +1777,7 @@ VIEWS.mod={tab:'recovery',html(p){
  const M=MODS.find(m=>m.id===p.id)||MODS[0],rec=S.recs[0];
  return`<div class="view">${topbar(M.n)}<header class="hd"><h1>${M.n}</h1><p class="sub">${M.d}</p></header>
  <section class="sec" style="margin-top:16px">
- ${M.ex.map(e=>{const dn=doneToday(e.id);return`<div class="ex"><div class="row"><div class="grow"><h3 style="font-size:21px">${e.t}</h3><div class="small muted" style="margin-top:3px">${e.min} min</div></div><button class="donebtn ${dn?'on':''}" data-a="done" data-x="${e.id}" aria-pressed="${dn}" aria-label="${L(`Mark ${e.t} as done today`,`Marquer « ${e.t} » comme fait aujourd’hui`)}">${ic('check')}</button></div><ol>${e.steps.map(s=>`<li>${s}</li>`).join('')}</ol><div class="pn">${e.note}</div></div>`}).join('')}</section>
+ ${M.ex.map(e=>{const dn=doneToday(e.id);return`<div class="ex"><div class="row"><div class="grow"><h3 style="font-size:21px">${e.t}</h3><div class="small muted" style="margin-top:3px">${e.min} min</div></div><button class="donebtn ${dn?'on':''}" data-a="done" data-x="${e.id}" aria-pressed="${dn}" aria-label="${L(`Mark ${e.t} as done today`,`Marquer « ${e.t} » comme fait aujourd’hui`)}">${ic('check')}</button></div><ol>${e.steps.map(s=>`<li>${s}</li>`).join('')}</ol><div class="pn">${e.note}</div><button class="btn soft sm" style="margin-top:12px" data-a="ses" data-ex="${e.id}">${ic('play')}${L('Guided session','Séance guidée')}</button></div>`}).join('')}</section>
  <div class="safety">${ic('sos')}<p class="small">Stop if anything hurts or feels wrong, and tell your care team. Progress is never measured by pushing through pain.</p></div><div class="foot-space"></div></div>`;
 }};
 
@@ -1547,6 +1800,7 @@ VIEWS.mind={tab:'mind',html(){
  <section class="sec"><div class="sec-h"><h2>Breathe</h2></div><div class="card list" style="padding:2px 16px">${BREATHS.map((b,i)=>`<button class="li plain" style="width:100%" data-a="go" data-v="breathe" data-id="${b.id}">${motif('breath')}<div class="grow"><div class="t1">${b.n}</div><div class="t2">${b.d}</div></div>${ic('chev')}</button>`).join('')}</div></section>
  <section class="sec"><div class="sec-h"><h2>Affirmations</h2></div><div class="hscroll affs" id="affs">${AFFS.map(a=>`<div class="snap"><p class="a">${a}</p><svg style="width:20px;height:34px;color:var(--sand);align-self:flex-end" aria-hidden="true"><use href="#logo"/></svg></div>`).join('')}</div><div class="navbtns"><button class="iconbtn" data-a="aff" data-v="-1" aria-label="Previous affirmation">${ic('back')}</button><button class="iconbtn" data-a="aff" data-v="1" aria-label="Next affirmation">${ic('chev')}</button></div></section>
  <section class="sec"><div class="sec-h"><h2>Practices</h2></div><div class="practice"><button data-a="conf">${ic('heart')}<span class="n">Self-confidence exercises</span></button><button data-a="newj" data-t="gratitude">${ic('flower')}<span class="n">Gratitude journal</span></button><button data-a="reflect">${ic('book')}<span class="n">Reflection prompts</span></button><button data-a="support">${ic('circle')}<span class="n">Emotional support</span></button></div></section>
+ <section class="sec"><button class="clsbanner" data-a="go" data-v="circles"><img src="img/circle.jpg" alt=""><span class="in"><span class="t">${L('Circles of mothers','Cercles de mamans')}</span><span class="m">${L('Meetings and conversations, hosted by our team','Rencontres et discussions, animées par notre équipe')}</span></span>${ic('chev')}</button></section>
  <div class="talk"><img src="img/care.jpg" alt=""><h2>Talk to someone</h2><p style="margin-top:6px;color:rgba(255,255,255,.88)">Inès Fontaine, our perinatal psychologist, sees mothers at the clinic or online.</p><button class="btn light block" style="margin-top:14px" data-a="book" data-svc="psy" data-pro="ines">Book a consultation</button></div>
  ${sosHTML()}<div class="foot-space"></div></div>`;
 }};
@@ -1592,28 +1846,28 @@ VIEWS.breathe={tab:'mind',notabs:true,html(p){
 
 VIEWS.clinic={tab:'clinic',html(){
  const f=UI.svcF,cats=f==='all'?['med','well']:[f];
- const row=s=>`<button class="svc" data-a="svc" data-id="${s.id}">${motif(s.icon)}<span><span class="nm" style="display:block">${s.n}</span><span class="ds" style="display:block">${s.d}</span></span><span class="pr"><b>${chf(s.price)}</b><span>${durTxt(s.dur)}</span></span></button>`;
- let seen=[...new Set(S.bookings.map(b=>b.pro))].slice(0,5);if(!seen.length)seen=['camille','ines','sophie','ana'];
+ const row=s=>`<button class="svc" data-a="svc" data-id="${s.id}">${motif(s.icon)}<span><span class="nm" style="display:block">${s.n}</span><span class="ds" style="display:block">${s.d}</span></span><span class="pr"><b>${priceTxt(s)}</b><span>${durTxt(s.dur)}</span></span></button>`;
+ let seen=[...new Set(S.bookings.map(b=>b.pro))].filter(x=>x!=='lea').slice(0,5);if(!seen.length)seen=['camille','ines','sophie','ana'];
  return`<div class="view"><header class="cl-hero"><img src="img/accueil.jpg" alt="" style="object-position:30% 45%"><div class="ct"><h1>The Almavia Clinic</h1><p class="scr-sub">${L('What we offer','Ce que nous offrons')}</p><p>A house for mothers in Geneva, with people who take their time with you.</p></div></header>
- <section class="sec" style="margin-top:0"><div class="facts"><div><div class="k">Open</div><div class="v">Mon to Sat</div></div><div><div class="k">Where</div><div class="v">Geneva</div></div><div><div class="k">${L('Specialists','Spécialistes')}</div><div class="v">${PROS.length}</div></div></div></section>
+ <section class="sec" style="margin-top:0"><div class="facts"><div><div class="k">Open</div><div class="v">Mon to Sat</div></div><div><div class="k">Where</div><div class="v">Geneva</div></div><div><div class="k">${L('Specialists','Spécialistes')}</div><div class="v">${teamPros().length}</div></div></div></section>
  <section class="sec"><div class="sec-h"><h2>Inside the clinic</h2></div><div class="hscroll spaces">${SPACES.map(s=>`<div class="snap"><div class="vg"><img src="${s.img}" alt="" loading="lazy"></div><div class="n">${s.n}</div><div class="d">${s.d}</div></div>`).join('')}</div></section>
  <div class="talk" style="min-height:230px"><img src="img/facade.jpg" alt="" style="object-position:30% 50%"><h2>${L('Come and see us','Venez nous voir')}</h2><p style="margin-top:6px;color:rgba(255,255,255,.88)">${L('Our house in Geneva, open Monday to Saturday.','Notre maison à Genève, ouverte du lundi au samedi.')}</p><button class="btn light block" style="margin-top:14px" data-a="go" data-v="book">${L('Book a session','Réserver une séance')}</button></div>
  <section class="sec"><div class="sec-h"><h2>Care and experiences</h2></div><div class="seg" role="tablist">${[['all','All'],['med','Medical care'],['well','Wellbeing']].map(([k,n])=>`<button role="tab" aria-selected="${f===k}" class="${f===k?'on':''}" data-a="svcf" data-v="${k}">${n}</button>`).join('')}</div>
  ${cats.map(c=>`<div style="margin-top:18px"><div class="catnote ${c}">${ic(c==='med'?'check':'flower')}<span>${c==='med'?'<b>Medical care.</b> Delivered by licensed health professionals. Ask us about insurance reimbursement.':'<b>Wellbeing and community.</b> These activities complement medical care and never replace it.'}</span></div><div class="grp">${SVCS.filter(s=>s.cat===c).map(row).join('')}</div></div>`).join('')}</section>
  <section class="sec"><button class="pick" data-a="go" data-v="team"><span class="row" style="gap:0">${seen.map((id,i)=>`<span style="margin-left:${i?-14:0}px;display:inline-flex;border-radius:50%;box-shadow:0 0 0 2px var(--paper)">${avatar(PRO[id].name,PRO[id].col,hashS(id),'av36')}</span>`).join('')}</span><span><span class="nm" style="display:block">My Care Team</span><span class="small muted">Meet and message your specialists</span></span>${ic('chev')}</button></section>
- <section class="sec"><button class="btn block" data-a="book">${ic('cal')}Book a session</button></section>
+ <section class="sec" style="display:grid;gap:10px"><button class="btn block" data-a="book">${ic('cal')}Book a session</button><button class="btn ghost block" data-a="go" data-v="classes">${L('Class timetable','Planning des cours')}</button></section>
  <div class="foot-space"></div></div>`;
 }};
 
 VIEWS.team={tab:'clinic',html(){
- const seen=new Set(S.bookings.map(b=>b.pro));
+ const seen=new Set(S.bookings.map(b=>b.pro).filter(x=>x!=='lea'));
  const row=p=>`<button class="pro" data-a="go" data-v="pro" data-id="${p.id}">${avatar(p.name,p.col,hashS(p.id))}<span><span class="nm" style="display:block">${p.name}</span><span class="rl">${p.role}</span></span>${ic('chev')}</button>`;
  const F=PRO[[...seen][0]]||PRO.camille,nb=upcoming().find(b=>b.pro===F.id);
  return`<div class="view">${topbar('')}<header class="hd"><h1>My Follow-up</h1><p class="sub">Specialists who know your story, so you never have to start from the beginning.</p></header>
- <div class="feat"><button class="who" data-a="go" data-v="pro" data-id="${F.id}">${avatar(F.name,F.col,hashS(F.id))}<span><span class="nm" style="display:block">${F.name}</span><span class="small muted">${F.role}</span>${nb?`<span class="small" style="display:block;color:var(--wine);margin-top:4px">${L(`Next session: ${relDay(nb.date)}, ${nb.time}`,`Prochaine séance : ${relDay(nb.date).toLowerCase()}, ${nb.time}`)}</span>`:''}</span>${ic('chev')}</button>
+ ${coordHTML()}<div class="feat"><button class="who" data-a="go" data-v="pro" data-id="${F.id}">${avatar(F.name,F.col,hashS(F.id))}<span><span class="nm" style="display:block">${F.name}</span><span class="small muted">${F.role}</span>${nb?`<span class="small" style="display:block;color:var(--wine);margin-top:4px">${L(`Next session: ${relDay(nb.date)}, ${nb.time}`,`Prochaine séance : ${relDay(nb.date).toLowerCase()}, ${nb.time}`)}</span>`:''}</span>${ic('chev')}</button>
  <div class="actrow"><button data-a="go" data-v="thread" data-id="${F.id}">${ic('chat')}${L('Message','Message')}</button><button data-a="book" data-svc="${SVCS.find(s=>s.pros.includes(F.id)).id}" data-pro="${F.id}">${ic('cal')}${L('Book','Réserver')}</button><button data-a="go" data-v="pro" data-id="${F.id}">${ic('user')}${L('Profile','Profil')}</button></div></div>
  ${seen.size>1?`<section class="sec"><div class="sec-h"><h2>People you see</h2></div><div class="grp">${PROS.filter(p=>seen.has(p.id)&&p.id!==F.id).map(row).join('')}</div></section>`:''}
- <section class="sec"><div class="sec-h"><h2>${seen.size?L('The rest of the team','Le reste de l’équipe'):L('The team','L’équipe')}</h2></div><div class="grp">${PROS.filter(p=>!seen.has(p.id)&&p.id!==F.id).map(row).join('')}</div></section>
+ <section class="sec"><div class="sec-h"><h2>${seen.size?L('The rest of the team','Le reste de l’équipe'):L('The team','L’équipe')}</h2></div><div class="grp">${teamPros().filter(p=>!seen.has(p.id)&&p.id!==F.id).map(row).join('')}</div></section>
  <section class="sec"><div class="card beige"><h2 style="font-size:22px">Reception</h2><p class="muted" style="margin-top:6px">Monday to Friday 8:00 to 19:00, Saturday 9:00 to 13:00.</p><div class="row" style="margin-top:14px">${ic('phone')}<span class="nowrap">+41 22 555 01 20</span></div><div class="row" style="margin-top:10px">${ic('pin')}<span>Almavia Clinic, Geneva</span></div><button class="btn block" style="margin-top:16px" data-a="go" data-v="thread" data-id="reception">${ic('chat')}Message reception</button></div></section>
  <div class="foot-space"></div></div>`;
 }};
@@ -1624,7 +1878,7 @@ VIEWS.pro={tab:'clinic',html(p){
  return`<div class="view">${topbar('')}<div class="pro-hero">${avatar(P.name,P.col,hashS(P.id))}<h1>${P.name}</h1><p class="rl">${P.role}</p></div>
  <section class="sec" style="margin-top:18px"><div class="actrow" style="margin-top:0"><button style="background:var(--card);box-shadow:var(--shadow)" data-a="go" data-v="thread" data-id="${P.id}">${ic('chat')}${L('Message','Message')}</button><button style="background:var(--card);box-shadow:var(--shadow)" data-a="book" data-svc="${offers[0].id}" data-pro="${P.id}">${ic('cal')}${L('Book','Réserver')}</button><button style="background:var(--card);box-shadow:var(--shadow)" data-a="go" data-v="team">${ic('circle')}${L('Team','Équipe')}</button></div></section>
  <section class="sec"><div class="card"><p>${P.bio}</p><div class="kv" style="margin-top:16px"><div><div class="k">Focus</div><div style="margin-top:3px">${P.focus}</div></div><div><div class="k">Languages</div><div style="margin-top:3px">${P.langs}</div></div></div></div></section>
- <section class="sec"><div class="sec-h"><h2>${L('Sessions with','Séances avec')} ${first(P.name)}</h2></div><div class="grp">${offers.map(s=>`<button class="svc" data-a="svc" data-id="${s.id}">${motif(s.icon)}<span><span class="nm" style="display:block">${s.n}</span><span class="ds" style="display:block">${s.cat==='med'?'Medical care':'Wellbeing'}</span></span><span class="pr"><b>${chf(s.price)}</b><span>${durTxt(s.dur)}</span></span></button>`).join('')}</div></section>
+ <section class="sec"><div class="sec-h"><h2>${L('Sessions with','Séances avec')} ${first(P.name)}</h2></div><div class="grp">${offers.map(s=>`<button class="svc" data-a="svc" data-id="${s.id}">${motif(s.icon)}<span><span class="nm" style="display:block">${s.n}</span><span class="ds" style="display:block">${s.cat==='med'?'Medical care':s.cat==='intro'?L('Free, no commitment','Offert, sans engagement'):'Wellbeing'}</span></span><span class="pr"><b>${priceTxt(s)}</b><span>${durTxt(s.dur)}</span></span></button>`).join('')}</div></section>
  ${nx?`<section class="sec"><p class="note">${ic('cal')}<span>${L(`Next available: ${relDay(nx.date)} at ${nx.time}.`,`Prochaine disponibilité\u00a0: ${relDay(nx.date).toLowerCase()} à ${nx.time}.`)}</span></p></section>`:''}
  <section class="sec" style="display:grid;gap:10px"><button class="btn block" data-a="book" data-svc="${offers[0].id}" data-pro="${P.id}">${L('Book with','Réserver avec')} ${first(P.name)}</button><button class="btn ghost block" data-a="go" data-v="thread" data-id="${P.id}">${ic('chat')}Send a message</button></section><div class="foot-space"></div></div>`;
 }};
@@ -1639,6 +1893,7 @@ VIEWS.thread={tab:'clinic',notabs:true,html(p){
  <form class="composer" data-f="send" data-id="${esc(p.id)}"><label class="vh" for="msgin">Message</label><input class="inp" id="msgin" placeholder="Write a message" autocomplete="off" maxlength="600"><button class="iconbtn" style="background:var(--bord);color:var(--ivory);width:50px;height:50px;border:0" aria-label="Send message">${ic('chev')}</button></form></div>`;
 },after(){scr.scrollTop=scr.scrollHeight}};
 
+const careOK=bk=>{const s=bk.svc&&SVC[bk.svc];return!!s&&s.id!=='intro'&&(bk.mode||'clinic')==='clinic'};
 const BASE=['08:30','09:15','10:00','10:45','11:30','13:30','14:15','15:00','15:45','16:30','17:15','18:00'];
 function slotsFor(pro,ds,svc){
  if(!pro)return[];const d=pd(ds),dow=d.getDay();if(dow===0||ds<todayK())return[];
@@ -1652,24 +1907,26 @@ function slotsFor(pro,ds,svc){
  const mine=S.bookings.filter(b=>b.st==='up'&&b.date===ds&&b.id!==(UI.bk&&UI.bk.edit)).map(b=>b.time);
  return out.filter(x=>!mine.includes(x));
 }
-function newBk(o={}){const s=o.svc&&SVC[o.svc];const t=T0();return{svc:s?s.id:null,pro:o.pro||(s&&s.pros.length===1?s.pros[0]:null),date:null,time:null,note:'',remind:true,edit:o.edit||null,month:ymd(new Date(t.getFullYear(),t.getMonth(),1))}}
+function newBk(o={}){const s=o.svc&&SVC[o.svc];const t=T0();return{svc:s?s.id:null,pro:o.pro||(s&&s.pros.length===1?s.pros[0]:null),date:null,time:null,note:'',remind:true,mode:null,care:false,edit:o.edit||null,month:ymd(new Date(t.getFullYear(),t.getMonth(),1))}}
 VIEWS.book={tab:'clinic',html(){
  if(!UI.bk)UI.bk=newBk();const bk=UI.bk,s=bk.svc&&SVC[bk.svc];
  const tabs=`<div class="seg" style="margin:6px 20px 0">${[['new',bk.edit?'Reschedule':'New booking'],['mine','My appointments']].map(([k,n])=>`<button class="${UI.bkTab===k?'on':''}" data-a="bktab" data-v="${k}">${n}</button>`).join('')}</div>`;
  if(UI.bkTab==='mine'){
   const up=upcoming(),pa=pastB();
-  return`<div class="view">${topbar('Book a Session')}${tabs}<section class="sec" style="margin-top:20px"><h2 class="h">Upcoming</h2>${up.map(b=>`<div class="appt"><div class="when"><span class="time">${b.time}</span><div><div class="t1">${SVC[b.svc].n}</div><div class="small muted">${relDay(b.date)}${dayDiff(T0(),pd(b.date))<=1?', '+dfmt(pd(b.date),{day:'numeric',month:'long'}).toLowerCase():''}, ${L('with','avec')} ${PRO[b.pro].name}</div></div></div><div class="bt"><button class="btn ghost sm" data-a="bkres" data-id="${b.id}">${ic('redo')}Reschedule</button><button class="btn ghost sm" data-a="bkcancel" data-id="${b.id}">Cancel</button>${b.remind?`<span class="row small muted" style="gap:5px;margin-left:auto">${ic('bell')}Reminder on</span>`:''}</div></div>`).join('')||'<div class="empty" style="margin-top:10px">Nothing booked. Your next session will appear here and on your Home screen.</div>'}</section>
+  return`<div class="view">${topbar('Book a Session')}${tabs}<section class="sec" style="margin-top:20px"><h2 class="h">Upcoming</h2>${up.map(b=>`<div class="appt"><div class="when"><span class="time">${b.time}</span><div><div class="t1">${SVC[b.svc].n}</div><div class="small muted">${relDay(b.date)}${dayDiff(T0(),pd(b.date))<=1?', '+dfmt(pd(b.date),{day:'numeric',month:'long'}).toLowerCase():''}, ${L('with','avec')} ${PRO[b.pro].name}</div></div></div>${b.mode==='video'||b.mode==='phone'||b.note||b.care?`<div class="apx">${b.mode==='video'||b.mode==='phone'?`<span class="vtag">${ic('phone')}${modeTxt(b.mode)}</span>`:''}${b.care?`<span class="vtag">${ic('baby')}${L('Childcare','Garde de bébé')}</span>`:''}${b.note?`<p class="small muted"><b>${L('To discuss','À aborder')} :</b> ${esc(trunc(b.note,90))}</p>`:''}</div>`:''}<div class="bt">${b.mode==='video'?`<button class="btn sm" data-a="vjoin" data-id="${b.id}">${L('Waiting room','Salle d’attente')}</button>`:''}<button class="btn ghost sm" data-a="bkres" data-id="${b.id}">${ic('redo')}Reschedule</button><button class="btn ghost sm" data-a="bkcancel" data-id="${b.id}">Cancel</button>${b.remind?`<span class="row small muted" style="gap:5px;margin-left:auto">${ic('bell')}Reminder on</span>`:''}</div></div>`).join('')||'<div class="empty" style="margin-top:10px">Nothing booked. Your next session will appear here and on your Home screen.</div>'}</section>
   <section class="sec"><h2 class="h">Past</h2>${pa.map(b=>`<div class="appt past"><div class="when"><span class="small muted nowrap" style="min-width:64px">${dfmt(pd(b.date),{day:'numeric',month:'short'})}</span><div class="grow"><div class="t1">${SVC[b.svc].n}</div><div class="small muted">${b.st==='cancelled'?L('Cancelled','Annulée'):L('Attended','Effectuée')}, ${L('with','avec')} ${first(PRO[b.pro].name)}</div></div><button class="lnk" data-a="book" data-svc="${b.svc}" data-pro="${b.pro}">Book again</button></div></div>`).join('')}</section><div class="foot-space"></div></div>`;
  }
  const pros=s?s.pros:[];const sl=bk.date?slotsFor(bk.pro,bk.date,bk.svc):[];const ok=bk.svc&&bk.pro&&bk.date&&bk.time&&sl.includes(bk.time);
  return`<div class="view">${topbar('Book a Session')}${tabs}<div style="padding:0 20px">
- <div class="bk-sec"><h2>Activity</h2><button class="pick" data-a="bkpick">${s?`<span class="motif" style="overflow:hidden"><img src="${svcImg(s.id)}" alt="" style="width:100%;height:100%;object-fit:cover"></span>`:motif('plus')}<span><span class="nm" style="display:block">${s?s.n:'Choose an activity'}</span><span class="small muted">${s?`${durTxt(s.dur)}, ${chf(s.price)}, ${s.cat==='med'?L('medical care','soin médical'):L('wellbeing','bien-être')}`:'Care, movement, workshops and circles'}</span></span>${ic('chev')}</button></div>
+ <div class="bk-sec"><h2>Activity</h2><button class="pick" data-a="bkpick">${s?`<span class="motif" style="overflow:hidden"><img src="${svcImg(s.id)}" alt="" style="width:100%;height:100%;object-fit:cover"></span>`:motif('plus')}<span><span class="nm" style="display:block">${s?s.n:'Choose an activity'}</span><span class="small muted">${s?`${durTxt(s.dur)}, ${priceTxt(s)}, ${s.cat==='med'?L('medical care','soin médical'):s.cat==='intro'?L('by phone or video','par téléphone ou en visio'):L('wellbeing','bien-être')}`:'Care, movement, workshops and circles'}</span></span>${ic('chev')}</button></div>
  ${s?`<div class="bk-sec"><h2>With</h2><div class="chips">${pros.map(id=>`<button class="chip ${bk.pro===id?'on':''}" aria-pressed="${bk.pro===id}" data-a="bkpro" data-v="${id}">${PRO[id].name}</button>`).join('')}</div></div>`:''}
+ ${s&&ONLINE.includes(s.id)?`<div class="bk-sec"><h2>${L('Format','Format')}</h2><div class="seg">${(s.id==='intro'?['phone','video']:['clinic','video']).map(m=>`<button class="${(bk.mode||(s.id==='intro'?'phone':'clinic'))===m?'on':''}" aria-pressed="${(bk.mode||(s.id==='intro'?'phone':'clinic'))===m}" data-a="bkmode" data-v="${m}">${modeTxt(m)}</button>`).join('')}</div></div>`:''}
  ${s&&bk.pro?`<div class="bk-sec"><h2>Date</h2><div class="card" style="padding:12px">${calHTML(bk)}</div></div>`:''}
  ${bk.date?`<div class="bk-sec"><h2>${L('Time on','Horaire du')} ${LANG==='fr'?dfmt(pd(bk.date),{weekday:'long',day:'numeric',month:'long'}).toLowerCase():dfmt(pd(bk.date),{weekday:'long',day:'numeric',month:'long'})}</h2>${sl.length?`<div class="slots">${sl.map(t=>`<button class="slot ${bk.time===t?'on':''}" aria-pressed="${bk.time===t}" data-a="bktime" data-v="${t}">${t}</button>`).join('')}</div>`:'<p class="muted">No times left that day. Try another date.</p>'}</div>`:''}
- <div class="bk-sec"><h2>Summary</h2><div class="card">${ok?`<div class="sumrow"><span class="k">Activity</span><span class="v">${s.n}</span></div><div class="sumrow"><span class="k">With</span><span class="v">${PRO[bk.pro].name}</span></div><div class="sumrow"><span class="k">When</span><span class="v">${dfmt(pd(bk.date),{weekday:'short',day:'numeric',month:'long'})}, ${bk.time}</span></div><div class="sumrow"><span class="k">Duration</span><span class="v">${durTxt(s.dur)}</span></div><div class="sumrow"><span class="k">Where</span><span class="v">Almavia Clinic, Geneva</span></div><div class="sumrow" style="align-items:baseline"><span class="k">Indicative price</span><span class="total nowrap">${chf(s.price)}</span></div>`:'<p class="muted">Choose an activity, a person, a date and a time.</p>'}
+ <div class="bk-sec"><h2>Summary</h2><div class="card">${ok?`<div class="sumrow"><span class="k">Activity</span><span class="v">${s.n}</span></div><div class="sumrow"><span class="k">With</span><span class="v">${PRO[bk.pro].name}</span></div><div class="sumrow"><span class="k">When</span><span class="v">${dfmt(pd(bk.date),{weekday:'short',day:'numeric',month:'long'})}, ${bk.time}</span></div><div class="sumrow"><span class="k">Duration</span><span class="v">${durTxt(s.dur)}</span></div><div class="sumrow"><span class="k">${L('Where','Lieu')}</span><span class="v">${whereTxt({mode:bk.mode||(s.id==='intro'?'phone':'clinic')})}</span></div>${bk.care&&careOK(bk)?`<div class="sumrow"><span class="k">${L('Childcare','Garde de bébé')}</span><span class="v">CHF ${CARE_FEE}</span></div>`:''}<div class="sumrow" style="align-items:baseline"><span class="k">${s.price?L('Indicative price','Prix indicatif'):L('Price','Prix')}</span><span class="total nowrap">${s.price||bk.care&&careOK(bk)?chf(s.price+(bk.care&&careOK(bk)?CARE_FEE:0)):L('Free','Offert')}</span></div>`:'<p class="muted">Choose an activity, a person, a date and a time.</p>'}
   <div class="setrow" style="border-top:1px solid var(--line);margin-top:6px"><span><span style="font-weight:500;display:block">Reminder</span><span class="small muted">The day before, in your notifications</span></span><button class="switch ${bk.remind?'on':''}" role="switch" aria-checked="${bk.remind}" aria-label="Reminder" data-a="bkremind"></button></div>
-  <div class="field"><label for="bknote">Note for your practitioner <span class="opt">(optional)</span></label><textarea class="inp" id="bknote" data-in="bknote" rows="3" placeholder="Anything you would like them to know">${esc(bk.note)}</textarea></div></div></div>
+  ${s&&careOK(bk)?`<div class="setrow" style="border-top:1px solid var(--line)"><span><span style="font-weight:500;display:block">${L('Childcare during the session','Garde de bébé pendant la séance')}</span><span class="small muted">${L(`In our children’s room, CHF ${CARE_FEE}`,`Dans notre espace enfants, CHF ${CARE_FEE}`)}</span></span><button class="switch ${bk.care?'on':''}" role="switch" aria-checked="${!!bk.care}" aria-label="${L('Childcare','Garde de bébé')}" data-a="bkcare"></button></div>`:''}
+  <div class="field"><label for="bknote">${L('What would you like to talk about?','Ce que vous aimeriez aborder')} <span class="opt">${L('(optional)','(facultatif)')}</span></label><div class="chips" style="margin:2px 0 10px">${(s&&s.cat==='med'||s&&s.id==='intro'?[L('Pain','Douleurs'),L('Sleep','Sommeil'),L('Feeding','Allaitement'),L('Getting active again','Reprise du sport'),L('How I feel','Mon moral'),L('My scar','Ma cicatrice')]:[L('First time','Première fois'),L('Back or pelvic pain','Douleurs du dos ou du bassin'),L('With my baby','Avec mon bébé')]).map(t=>`<button class="chip" data-a="bkchip" data-v="${esc(t)}">${t}</button>`).join('')}</div><textarea class="inp" id="bknote" data-in="bknote" rows="3" placeholder="${L('So your practitioner can prepare','Pour que votre praticienne puisse se préparer')}">${esc(bk.note)}</textarea></div></div></div>
  <button class="btn block" style="margin-top:18px" data-a="bkconfirm" ${ok?'':'disabled'}>${bk.edit?'Confirm new time':'Confirm booking'}</button>${bk.edit?'<button class="lnk" style="display:block;margin:6px auto 0" data-a="bknew">Cancel rescheduling</button>':''}</div><div class="foot-space"></div></div>`;
 }};
 function calHTML(bk){
@@ -1698,8 +1955,8 @@ VIEWS.profile={tab:'home',html(){
  const P=S.profile;
  return`<div class="view">${topbar('Profile')}<div class="prof">${avatar(P.name,'#D9B8A0',3)}<div><h1 style="font-size:30px">${esc(P.name)}</h1><p class="muted">${L(`Week ${weekNo()} since birth`,`Semaine ${weekNo()} depuis la naissance`)}</p></div></div>
  <section class="sec"><div class="sec-h"><h2>Your answers</h2><button class="lnk" data-a="editob" data-i="0">Edit</button></div><div class="card list ans" style="padding:2px 16px">${QS.map((q,i)=>`<button class="li plain" style="width:100%" data-a="editob" data-i="${i}"><div class="grow"><div class="k">${QLAB[q.k]}</div><div style="margin-top:2px">${esc(ansTxt(q.k,P[q.k]))}</div></div>${ic('edit')}</button>`).join('')}</div></section>
- ${plansHTML()}
- <section class="sec"><div class="sec-h"><h2>Preferences</h2></div><div class="card" style="padding:2px 16px"><div class="setrow"><span><span style="font-weight:500;display:block">Language</span><span class="small muted">Français or English</span></span><div class="seg" style="min-width:132px"><button data-a="lang" data-v="fr">FR</button><button data-a="lang" data-v="en">EN</button></div></div><div class="setrow" style="display:block"><span style="font-weight:500;display:block">${L('Appearance','Apparence')}</span><span class="small muted">${L('Velvet is the evening look, easy on the eyes at night.','Velours est l’ambiance du soir, douce pour les yeux la nuit.')}</span><div class="seg" style="margin-top:10px">${[['auto',L('Automatic','Automatique')],['light',L('Light','Clair')],['dark',L('Velvet','Velours')]].map(([k,n])=>`<button class="${themePref()===k?'on':''}" aria-pressed="${themePref()===k}" data-a="theme" data-v="${k}">${n}</button>`).join('')}</div></div>${[['remind','Appointment reminders','The day before each session'],['checkin','Daily check-in reminder','A gentle evening prompt'],['kind','Kind messages','A short note on Home and in My Mind']].map(([k,n,d])=>`<div class="setrow"><span><span style="font-weight:500;display:block">${n}</span><span class="small muted">${d}</span></span><button class="switch ${S.prefs[k]?'on':''}" role="switch" aria-checked="${!!S.prefs[k]}" aria-label="${n}" data-a="pref" data-v="${k}"></button></div>`).join('')}</div></section>
+ ${partnerHTML()}${welcomeHTML()}${plansHTML()}
+ <section class="sec"><div class="sec-h"><h2>Preferences</h2></div><div class="card" style="padding:2px 16px"><div class="setrow"><span><span style="font-weight:500;display:block">Language</span><span class="small muted">Français or English</span></span><div class="seg" style="min-width:132px"><button data-a="lang" data-v="fr">FR</button><button data-a="lang" data-v="en">EN</button></div></div><div class="setrow" style="display:block"><span style="font-weight:500;display:block">${L('Appearance','Apparence')}</span><span class="small muted">${L('Velvet is the evening look, easy on the eyes at night.','Velours est l’ambiance du soir, douce pour les yeux la nuit.')}</span><div class="seg" style="margin-top:10px">${[['auto',L('Automatic','Automatique')],['light',L('Light','Clair')],['dark',L('Velvet','Velours')]].map(([k,n])=>`<button class="${themePref()===k?'on':''}" aria-pressed="${themePref()===k}" data-a="theme" data-v="${k}">${n}</button>`).join('')}</div></div><div class="setrow" style="display:block"><span style="font-weight:500;display:block">${L('Text size','Taille du texte')}</span><span class="small muted">${L('Larger text across the app.','Un texte plus grand dans toute l’app.')}</span><div class="seg" style="margin-top:10px">${[['std',L('Standard','Standard')],['lg',L('Large','Grand')]].map(([k,n])=>`<button class="${textPref()===k?'on':''}" aria-pressed="${textPref()===k}" data-a="textsz" data-v="${k}">${n}</button>`).join('')}</div></div>${[['remind','Appointment reminders','The day before each session'],['checkin','Daily check-in reminder','A gentle evening prompt'],['kind','Kind messages','A short note on Home and in My Mind']].map(([k,n,d])=>`<div class="setrow"><span><span style="font-weight:500;display:block">${n}</span><span class="small muted">${d}</span></span><button class="switch ${S.prefs[k]?'on':''}" role="switch" aria-checked="${!!S.prefs[k]}" aria-label="${n}" data-a="pref" data-v="${k}"></button></div>`).join('')}</div></section>
  <section class="sec"><div class="sec-h"><h2>Your data</h2></div><div class="card"><div style="display:grid;gap:8px"><button class="btn ghost block" data-a="signout">Sign out</button>${S.demo?'<button class="lnk" style="justify-self:center" data-a="reset">Reset sample data</button>':'<button class="lnk" style="justify-self:center" data-a="wipe">Delete my data from this device</button>'}</div></div></section><div class="foot-space"></div></div>`;
 }};
 
@@ -1732,6 +1989,235 @@ function plansHTML(){
  const cur=S.plan||null;
  return`<section class="sec"><div class="sec-h"><h2>${L('Membership','Adhésion')}</h2>${cur?`<span class="small muted" translate="no">${PLANS.find(p=>p.id===cur).n}</span>`:''}</div><div class="hscroll plans">${PLANS.map(p=>`<div class="snap"><button class="plan ${p.id}" data-a="plan" data-id="${p.id}" aria-label="${p.n}, ${p.p} CHF ${L('a month','par mois')}"><span class="pt"><span class="pn" translate="no">${p.n}</span><svg class="pl" aria-hidden="true"><use href="#logo"/></svg></span><span class="pp">${p.p} CHF<small>/ ${L('month','mois')}</small></span><span class="pc"><span>Almavia Maternal Wellness</span>${cur===p.id?`<span class="cur">${L('Your plan','Votre adhésion')}</span>`:''}</span></button></div>`).join('')}</div></section>`;
 }
+
+/* ---------- plus: guided sessions, classes, coordinator, partner, circles ---------- */
+const ONLINE=['psy','nutri','intro'];
+const CARE_FEE=20;
+const priceTxt=s=>s&&s.price?chf(s.price):L('Free','Offert');
+const modeTxt=m=>m==='video'?L('Video call','En visio'):m==='phone'?L('Phone call','Par téléphone'):L('At the clinic','À la clinique');
+const whereTxt=b=>b.mode==='video'?L('Video call, link in the app','En visio, lien dans l’app'):b.mode==='phone'?L('Phone call, Léa calls you','Par téléphone, Léa vous appelle'):L('Almavia Clinic, Geneva','Clinique Almavia, Genève');
+const circ=()=>{if(!S.circ)S.circ={joined:false,going:{},posts:{}};S.circ.going=S.circ.going||{};S.circ.posts=S.circ.posts||{};return S.circ};
+const teamPros=()=>PROS.filter(p=>p.id!=='lea');
+
+/* guided sessions you can follow at home: each step is [seconds, words] */
+const MODIMG={pelvic:['mats.jpg','50% 60%'],posture:['studio.jpg','50% 45%'],mobility:['yoga.jpg','50% 40%'],breath:['salt.jpg','50% 50%']};
+const SESS=()=>[
+ {id:'s-core',img:'mats.jpg',pos:'50% 60%',pro:'camille',cat:L('Pelvic floor','Périnée'),t:L('Breath and pelvic floor, together','Respiration et périnée, ensemble'),steps:[
+  [45,L('Lie on your back, knees bent, feet flat. Let the floor take your weight.','Allongez-vous sur le dos, genoux fléchis, pieds à plat. Laissez le sol porter votre poids.')],
+  [75,L('Breathe in through your nose. Feel your ribs widen to the sides and your belly soften.','Inspirez par le nez. Sentez vos côtes s’ouvrir sur les côtés et votre ventre se relâcher.')],
+  [90,L('As you breathe out, gently lift the pelvic floor, as if picking up a blueberry. Breathe in and let it go completely.','En expirant, remontez doucement le périnée, comme pour cueillir une myrtille. Inspirez et relâchez complètement.')],
+  [90,L('Keep this rhythm. Lift on the out-breath, release on the in-breath. Nothing should hurt or push down.','Gardez ce rythme. Vous remontez en expirant, vous relâchez en inspirant. Rien ne doit faire mal ni pousser vers le bas.')],
+  [60,L('Now three longer holds: lift, keep breathing normally for five seconds, then release fully.','Maintenant trois contractions plus longues : remontez, respirez normalement pendant cinq secondes, puis relâchez tout.')],
+  [60,L('Rest. Let your breath find its own pace. Notice how your belly and pelvis feel now.','Reposez-vous. Laissez la respiration trouver son rythme. Remarquez ce que ressentent votre ventre et votre bassin.')]]},
+ {id:'s-back',img:'studio.jpg',pos:'50% 45%',pro:'camille',cat:L('Posture','Posture'),t:L('Unknot your back after feeds','Dénouer le dos après les tétées'),steps:[
+  [45,L('Sit tall on a chair, feet flat. Let your shoulders drop away from your ears.','Asseyez-vous bien droite sur une chaise, pieds à plat. Laissez vos épaules descendre loin des oreilles.')],
+  [60,L('Roll your shoulders slowly backwards, five times, then forwards, five times.','Faites rouler lentement vos épaules vers l’arrière, cinq fois, puis vers l’avant, cinq fois.')],
+  [75,L('Clasp your hands behind your back, or hold a towel. Open your chest gently and breathe into the front of your ribs.','Joignez les mains derrière le dos, ou tenez une serviette. Ouvrez doucement la poitrine et respirez dans l’avant des côtes.')],
+  [75,L('Bring your right ear towards your right shoulder. Breathe there for five breaths, then change sides.','Inclinez l’oreille droite vers l’épaule droite. Restez cinq respirations, puis changez de côté.')],
+  [60,L('Hands on your knees, round your back as you breathe out, lengthen it as you breathe in. Six times.','Mains sur les genoux, arrondissez le dos en expirant, allongez-le en inspirant. Six fois.')],
+  [45,L('Sit tall again and notice the space you have made between your shoulders.','Redressez-vous et remarquez l’espace que vous avez créé entre vos épaules.')]]},
+ {id:'s-yoga',img:'yoga.jpg',pos:'50% 40%',pro:'ana',cat:L('Gentle yoga','Yoga doux'),t:L('Evening yoga, on the floor','Yoga du soir, au sol'),steps:[
+  [60,L('Come onto your mat, kneeling or sitting. Close your eyes if that feels good.','Installez-vous sur le tapis, à genoux ou assise. Fermez les yeux si c’est agréable.')],
+  [90,L('Child’s pose: knees wide, arms long, forehead resting on a cushion. Breathe into your back.','Posture de l’enfant : genoux écartés, bras allongés, front posé sur un coussin. Respirez dans le dos.')],
+  [90,L('Hands and knees. Move slowly between cat and cow, following your breath.','À quatre pattes. Passez lentement du dos rond au dos creux, au rythme de votre souffle.')],
+  [120,L('Lie on your back. Hug one knee to your chest, then the other. Rock gently from side to side.','Allongez-vous sur le dos. Ramenez un genou vers la poitrine, puis l’autre. Bercez-vous doucement de droite à gauche.')],
+  [90,L('Let both knees fall to the right, arms open. Stay for a few breaths, then change sides.','Laissez les deux genoux tomber à droite, bras ouverts. Restez quelques respirations, puis changez de côté.')],
+  [180,L('Final rest. Legs long, palms up. There is nothing left to do.','Repos final. Jambes allongées, paumes vers le ciel. Il n’y a plus rien à faire.')]]},
+ {id:'s-pilates',img:'robes.jpg',pos:'50% 40%',pro:'ana',cat:'Pilates',t:L('First Pilates: the deep core','Premier Pilates : la sangle profonde'),steps:[
+  [60,L('Lie on your back, knees bent. Find a neutral spine: a small natural curve under your lower back.','Allongez-vous sur le dos, genoux fléchis. Trouvez un dos neutre : une petite courbe naturelle sous les lombaires.')],
+  [90,L('Breathe out and draw your lower belly gently towards your spine, without flattening your back. Breathe in to release.','Expirez et rentrez doucement le bas du ventre vers la colonne, sans écraser le dos. Inspirez pour relâcher.')],
+  [90,L('Keep that gentle hold and slide one heel away along the floor, then back. Alternate sides.','Gardez ce léger engagement et faites glisser un talon au sol, puis ramenez-le. Alternez les côtés.')],
+  [90,L('Knee drops: let one knee open slowly to the side, keeping your pelvis still. Return and change.','Ouverture du genou : laissez un genou s’ouvrir lentement sur le côté, bassin immobile. Revenez et changez.')],
+  [90,L('Small bridge: breathe out, lift your hips a little, breathe in at the top, lower slowly. Six times.','Petit pont : expirez, soulevez un peu le bassin, inspirez en haut, redescendez lentement. Six fois.')],
+  [60,L('Rest with your knees together and your hands on your belly. Well done.','Reposez-vous, genoux joints, mains sur le ventre. Bravo.')]]},
+ {id:'s-scar',img:'care-room.jpg',pos:'50% 50%',pro:'sophie',cat:L('Scar care','Cicatrice'),t:L('Gentle scar massage','Massage doux de la cicatrice'),steps:[
+  [45,L('Only once your scar is fully closed and your midwife has shown you how. Wash your hands and lie comfortably.','Seulement si votre cicatrice est bien refermée et que votre sage-femme vous a montré le geste. Lavez-vous les mains et installez-vous confortablement.')],
+  [60,L('Rest your palm flat above the scar. Breathe slowly and get used to the touch.','Posez la paume à plat au-dessus de la cicatrice. Respirez lentement et laissez-vous apprivoiser le toucher.')],
+  [75,L('With two fingers, make small slow circles on the skin around the scar, never on anything painful.','Avec deux doigts, faites de petits cercles lents sur la peau autour de la cicatrice, jamais sur une zone douloureuse.')],
+  [75,L('Gently move the skin up and down, then side to side, as far as is comfortable.','Faites glisser doucement la peau vers le haut et le bas, puis de gauche à droite, tant que c’est confortable.')],
+  [45,L('Finish with your palm resting on your belly. Thank your body for what it has done.','Terminez la paume posée sur le ventre. Remerciez votre corps pour ce qu’il a accompli.')]]},
+ {id:'s-night',img:'salt.jpg',pos:'50% 50%',pro:'zoe',cat:L('Relaxation','Détente'),t:L('Unwind before the night','Se détendre avant la nuit'),steps:[
+  [60,L('Lie down in bed, lights low. Let your body grow heavy.','Allongez-vous dans votre lit, lumière tamisée. Laissez votre corps devenir lourd.')],
+  [90,L('Breathe in for four, out for six. Let each out-breath be a little longer than the last.','Inspirez sur quatre temps, expirez sur six. Laissez chaque expiration durer un peu plus que la précédente.')],
+  [90,L('Soften your forehead, your jaw, your tongue. Let your shoulders sink into the mattress.','Détendez le front, la mâchoire, la langue. Laissez les épaules s’enfoncer dans le matelas.')],
+  [90,L('Travel down: arms, hands, belly, hips, legs, feet. Each part a little heavier.','Descendez : les bras, les mains, le ventre, les hanches, les jambes, les pieds. Chaque partie un peu plus lourde.')],
+  [120,L('If your baby wakes, you can come back to this breath at any time. For now, rest.','Si votre bébé se réveille, vous pourrez revenir à ce souffle à tout moment. Pour l’instant, reposez-vous.')]]}
+];
+const sesMin=x=>Math.max(1,Math.round(x.steps.reduce((a,s)=>a+s[0],0)/60));
+function getSes(p){
+ if(p&&p.ex&&EX[p.ex]){const e=EX[p.ex],m=MODS.find(x=>x.id===e.mod),per=Math.max(25,Math.round(e.min*60/e.steps.length)),im=MODIMG[e.mod]||['mats.jpg','50% 50%'];return{id:'ex:'+e.id,ex:e.id,t:e.t,img:im[0],pos:im[1],pro:'camille',cat:m?m.n:'',steps:e.steps.map(s=>[per,s])}}
+ const L2=SESS();return L2.find(s=>s.id===(p&&p.id))||L2[0];
+}
+VIEWS.session={tab:'recovery',notabs:true,html(p){
+ const X=getSes(p),tot=X.steps.reduce((a,s)=>a+s[0],0);
+ UI.ses={key:X.id,t:0,run:false,step:0,voice:UI.ses&&UI.ses.voice||false,done:false};
+ const seg=X.steps.map((s,i)=>`<i style="flex:${s[0]}"><b id="sesp${i}"></b></i>`).join('');
+ return`<div class="view">${topbar(L('Guided session','Séance guidée'))}
+ <div class="ses-ph"><img src="img/${X.img}" alt="" style="object-position:${X.pos}"><div class="in"><span class="k">${esc(X.cat)}</span><h1>${esc(X.t)}</h1><span class="by">${L('with','avec')} ${PRO[X.pro].name}, ${sesMin(X)} min</span></div></div>
+ <div class="player ses-pl"><div class="ses-prog" aria-hidden="true">${seg}</div>
+  <div class="ses-meta"><span id="sesn">${L(`Step 1 of ${X.steps.length}`,`Étape 1 sur ${X.steps.length}`)}</span><span id="sest">${Math.floor(tot/60)}:${String(tot%60).padStart(2,'0')}</span></div>
+  <p class="step" id="sesstep" aria-live="polite">${esc(X.steps[0][1])}</p>
+  <div class="ctrl"><button class="iconbtn" data-a="sesskip" data-v="-1" aria-label="${L('Previous step','Étape précédente')}">${ic('back')}</button><button class="play" data-a="sesplay" id="sesplay" aria-label="${L('Start','Commencer')}">${ic('play')}</button><button class="iconbtn" data-a="sesskip" data-v="1" aria-label="${L('Next step','Étape suivante')}">${ic('chev')}</button></div>
+  <button class="voicebtn ${UI.ses.voice?'on':''}" data-a="sesvoice" id="sesvoice" aria-pressed="${UI.ses.voice}" ${TTS?'':'hidden'}>${ic('sound')}<span>${L('Voice guidance','Guidage vocal')}</span></button></div>
+ <section class="sec"><div class="sec-h"><h2>${L('The steps','Les étapes')}</h2></div><ol class="ses-steps">${X.steps.map((s,i)=>`<li id="sesl${i}" class="${i===0?'on':''}"><span>${esc(s[1])}</span><em>${s[0]>=60?Math.round(s[0]/60)+' min':s[0]+' s'}</em></li>`).join('')}</ol></section>
+ <div class="safety">${ic('sos')}<p class="small">${L('Stop if anything hurts or feels wrong, and tell your care team. Rest is always part of the session.','Arrêtez si quelque chose fait mal ou vous semble anormal, et parlez-en à votre équipe. Le repos fait toujours partie de la séance.')}</p></div><div class="foot-space"></div></div>`;
+}};
+function sesPaint(){
+ const u=UI.ses;if(!u)return;const X=getSes(cur.p),tot=X.steps.reduce((a,s)=>a+s[0],0);let acc=0;
+ X.steps.forEach((s,i)=>{const b=$('#sesp'+i);if(b){const f=clamp((u.t-acc)/s[0],0,1);b.style.width=(f*100)+'%'}acc+=s[0];const li=$('#sesl'+i);if(li){li.classList.toggle('on',i===u.step);li.classList.toggle('done',i<u.step||u.done)}});
+ const left=Math.max(0,tot-u.t),te=$('#sest');if(te)te.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
+ const n=$('#sesn');if(n)n.textContent=u.done?L('Session complete','Séance terminée'):L(`Step ${u.step+1} of ${X.steps.length}`,`Étape ${u.step+1} sur ${X.steps.length}`);
+}
+function sesText(t){const e=$('#sesstep');if(!e)return;e.style.opacity=0;setTimeout(()=>{e.textContent=t;e.style.opacity=1},300)}
+function sesStepAt(X,t){let acc=0;for(let i=0;i<X.steps.length;i++){acc+=X.steps[i][0];if(t<acc)return i}return X.steps.length-1}
+function sesTick(){
+ const u=UI.ses;if(!u||!u.run)return;const X=getSes(cur.p),tot=X.steps.reduce((a,s)=>a+s[0],0);u.t++;
+ const st=sesStepAt(X,u.t);if(st!==u.step&&u.t<tot){u.step=st;sesText(X.steps[st][1]);if(u.voice)speak(X.steps[st][1])}
+ if(u.t>=tot)sesFinish(X);sesPaint();
+}
+function sesFinish(X){
+ const u=UI.ses;u.run=false;u.done=true;clearInterval(u.iv);sesText(L('Complete. Take a moment before you move on.','Terminé. Prenez un moment avant de reprendre.'));
+ const b=$('#sesplay');if(b){b.innerHTML=ic('redo');b.setAttribute('aria-label',L('Start again','Recommencer'))}
+ if(X.ex){if(!doneToday(X.ex)){const e=EX[X.ex];S.log.push({d:todayK(),k:'move',m:e.mod,x:e.id,t:e.t})}}else S.log.push({d:todayK(),k:'move',m:'session',x:X.id,t:X.t});
+ save();toast(L('Added to your week','Ajouté à votre semaine'));
+}
+
+/* classes at the clinic: a weekly timetable (1 = Monday) */
+const CLASSES=[
+ {dow:1,time:'09:15',svc:'yoga',pro:'ana',cap:8},{dow:1,time:'18:30',svc:'talk',pro:'zoe',cap:10},
+ {dow:2,time:'10:00',svc:'circle',pro:'sophie',cap:12},{dow:2,time:'17:30',svc:'meditate',pro:'zoe',cap:10},
+ {dow:3,time:'12:30',svc:'pilates',pro:'ana',cap:6},{dow:3,time:'14:00',svc:'creative',pro:'nora',cap:8},
+ {dow:4,time:'09:15',svc:'yoga',pro:'ana',cap:8},{dow:4,time:'10:00',svc:'circle',pro:'sophie',cap:12},
+ {dow:5,time:'10:00',svc:'pilates',pro:'ana',cap:6},{dow:5,time:'12:15',svc:'meditate',pro:'zoe',cap:10},
+ {dow:6,time:'09:30',svc:'yoga',pro:'ana',cap:8},{dow:6,time:'10:30',svc:'flowers',pro:'julie',cap:8}
+];
+const clsKey=(c,d)=>d+c.time+c.svc;
+function clsFor(ds){const d=pd(ds),dw=d.getDay();return CLASSES.filter(c=>c.dow===dw).filter(c=>ds>todayK()||c.time>nowHM()).map(c=>{const R=mkRnd(hashS(clsKey(c,ds))),left=1+Math.floor(R()*(c.cap-1)),mine=S.bookings.find(b=>b.st==='up'&&b.date===ds&&b.time===c.time&&b.svc===c.svc);return{...c,date:ds,left:mine?Math.max(0,left-1):left,mine}})}
+VIEWS.classes={tab:'recovery',html(){
+ const tab=UI.clTab||'live',days=Array.from({length:7},(_,i)=>ymd(addD(T0(),i)));
+ if(!UI.clDay||!days.includes(UI.clDay))UI.clDay=days.find(d=>clsFor(d).length)||days[0];
+ const seg=`<div class="seg" role="tablist" style="margin-top:16px">${[['live',L('At the clinic','À la clinique')],['demand',L('At home','Chez vous')]].map(([k,n])=>`<button role="tab" aria-selected="${tab===k}" class="${tab===k?'on':''}" data-a="cltab" data-v="${k}">${n}</button>`).join('')}</div>`;
+ let body='';
+ if(tab==='live'){
+  const list=clsFor(UI.clDay);
+  body=`<div class="daystrip" role="tablist" aria-label="${L('Day','Jour')}">${days.map(d=>{const dt=pd(d),closed=dt.getDay()===0;return`<button role="tab" aria-selected="${UI.clDay===d}" class="${UI.clDay===d?'on':''}" data-a="clday" data-v="${d}" ${closed?'disabled':''} aria-label="${dfmt(dt,{weekday:'long',day:'numeric',month:'long'})}${closed?L(', closed',', fermé'):''}"><span>${dfmt(dt,{weekday:'short'}).replace('.','')}</span><b>${dt.getDate()}</b></button>`}).join('')}</div>
+  <div class="cls-list">${list.map(c=>{const s=SVC[c.svc];return`<div class="cls"><div class="ct"><b>${c.time}</b><span>${durTxt(s.dur)}</span></div><button class="plain cm" data-a="clsopen" data-d="${c.date}" data-t="${c.time}" data-s="${c.svc}"><span class="t1">${s.n}</span><span class="t2">${L('with','avec')} ${first(PRO[c.pro].name)}, ${priceTxt(s)}</span><span class="lf ${c.left<=2&&!c.mine?'low':''}">${c.mine?L('You are booked','Vous êtes inscrite'):c.left===1?L('1 place left','Plus qu’une place'):L(`${c.left} places left`,`${c.left} places`)}</span></button>${c.mine?`<span class="donebtn on" aria-hidden="true">${ic('check')}</span>`:`<button class="btn sm" data-a="clsopen" data-d="${c.date}" data-t="${c.time}" data-s="${c.svc}" aria-label="${L(`Book ${s.n} at ${c.time}`,`Réserver ${s.n} à ${c.time}`)}">${L('Book','Réserver')}</button>`}</div>`}).join('')||`<div class="empty">${L('No more classes that day. Try another day.','Plus de cours ce jour-là. Essayez un autre jour.')}</div>`}</div>
+  <p class="small muted" style="margin-top:12px">${L('Small groups, babies welcome unless stated. Cancel up to the day before in My appointments.','Petits groupes, bébés bienvenus sauf mention contraire. Annulation possible jusqu’à la veille dans Mes rendez-vous.')}</p>`;
+ }else{
+  const L2=SESS(),f=L2[new Date().getHours()>=18?5:0],rest=L2.filter(x=>x!==f);
+  body=`<button class="ses-feat" data-a="ses" data-id="${f.id}"><img src="img/${f.img}" alt="" style="object-position:${f.pos}"><span class="in"><span class="k">${new Date().getHours()>=18?L('For tonight','Pour ce soir'):L('For today','Pour aujourd’hui')}</span><span class="t">${f.t}</span><span class="m">${sesMin(f)} min, ${L('with','avec')} ${first(PRO[f.pro].name)}</span></span><span class="pl">${ic('play')}</span></button>
+  <div class="ses-grid">${rest.map(x=>`<button class="ses-c" data-a="ses" data-id="${x.id}"><span class="im"><img src="img/${x.img}" alt="" loading="lazy" style="object-position:${x.pos}"></span><span class="k">${esc(x.cat)}</span><span class="t">${x.t}</span><span class="m">${sesMin(x)} min, ${first(PRO[x.pro].name)}</span></button>`).join('')}</div>
+  <p class="small muted" style="margin-top:14px">${L('Each session is guided step by step, with a timer and optional voice guidance. Your physiotherapist can tell you which ones suit you now.','Chaque séance est guidée pas à pas, avec un minuteur et un guidage vocal si vous le souhaitez. Votre physiothérapeute peut vous dire lesquelles vous conviennent maintenant.')}</p>`;
+ }
+ return`<div class="view">${topbar('')}<header class="hd"><h1>${L('Classes','Cours')}</h1><p class="sub">${L('With the team at the clinic, or at home at your own pace.','Avec l’équipe à la clinique, ou chez vous à votre rythme.')}</p></header><section class="sec" style="margin-top:4px">${seg}${body}</section><div class="foot-space"></div></div>`;
+}};
+function clsSheet(ds,time,svc){
+ const c=clsFor(ds).find(x=>x.time===time&&x.svc===svc);if(!c){toast(L('This class is no longer available','Ce cours n’est plus disponible'));return}
+ const s=SVC[svc],babies=svc!=='talk';UI.clCare=false;UI.clRem=true;
+ openSheet(`<div class="sheet-h"><span class="tag well">${L('Class at the clinic','Cours à la clinique')}</span><button class="iconbtn" data-a="close" aria-label="${L('Close','Fermer')}">${ic('close')}</button></div>
+ <div class="svc-ph"><img src="${svcImg(svc)}" alt=""></div><h2 style="font-size:27px;margin-top:16px">${s.n}</h2>
+ <div class="card" style="margin-top:14px;padding:6px 16px"><div class="sumrow"><span class="k">${L('When','Quand')}</span><span class="v">${dfmt(pd(ds),{weekday:'long',day:'numeric',month:'long'})}, ${time}</span></div><div class="sumrow"><span class="k">${L('With','Avec')}</span><span class="v">${PRO[c.pro].name}</span></div><div class="sumrow"><span class="k">${L('Duration','Durée')}</span><span class="v">${durTxt(s.dur)}</span></div><div class="sumrow"><span class="k">${L('Places','Places')}</span><span class="v">${c.left===1?L('1 left','Plus qu’une'):L(`${c.left} left`,`${c.left} restantes`)}</span></div><div class="sumrow" style="align-items:baseline"><span class="k">${L('Price','Prix')}</span><span class="total nowrap" id="clsprice">${priceTxt(s)}</span></div></div>
+ <div class="card" style="margin-top:10px;padding:2px 16px">${!babies?`<div class="setrow"><span><span style="font-weight:500;display:block">${L('Childcare during the class','Garde de bébé pendant le cours')}</span><span class="small muted">${L(`In our children’s room, CHF ${CARE_FEE}`,`Dans notre espace enfants, CHF ${CARE_FEE}`)}</span></span><button class="switch" role="switch" aria-checked="false" aria-label="${L('Childcare','Garde de bébé')}" data-a="clscare" data-p="${s.price}"></button></div>`:`<p class="small muted" style="padding:12px 0">${L('Babies who are not yet crawling are welcome with you.','Les bébés qui ne se déplacent pas encore sont les bienvenus avec vous.')}</p>`}<div class="setrow" style="border-top:1px solid var(--line)"><span><span style="font-weight:500;display:block">${L('Reminder','Rappel')}</span><span class="small muted">${L('The day before','La veille')}</span></span><button class="switch on" role="switch" aria-checked="true" aria-label="${L('Reminder','Rappel')}" data-a="clsrem"></button></div></div>
+ <button class="btn block" style="margin-top:18px" data-a="clsbook" data-d="${ds}" data-t="${time}" data-s="${svc}">${L('Book my place','Réserver ma place')}</button>`);
+}
+
+/* the booking ticket, shared by sessions and classes */
+function confirmSheet(b,wasEdit){
+ const s=SVC[b.svc],W=S.welcome||{},tea=W.tea&&b.mode!=='video'&&b.mode!=='phone'?TEAS().find(x=>x[0]===W.tea):null;
+ openSheet(`<div class="confirm"><h2 style="font-size:28px">${wasEdit?L('Your session has moved','Votre séance a été déplacée'):L('You\'re booked','C’est réservé')}</h2><p class="muted" style="margin-top:6px;margin-bottom:16px">${L('It now appears on your Home screen.','Elle apparaît maintenant sur votre accueil.')}${b.remind?L(' We will remind you the day before.',' Nous vous la rappellerons la veille.'):''}</p>
+ <div class="ticket"><div class="tp"><img src="${svcImg(b.svc)}" alt=""><span class="tn">${s.n}</span></div><div class="tb"><div><div class="k">${L('Date','Date')}</div><div class="v">${dfmt(pd(b.date),{weekday:'short',day:'numeric',month:'long'})}</div></div><div><div class="k">${L('Time','Heure')}</div><div class="v">${b.time}</div></div><div><div class="k">${L('With','Avec')}</div><div class="v">${PRO[b.pro].name}</div></div><div><div class="k">${L('Where','Lieu')}</div><div class="v">${b.mode==='video'?L('Video call','En visio'):b.mode==='phone'?L('By phone','Par téléphone'):'Almavia, '+L('Geneva','Genève')}</div></div>${b.care?`<div style="grid-column:1/-1"><div class="k">${L('Childcare','Garde de bébé')}</div><div class="v">${L('Booked in the children’s room','Réservée dans l’espace enfants')}</div></div>`:''}</div><div class="perf"></div><div class="stub"><span>${tea?L(`Your ${tea[1].toLowerCase()} will be waiting`,`Votre ${tea[2].toLowerCase()} vous attendra`):L('See you soon','À très vite')}</span><svg aria-hidden="true"><use href="#logo"/></svg></div></div>
+ <div style="display:grid;gap:8px;margin-top:18px"><button class="btn block" data-a="ics" data-id="${b.id}">${ic('cal')}${L('Add to my calendar','Ajouter à mon calendrier')}</button><button class="btn ghost block" data-a="tab" data-v="home">${L('Back to Home','Retour à l’accueil')}</button><button class="lnk" style="justify-self:center" data-a="bkmine">${L('See my appointments','Voir mes rendez-vous')}</button></div></div>`);
+}
+
+/* coordinator card for My Follow-up */
+function coordHTML(){
+ const P=PRO.lea,m=(S.msgs.lea||[]),last=m[m.length-1];
+ return`<section class="sec"><div class="coord"><div class="row" style="gap:14px;align-items:flex-start">${avatar(P.name,P.col,hashS('lea'),'av52')}<div class="grow"><span class="k">${L('Your care coordinator','Votre coordinatrice')}</span><span class="nm">${P.name}</span><span class="small" style="display:block;margin-top:3px;color:var(--mute)">${L('One person for your questions, bookings and insurance paperwork.','Une seule personne pour vos questions, rendez-vous et démarches d’assurance.')}</span></div></div>
+ ${last&&!last.me?`<button class="plain lastmsg" data-a="go" data-v="thread" data-id="lea"><q>${esc(trunc(last.t,96))}</q></button>`:''}
+ <div class="actrow"><button data-a="go" data-v="thread" data-id="lea">${ic('chat')}${L('Message','Écrire')}</button><button data-a="book" data-svc="intro" data-pro="lea">${ic('phone')}${L('Free call','Appel offert')}</button><button data-a="go" data-v="classes">${ic('cal')}${L('Classes','Cours')}</button></div></div></section>`;
+}
+
+/* partner */
+const PTIPS=()=>[
+ [L('Take one night feed or one early morning','Prendre une tétée de nuit ou un réveil du matin'),L('So she can sleep four hours in a row, at least once this week.','Pour qu’elle dorme quatre heures d’affilée, au moins une fois cette semaine.')],
+ [L('Ask how she is, not only how the baby is','Lui demander comment elle va, pas seulement le bébé'),L('And listen to the answer without trying to fix it.','Et écouter la réponse sans chercher à tout régler.')],
+ [L('Carry the heavy things','Porter ce qui est lourd'),L('The car seat, the shopping, the pram on the stairs. Her pelvic floor is still healing.','Le siège auto, les courses, la poussette dans l’escalier. Son périnée est encore en train de guérir.')],
+ [L('Protect her time','Protéger son temps'),L('One hour a week that belongs only to her, planned in advance.','Une heure par semaine rien qu’à elle, prévue à l’avance.')],
+ [L('Know the signs','Connaître les signes'),L('If she seems very low or anxious for more than two weeks, suggest talking to Inès or her doctor, together.','Si elle semble très abattue ou anxieuse depuis plus de deux semaines, proposez-lui d’en parler à Inès ou à son médecin, ensemble.')]
+];
+function partnerHTML(){
+ const p=S.partner;
+ return`<section class="sec"><div class="sec-h"><h2>${L('Your partner','Votre partenaire')}</h2></div>${p?`<div class="card"><div class="row" style="gap:14px">${avatar(p.name,'#E9D1B8',hashS(p.name),'av44')}<div class="grow"><div class="t1">${esc(p.name)}</div><div class="small muted">${[p.perms.appts&&L('sees your appointments','voit vos rendez-vous'),p.perms.remind&&L('gets reminders','reçoit les rappels'),p.perms.tips&&L('weekly tips','conseils chaque semaine')].filter(Boolean).join(', ')||L('Invited','Invité')}</div></div><button class="lnk" data-a="partner">${L('Edit','Modifier')}</button></div>
+ <div class="list" style="margin-top:10px;border-top:.5px solid var(--line)"><button class="li plain" style="width:100%" data-a="ptips">${ic('heart')}<div class="grow"><div class="t1">${L('How to support me','Comment me soutenir')}</div></div>${ic('chev')}</button><button class="li plain" style="width:100%" data-a="pshare">${ic('chat')}<div class="grow"><div class="t1">${L('Share the invitation','Partager l’invitation')}</div></div>${ic('chev')}</button></div>
+ <p class="small muted" style="margin-top:12px">${ic('lock','sm')} ${L('Your journal, mood and body notes always stay private.','Votre journal, votre humeur et vos notes sur le corps restent toujours privés.')}</p></div>`
+ :`<button class="pick" data-a="partner"><span class="motif">${ic('user')}</span><span><span class="nm" style="display:block">${L('Invite your partner','Inviter votre partenaire')}</span><span class="small muted">${L('Shared appointments and tips to support you','Rendez-vous partagés et conseils pour vous soutenir')}</span></span>${ic('chev')}</button>`}</section>`;
+}
+function partnerSheet(){
+ const p=S.partner||{name:'',perms:{appts:true,remind:true,tips:true}};
+ const sw=(k,n,d)=>`<div class="setrow"><span><span style="font-weight:500;display:block">${n}</span><span class="small muted">${d}</span></span><button class="switch ${p.perms[k]?'on':''}" role="switch" aria-checked="${!!p.perms[k]}" aria-label="${n}" data-a="pperm" data-v="${k}"></button></div>`;
+ openSheet(`${sheetHead(L('Invite your partner','Inviter votre partenaire'))}<p class="muted">${L('They will be able to follow what you choose, nothing more.','Votre partenaire pourra suivre ce que vous choisissez, rien de plus.')}</p>
+ <div class="field"><label for="pname">${L('First name','Prénom')}</label><input class="inp" id="pname" value="${esc(p.name)}" autocomplete="off" maxlength="40" data-autofocus></div>
+ <div class="card" style="margin-top:16px;padding:2px 16px" id="pperms">${sw('appts',L('See my appointments','Voir mes rendez-vous'),L('Dates and times, not the reasons','Dates et heures, pas les motifs'))}${sw('remind',L('Get reminders','Recevoir les rappels'),L('The day before each session','La veille de chaque séance'))}${sw('tips',L('Tips to support me','Conseils pour me soutenir'),L('One short note a week, adapted to your stage','Une courte note par semaine, adaptée à votre étape'))}</div>
+ <p class="note" style="margin-top:12px">${ic('lock')}<span>${L('Your journal, your mood and your body notes are never shared.','Votre journal, votre humeur et vos notes sur le corps ne sont jamais partagés.')}</span></p>
+ <div style="display:grid;gap:8px;margin-top:18px"><button class="btn block" data-a="psave">${S.partner?L('Save','Enregistrer'):L('Create the invitation','Créer l’invitation')}</button>${S.partner?`<button class="btn ghost block" data-a="pdel">${L('Remove access','Retirer l’accès')}</button>`:''}</div>`);
+ UI.pperm={...p.perms};
+}
+
+/* welcome preferences at the clinic */
+const TEAS=()=>[['verbena','Verbena','Verveine'],['chamomile','Chamomile','Camomille'],['rooibos','Rooibos','Rooibos'],['black','Black tea','Thé noir'],['lemon','Hot water and lemon','Eau chaude citron']];
+function welcomeHTML(){
+ const W=S.welcome||{},t=TEAS().find(x=>x[0]===W.tea);
+ const bits=[t&&L(t[1],t[2]),W.room==='warm'?L('a warm room','une salle bien chaude'):W.room==='cool'?L('a cooler room','une salle tempérée'):'',W.music==='soft'?L('soft music','musique douce'):W.music==='quiet'?L('silence','le silence'):''].filter(Boolean);
+ return`<section class="sec"><div class="sec-h"><h2>${L('Your welcome','Votre accueil')}</h2></div><button class="pick" data-a="welcome"><span class="motif">${ic('flower')}</span><span><span class="nm" style="display:block">${L('At the clinic, as you like it','À la clinique, comme vous aimez')}</span><span class="small muted">${bits.length?esc(bits.join(', ')):L('Tea, room and music, ready when you arrive','Thé, salle et musique, prêts à votre arrivée')}</span></span>${ic('chev')}</button></section>`;
+}
+function welcomeSheet(){
+ const W=UI.wel={...(S.welcome||{})};
+ const chips=(k,opts)=>`<div class="chips" style="margin-top:10px">${opts.map(([v,n])=>`<button class="chip ${W[k]===v?'on':''}" aria-pressed="${W[k]===v}" data-a="wel" data-k="${k}" data-v="${v}">${n}</button>`).join('')}</div>`;
+ openSheet(`${sheetHead(L('Your welcome','Votre accueil'))}<p class="muted">${L('Tell us once. The team prepares everything before each visit.','Dites-le une fois. L’équipe prépare tout avant chaque visite.')}</p>
+ <p style="font-weight:500;margin-top:18px">${L('Your tea','Votre thé')}</p>${chips('tea',TEAS().map(t=>[t[0],L(t[1],t[2])]))}
+ <p style="font-weight:500;margin-top:18px">${L('The room','La salle')}</p>${chips('room',[['warm',L('Warm','Bien chaude')],['cool',L('Cooler','Tempérée')]])}
+ <p style="font-weight:500;margin-top:18px">${L('During care','Pendant les soins')}</p>${chips('music',[['soft',L('Soft music','Musique douce')],['quiet',L('Silence','Silence')]])}
+ <div class="field"><label for="welnote">${L('Good to know','À savoir')} <span class="opt">${L('(allergies, preferences)','(allergies, préférences)')}</span></label><textarea class="inp" id="welnote" rows="2">${esc(W.note||'')}</textarea></div>
+ <button class="btn block" style="margin-top:18px" data-a="welsave">${L('Save','Enregistrer')}</button>`);
+}
+
+/* circles: mothers of the clinic, by stage */
+const MEETS=()=>{const t=T0();return[
+ {id:'m1',d:ymd(nextOpen(addD(t,3))),time:'10:00',t:L('Mothers’ coffee','Café des mamans'),where:L('The Salon','Le Salon'),host:'sophie',n:7,img:'lounge.jpg'},
+ {id:'m2',d:ymd(nextOpen(addD(t,5))),time:'09:30',t:L('Walk by the lake, with prams','Marche au bord du lac, avec poussettes'),where:L('From the clinic','Départ de la clinique'),host:'julie',n:5,img:'facade.jpg'},
+ {id:'m3',d:ymd(nextOpen(addD(t,8))),time:'19:30',t:L('Evening between women, without babies','Soirée entre femmes, sans bébés'),where:L('The Salon','Le Salon'),host:'zoe',n:9,img:'sofa.jpg'}]};
+const TOPICS=()=>[
+ {id:'t1',t:L('Short nights: what really helps you?','Nuits courtes : qu’est-ce qui vous aide vraiment ?'),by:L('Clara, mother of Léon','Clara, maman de Léon'),n:23,first:L('Léon wakes every two hours. We take turns, but I am still exhausted. What has worked for you?','Léon se réveille toutes les deux heures. On alterne, mais je reste épuisée. Qu’est-ce qui a marché chez vous ?'),rep:[[L('Aïcha, mother of Nour','Aïcha, maman de Nour'),L('Going to bed at 8 pm two nights a week while my husband did the first feed. It changed everything.','Me coucher à 20 h deux soirs par semaine pendant que mon mari faisait la première tétée. Ça a tout changé.')],[L('Sophie, midwife','Sophie, sage-femme'),L('Come and talk about it at Thursday’s circle: sleep is this week’s theme.','Venez en parler au cercle de jeudi : le sommeil est le thème de la semaine.')]]},
+ {id:'t2',t:L('Going back to work in January','Reprendre le travail en janvier'),by:L('Julia, mother of Arthur','Julia, maman d’Arthur'),n:12,first:L('Three weeks left. I am excited and terrified at the same time. Anyone else?','Plus que trois semaines. J’ai hâte et j’ai peur en même temps. D’autres dans le même cas ?'),rep:[[L('Marion, mother of Elsa','Marion, maman d’Elsa'),L('Yes! I asked for a gentle first week, mornings only. Worth asking.','Oui ! J’ai demandé une première semaine en douceur, le matin seulement. Ça vaut la peine de demander.')]]},
+ {id:'t3',t:L('First outings alone with the baby','Premières sorties seule avec bébé'),by:L('Inès, mother of Gabriel','Inès, maman de Gabriel'),n:9,first:L('I still find it hard to leave the house alone with him. Where do you like to go?','J’ai encore du mal à sortir seule avec lui. Où aimez-vous aller ?'),rep:[[L('Laura, mother of Mila','Laura, maman de Mila'),L('The Parc des Bastions in the morning, it is quiet and there are benches everywhere.','Le parc des Bastions le matin, c’est calme et il y a des bancs partout.')]]},
+ {id:'t4',t:L('Finding time for yourself','Retrouver du temps pour soi'),by:L('Zoé, wellbeing guide','Zoé, guide bien-être'),n:17,first:L('What is the smallest thing you did for yourself this week? Mine: ten minutes of music, alone, with tea.','Quelle est la plus petite chose que vous avez faite pour vous cette semaine ? Moi : dix minutes de musique, seule, avec un thé.'),rep:[[L('Clara, mother of Léon','Clara, maman de Léon'),L('A shower without hurrying. It counts!','Une douche sans me presser. Ça compte !')]]}
+];
+VIEWS.circles={tab:'mind',html(){
+ const C=circ(),P=S.profile,mon=dfmt(pd(P.birth),{month:'long'}),grp=LANG==='fr'?`Mamans ${/^[aeiouyéèh]/i.test(mon)?'d’':'de '}${mon.toLowerCase()}`:`${mon} mothers`;
+ const M=MEETS();
+ return`<div class="view">${topbar('')}<header class="hd"><h1>${L('Circles','Cercles')}</h1><p class="sub">${L('Mothers of the clinic, at the same stage as you, hosted by our team.','Des mamans de la clinique, au même moment que vous, accompagnées par notre équipe.')}</p></header>
+ <section class="sec" style="margin-top:16px"><div class="grpcard"><img src="img/circle.jpg" alt=""><div class="in"><span class="k">${L('Your circle','Votre cercle')}</span><span class="t">${esc(grp)}</span><span class="m">${L('14 mothers, hosted by Sophie Berthoud','14 mamans, animé par Sophie Berthoud')}</span>${C.joined?`<span class="mem">${ic('check')}${L('Member','Membre')}</span>`:`<button class="btn light sm" data-a="cjoin">${L('Join','Rejoindre')}</button>`}</div></div></section>
+ <section class="sec"><div class="sec-h"><h2>${L('Next meetings','Prochaines rencontres')}</h2></div><div class="card" style="padding:2px 16px">${M.map(m=>{const go=!!C.going[m.id],n=m.n+(go?1:0),dt=pd(m.d);return`<div class="meet"><div class="dd"><b>${dt.getDate()}</b><span>${dfmt(dt,{month:'short'}).replace('.','')}</span></div><div class="grow"><div class="t1">${m.t}</div><div class="t2">${m.where}, ${m.time}</div><div class="t2">${L(`${n} mothers going`,`${n} mamans y vont`)}</div></div><button class="btn sm ${go?'soft':''}" data-a="cgo" data-id="${m.id}" aria-pressed="${go}">${go?ic('check')+L('Going','J’y vais'):L('I’ll come','Je viens')}</button></div>`}).join('')}</div></section>
+ <section class="sec"><div class="sec-h"><h2>${L('Conversations','Discussions')}</h2></div><div class="card list" style="padding:2px 16px">${TOPICS().map(x=>{const mine=(C.posts[x.id]||[]).length;return`<button class="li plain" style="width:100%" data-a="ctopic" data-id="${x.id}"><div class="grow"><div class="t1">${x.t}</div><div class="t2">${x.by}, ${L(`${x.n+mine} replies`,`${x.n+mine} réponses`)}</div></div>${ic('chev')}</button>`}).join('')}</div>
+ <p class="note" style="margin-top:12px">${ic('heart')}<span>${L('Moderated by Sophie and Zoé. Kindness first, and no medical advice: for that, write to your care team.','Modéré par Sophie et Zoé. La bienveillance d’abord, et pas de conseils médicaux : pour cela, écrivez à votre équipe.')}</span></p></section>
+ <div class="foot-space"></div></div>`;
+}};
+function topicSheet(id){
+ const x=TOPICS().find(t=>t.id===id);if(!x)return;const mine=circ().posts[id]||[],me=first(S.profile.name)||L('You','Vous');
+ openSheet(`${sheetHead(L('Conversation','Discussion'))}<h2 style="font-size:24px;margin-top:2px">${x.t}</h2>
+ <div class="post"><span class="by">${x.by}</span><p>${x.first}</p></div>${x.rep.map(r=>`<div class="post rep"><span class="by">${r[0]}</span><p>${r[1]}</p></div>`).join('')}${mine.map(t=>`<div class="post rep me"><span class="by">${esc(me)}</span><p>${esc(t)}</p></div>`).join('')}
+ <form class="composer" data-f="cpost" data-id="${id}" style="padding:16px 0 0;position:static;background:none"><label class="vh" for="cpin">${L('Your reply','Votre réponse')}</label><input class="inp" id="cpin" placeholder="${L('Write a kind reply','Écrire une réponse')}" autocomplete="off" maxlength="400"><button class="iconbtn" style="background:var(--bord);color:var(--ivory);width:50px;height:50px;border:0" aria-label="${L('Send','Envoyer')}">${ic('chev')}</button></form>`);
+}
+
+/* video waiting room */
+function videoSheet(b){
+ openSheet(`${sheetHead(L('Your video session','Votre séance en visio'))}<div class="vroom">${avatar(PRO[b.pro].name,PRO[b.pro].col,hashS(b.pro),'av52')}<div><div class="t1">${SVC[b.svc].n}</div><div class="small muted">${relDay(b.date)}, ${b.time}, ${L('with','avec')} ${PRO[b.pro].name}</div></div></div>
+ <p style="margin-top:14px">${L('The secure link opens here ten minutes before your session. No app to install.','Le lien sécurisé s’ouvre ici dix minutes avant la séance. Aucune application à installer.')}</p>
+ <div class="list" style="margin-top:10px">${[L('A quiet room, with your baby nearby if you like','Une pièce calme, avec votre bébé près de vous si vous le souhaitez'),L('Earphones, if you have them','Des écouteurs, si vous en avez'),L('A glass of water and something to write with','Un verre d’eau et de quoi noter')].map(t=>`<div class="perk">${ic('check')}<span>${t}</span></div>`).join('')}</div>
+ <button class="btn block" style="margin-top:18px" disabled>${L('Join, available ten minutes before','Rejoindre, possible dix minutes avant')}</button><button class="btn ghost block" style="margin-top:8px" data-a="go" data-v="thread" data-id="lea">${ic('chat')}${L('A question? Write to Léa','Une question ? Écrivez à Léa')}</button>`);
+}
+const textPref=()=>{try{return localStorage.getItem('almavia.text')||'std'}catch(e){return'std'}};
+function applyText(){document.documentElement.dataset.text=textPref()}
 
 /* ---------- engine ---------- */
 const scr=$('#scr'),tabsEl=$('#tabs'),sheet=$('#sheet'),sheetp=$('#sheetp'),toastEl=$('#toast'),app=$('#app');
@@ -1834,15 +2320,15 @@ const SVCIMG={physio:'care-room',pelvic:'treat',massage:'massage',psy:'care',nut
 const svcImg=id=>`img/${SVCIMG[id]||'lounge'}.jpg`;
 function svcSheet(id){
  const s=SVC[id];if(!s)return;
- openSheet(`<div class="sheet-h"><span class="tag ${s.cat}">${s.cat==='med'?'Medical care':'Wellbeing'}</span><button class="iconbtn" data-a="close" aria-label="Close">${ic('close')}</button></div>
+ openSheet(`<div class="sheet-h"><span class="tag ${s.cat}">${s.cat==='med'?'Medical care':s.cat==='intro'?L('Free','Offert'):'Wellbeing'}</span><button class="iconbtn" data-a="close" aria-label="Close">${ic('close')}</button></div>
  <div class="svc-ph"><img src="${svcImg(s.id)}" alt=""></div><h2 style="font-size:28px;margin-top:16px">${s.n}</h2><p style="margin-top:10px">${s.l}</p>
- <div class="facts"><div><div class="k">Duration</div><div class="v">${durTxt(s.dur)}</div></div><div><div class="k">Price</div><div class="v">${chf(s.price)}</div></div><div><div class="k">Format</div><div style="margin-top:3px;font-size:15px;line-height:1.3">${s.fmt}</div></div></div>
+ <div class="facts"><div><div class="k">Duration</div><div class="v">${durTxt(s.dur)}</div></div><div><div class="k">Price</div><div class="v">${priceTxt(s)}</div></div><div><div class="k">Format</div><div style="margin-top:3px;font-size:15px;line-height:1.3">${s.fmt}</div></div></div>
  <h3 style="font-size:20px;margin-top:22px">With</h3><div class="list">${s.pros.map(id=>`<button class="pro" data-a="go" data-v="pro" data-id="${id}">${avatar(PRO[id].name,PRO[id].col,hashS(id))}<span><span class="nm" style="display:block">${PRO[id].name}</span><span class="rl">${PRO[id].role}</span></span>${ic('chev')}</button>`).join('')}</div>
- <p class="note" style="margin-top:14px">${ic(s.cat==='med'?'check':'flower')}<span>${s.cat==='med'?'Medical care delivered by licensed health professionals.':'A wellbeing activity. It complements medical care and never replaces it.'} Prices are indicative.</span></p>
+ <p class="note" style="margin-top:14px">${ic(s.cat==='med'?'check':'flower')}<span>${s.cat==='med'?'Medical care delivered by licensed health professionals. Prices are indicative.':s.cat==='intro'?L('A first conversation, not a consultation.','Une première conversation, pas une consultation.'):'A wellbeing activity. It complements medical care and never replaces it. Prices are indicative.'}</span></p>
  <button class="btn block" style="margin-top:18px" data-a="book" data-svc="${s.id}">Book this session</button>`);
 }
 function pickSheet(){
- const row=s=>`<button class="svc" data-a="bkpicksvc" data-id="${s.id}">${motif(s.icon)}<span><span class="nm" style="display:block">${s.n}</span><span class="ds" style="display:block">${durTxt(s.dur)}, ${chf(s.price)}</span></span>${UI.bk&&UI.bk.svc===s.id?ic('check'):''}</button>`;
+ const row=s=>`<button class="svc" data-a="bkpicksvc" data-id="${s.id}">${motif(s.icon)}<span><span class="nm" style="display:block">${s.n}</span><span class="ds" style="display:block">${durTxt(s.dur)}, ${priceTxt(s)}</span></span>${UI.bk&&UI.bk.svc===s.id?ic('check'):''}</button>`;
  openSheet(`${sheetHead('Choose an activity')}${['med','well'].map(c=>`<h3 style="font-size:19px;margin-top:18px">${c==='med'?'Medical care':'Wellbeing and community'}</h3><div class="list">${SVCS.filter(s=>s.cat===c).map(row).join('')}</div>`).join('')}`);
 }
 function jOpen(j,type){UI.jd={id:j?j.id:null,type:j?j.type:(JTYPES[type]?type:'personal'),text:j?j.text:'',mood:j?j.mood||null:null};jRender()}
@@ -1876,7 +2362,7 @@ const themePref=()=>{try{return localStorage.getItem('almavia.theme')||'auto'}ca
 function applyTheme(){const p=themePref(),t=p==='auto'?(MQD.matches?'dark':'light'):p;document.documentElement.dataset.theme=t;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#1F0503':'#F6EEE7'}
 try{MQD.addEventListener('change',()=>{if(themePref()==='auto')applyTheme()})}catch(e){}
 function icsFor(b){const s=SVC[b.svc],p=PRO[b.pro],[h,mi]=b.time.split(':').map(Number),st=pd(b.date);st.setHours(h,mi,0,0);const en=new Date(st.getTime()+(s.dur||60)*60000),f=x=>x.getFullYear()+String(x.getMonth()+1).padStart(2,'0')+String(x.getDate()).padStart(2,'0')+'T'+String(x.getHours()).padStart(2,'0')+String(x.getMinutes()).padStart(2,'0')+'00';
- return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Almavia//Maternal Wellness//FR','BEGIN:VEVENT','UID:'+b.id+'@almavia','DTSTAMP:'+f(new Date()),'DTSTART:'+f(st),'DTEND:'+f(en),'SUMMARY:'+s.n+' · Almavia','DESCRIPTION:'+L('With ','Avec ')+p.name,'LOCATION:Almavia Maternal Wellness, Genève','BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Almavia','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
+ return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Almavia//Maternal Wellness//FR','BEGIN:VEVENT','UID:'+b.id+'@almavia','DTSTAMP:'+f(new Date()),'DTSTART:'+f(st),'DTEND:'+f(en),'SUMMARY:'+s.n+' · Almavia','DESCRIPTION:'+L('With ','Avec ')+p.name,'LOCATION:'+(b.mode==='video'?L('Video call, link in the Almavia app','Visio, lien dans l’app Almavia'):b.mode==='phone'?L('Phone call','Appel téléphonique'):'Almavia Maternal Wellness, Genève'),'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Almavia','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
 const A={
  theme(el){try{localStorage.setItem('almavia.theme',el.dataset.v)}catch(e){}applyTheme();render(true)},
  wk(el){UI.wk=el.dataset.v;UI.wbAnim=true;render(true);UI.wbAnim=false},
@@ -1943,17 +2429,15 @@ const A={
  bkremind(){UI.bk.remind=!UI.bk.remind;rerender()},
  bkconfirm(){
   const bk=UI.bk,s=SVC[bk.svc];if(!(bk.svc&&bk.pro&&bk.date&&bk.time))return;let b=null;
-  if(bk.edit){b=S.bookings.find(x=>x.id===bk.edit);if(b)Object.assign(b,{svc:bk.svc,pro:bk.pro,date:bk.date,time:bk.time,remind:bk.remind,note:bk.note,st:'up'})}
-  if(!b){b={id:uid(),svc:bk.svc,pro:bk.pro,date:bk.date,time:bk.time,st:'up',remind:bk.remind,note:bk.note};S.bookings.push(b)}
+  const mode=ONLINE.includes(bk.svc)?(bk.mode||(bk.svc==='intro'?'phone':'clinic')):'clinic',care=!!bk.care&&careOK(bk);
+  if(bk.edit){b=S.bookings.find(x=>x.id===bk.edit);if(b)Object.assign(b,{svc:bk.svc,pro:bk.pro,date:bk.date,time:bk.time,remind:bk.remind,note:bk.note,mode,care,st:'up'})}
+  if(!b){b={id:uid(),svc:bk.svc,pro:bk.pro,date:bk.date,time:bk.time,st:'up',remind:bk.remind,note:bk.note,mode,care};S.bookings.push(b)}
   const nid=uid(),wasEdit=!!bk.edit;S.notifs.unshift({id:nid,t:wasEdit?L('Session moved','Séance déplacée'):L('Booking confirmed','Réservation confirmée'),d:L(`${s.n}, ${dfmt(pd(b.date))} at ${b.time} with ${first(PRO[b.pro].name)}.`,`${s.n}, ${dfmt(pd(b.date))} à ${b.time} avec ${first(PRO[b.pro].name)}.`),at:todayK(),go:'book'});S.readN[nid]=true;
-  UI.bk=newBk();save();rerender();
-  openSheet(`<div class="confirm"><h2 style="font-size:28px">${wasEdit?L('Your session has moved','Votre séance a été déplacée'):L('You\'re booked','C’est réservé')}</h2><p class="muted" style="margin-top:6px;margin-bottom:16px">${L('It now appears on your Home screen.','Elle apparaît maintenant sur votre accueil.')}${b.remind?L(' We will remind you the day before.',' Nous vous la rappellerons la veille.'):''}</p>
- <div class="ticket"><div class="tp"><img src="${svcImg(b.svc)}" alt=""><span class="tn">${s.n}</span></div><div class="tb"><div><div class="k">${L('Date','Date')}</div><div class="v">${dfmt(pd(b.date),{weekday:'short',day:'numeric',month:'long'})}</div></div><div><div class="k">${L('Time','Heure')}</div><div class="v">${b.time}</div></div><div><div class="k">${L('With','Avec')}</div><div class="v">${PRO[b.pro].name}</div></div><div><div class="k">${L('Where','Lieu')}</div><div class="v">Almavia, ${L('Geneva','Genève')}</div></div></div><div class="perf"></div><div class="stub"><span>${L('See you soon','À très vite')}</span><svg aria-hidden="true"><use href="#logo"/></svg></div></div>
- <div style="display:grid;gap:8px;margin-top:18px"><button class="btn block" data-a="ics" data-id="${b.id}">${ic('cal')}${L('Add to my calendar','Ajouter à mon calendrier')}</button><button class="btn ghost block" data-a="tab" data-v="home">Back to Home</button><button class="lnk" style="justify-self:center" data-a="bkmine">See my appointments</button></div></div>`);
+  UI.bk=newBk();save();rerender();confirmSheet(b,wasEdit);
  },
  bknew(){UI.bk=newBk();rerender()},
  bkmine(){closeSheetIf();UI.bkTab='mine';if(cur.v==='book')render();else go('book')},
- bkres(el){const b=S.bookings.find(x=>x.id===el.dataset.id);if(!b)return;const d=pd(b.date);UI.bk={...newBk({svc:b.svc,pro:b.pro,edit:b.id}),date:b.date,time:b.time,note:b.note||'',remind:b.remind,month:ymd(new Date(d.getFullYear(),d.getMonth(),1))};UI.bkTab='new';render()},
+ bkres(el){const b=S.bookings.find(x=>x.id===el.dataset.id);if(!b)return;const d=pd(b.date);UI.bk={...newBk({svc:b.svc,pro:b.pro,edit:b.id}),date:b.date,time:b.time,note:b.note||'',remind:b.remind,mode:b.mode||null,care:!!b.care,month:ymd(new Date(d.getFullYear(),d.getMonth(),1))};UI.bkTab='new';render()},
  bkcancel(el){const b=S.bookings.find(x=>x.id===el.dataset.id);if(!b)return;openSheet(`${sheetHead('Cancel this session?')}<p style="margin-top:8px">${L(`${SVC[b.svc].n} with ${PRO[b.pro].name}, ${dfmt(pd(b.date),{weekday:'long',day:'numeric',month:'long'})} at ${b.time}.`,`${SVC[b.svc].n} avec ${PRO[b.pro].name}, ${dfmt(pd(b.date),{weekday:'long',day:'numeric',month:'long'}).toLowerCase()} à ${b.time}.`)}</p><p class="small muted" style="margin-top:8px">You can book again at any time.</p><div style="display:grid;gap:8px;margin-top:20px"><button class="btn block" data-a="bkcancel2" data-id="${b.id}">Cancel session</button><button class="btn ghost block" data-a="close">Keep it</button></div>`)},
  bkcancel2(el){const b=S.bookings.find(x=>x.id===el.dataset.id);if(b){b.st='cancelled';const nid=uid();S.notifs.unshift({id:nid,t:L('Session cancelled','Séance annulée'),d:L(`${SVC[b.svc].n}, ${dfmt(pd(b.date))} at ${b.time}.`,`${SVC[b.svc].n}, ${dfmt(pd(b.date))} à ${b.time}.`),at:todayK(),go:'book'});S.readN[nid]=true;save()}closeSheet();toast('Session cancelled');rerender()},
  newj(el){jOpen(null,el.dataset.t||'personal')},
@@ -2031,10 +2515,135 @@ try{const last=localStorage.getItem(LKEY),a=last==='demo'?load(DKEY):last==='mai
 const start=d=>{try{if(d&&d.S&&d.S.v===1&&d.S.signed){S=d.S;const c=d.cur&&VIEWS[d.cur.v]&&!['welcome','ob','med','breathe'].includes(d.cur.v)?d.cur:{v:'home',p:{}};go(c.v,c.p||{})}}catch(e){}};
 try{const H=window.claude&&window.claude.hot;if(H&&H.ready)H.ready(start);else start(H&&H.data)}catch(e){}
 
+/* ---------- plus: actions ---------- */
+if(!TTS&&'speechSynthesis' in window&&typeof SpeechSynthesisUtterance==='function'){
+ TTS={speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang=LANG==='fr'?'fr-FR':'en-GB';u.rate=.9;const v=speechSynthesis.getVoices().find(x=>x.lang&&x.lang.toLowerCase().startsWith(LANG));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}},stop(){try{speechSynthesis.cancel()}catch(e){}}};
+}
+Object.assign(A,{
+ ses(el){closeSheetIf();go('session',el.dataset.ex?{ex:el.dataset.ex}:{id:el.dataset.id})},
+ sesplay(){
+  const u=UI.ses;if(!u)return;if(u.done){render(true);return}
+  const X=getSes(cur.p),b=$('#sesplay');u.run=!u.run;b.innerHTML=ic(u.run?'pause':'play');b.setAttribute('aria-label',u.run?L('Pause','Pause'):L('Resume','Reprendre'));
+  if(u.run){if(u.voice)speak(X.steps[u.step][1]);u.iv=setInterval(sesTick,1000);TIMERS.push(u.iv)}else{clearInterval(u.iv);try{TTS&&TTS.stop()}catch(e){}}
+ },
+ sesskip(el){
+  const u=UI.ses;if(!u||u.done)return;const X=getSes(cur.p),n=clamp(u.step+(+el.dataset.v),0,X.steps.length-1);if(n===u.step&&+el.dataset.v<0){u.t=X.steps.slice(0,n).reduce((a,s)=>a+s[0],0);sesPaint();return}
+  u.step=n;u.t=X.steps.slice(0,n).reduce((a,s)=>a+s[0],0);sesText(X.steps[n][1]);if(u.voice&&u.run)speak(X.steps[n][1]);sesPaint();
+ },
+ sesvoice(){const u=UI.ses;if(!u)return;u.voice=!u.voice;const b=$('#sesvoice');b.classList.toggle('on',u.voice);b.setAttribute('aria-pressed',u.voice);if(u.voice&&u.run)speak(getSes(cur.p).steps[u.step][1]);if(!u.voice){try{TTS&&TTS.stop()}catch(e){}}},
+ cltab(el){UI.clTab=el.dataset.v;rerender()},
+ clday(el){UI.clDay=el.dataset.v;rerender()},
+ clsopen(el){clsSheet(el.dataset.d,el.dataset.t,el.dataset.s)},
+ clscare(el){UI.clCare=!UI.clCare;el.classList.toggle('on',UI.clCare);el.setAttribute('aria-checked',UI.clCare);const p=$('#clsprice'),base=+el.dataset.p||0;if(p)p.textContent=base||UI.clCare?chf(base+(UI.clCare?CARE_FEE:0)):L('Free','Offert')},
+ clsrem(el){UI.clRem=!UI.clRem;el.classList.toggle('on',UI.clRem);el.setAttribute('aria-checked',UI.clRem)},
+ clsbook(el){
+  const ds=el.dataset.d,time=el.dataset.t,svc=el.dataset.s,c=clsFor(ds).find(x=>x.time===time&&x.svc===svc);if(!c||c.mine){closeSheet();return}
+  const b={id:uid(),svc,pro:c.pro,date:ds,time,st:'up',remind:UI.clRem!==false,note:'',mode:'clinic',care:!!UI.clCare,cls:true};S.bookings.push(b);
+  const nid=uid();S.notifs.unshift({id:nid,t:L('Place booked','Place réservée'),d:L(`${SVC[svc].n}, ${dfmt(pd(ds))} at ${time}.`,`${SVC[svc].n}, ${dfmt(pd(ds))} à ${time}.`),at:todayK(),go:'book'});S.readN[nid]=true;
+  save();rerender();confirmSheet(b,false);
+ },
+ bkmode(el){UI.bk.mode=el.dataset.v;if(el.dataset.v!=='clinic')UI.bk.care=false;rerender()},
+ bkcare(){UI.bk.care=!UI.bk.care;rerender()},
+ bkchip(el){const ta=$('#bknote');if(!ta)return;const v=el.dataset.v;if(ta.value.includes(v))return;ta.value=(ta.value.trim()?ta.value.trimEnd()+', ':'')+v;UI.bk.note=ta.value;el.classList.add('on');el.setAttribute('aria-pressed','true')},
+ vjoin(el){const b=S.bookings.find(x=>x.id===el.dataset.id);if(b)videoSheet(b)},
+ partner(){partnerSheet()},
+ pperm(el){const k=el.dataset.v;UI.pperm[k]=!UI.pperm[k];el.classList.toggle('on',UI.pperm[k]);el.setAttribute('aria-checked',UI.pperm[k])},
+ psave(){const n=(($('#pname')||{}).value||'').trim();if(!n){toast(L('Add their first name','Ajoutez son prénom'));return}const isNew=!S.partner;S.partner={name:n.slice(0,40),perms:{...UI.pperm}};save();closeSheet();rerender();toast(isNew?L('Invitation ready to share','Invitation prête à partager'):L('Saved','Enregistré'))},
+ pdel(el){if(el.dataset.sure!=='1'){el.dataset.sure='1';el.textContent=L('Tap again to remove access','Touchez encore pour retirer l’accès');return}delete S.partner;save();closeSheet();rerender();toast(L('Access removed','Accès retiré'))},
+ ptips(){const p=S.partner;openSheet(`${sheetHead(L('How to support me','Comment me soutenir'))}<p class="muted">${L(`A few simple things ${p?esc(p.name):'your partner'} can do this week.`,`Quelques gestes simples pour ${p?esc(p.name):'votre partenaire'} cette semaine.`)}</p><div style="margin-top:10px">${PTIPS().map(t=>`<div class="ptip"><b>${t[0]}</b><p>${t[1]}</p></div>`).join('')}</div><button class="btn block" style="margin-top:18px" data-a="pshare" data-tips="1">${ic('chat')}${L('Send these tips','Envoyer ces conseils')}</button>`)},
+ async pshare(el){
+  const me=first(S.profile.name)||'',url=location.href.split('#')[0].split('?')[0];
+  const txt=el&&el.dataset&&el.dataset.tips?PTIPS().map(t=>'• '+t[0]+'. '+t[1]).join('\n'):L(`${me} invites you to follow her care at Almavia: her appointments, reminders and tips to support her.`,`${me} vous invite à suivre son accompagnement chez Almavia : ses rendez-vous, les rappels et des conseils pour la soutenir.`);
+  try{if(navigator.share){await navigator.share({title:'Almavia',text:txt,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(txt+'\n'+url);toast(L('Copied, ready to paste in a message','Copié, prêt à coller dans un message'))}catch(e){toast(L('Sharing is not available here','Le partage n’est pas disponible ici'))}
+ },
+ welcome(){welcomeSheet()},
+ wel(el){const k=el.dataset.k,v=el.dataset.v;UI.wel[k]=UI.wel[k]===v?'':v;sheetp.querySelectorAll(`[data-a=wel][data-k=${k}]`).forEach(b=>{const on=UI.wel[k]===b.dataset.v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})},
+ welsave(){UI.wel.note=(($('#welnote')||{}).value||'').trim().slice(0,300);S.welcome={...UI.wel};save();closeSheet();rerender();toast(L('The team will have everything ready','L’équipe aura tout préparé'))},
+ cjoin(){circ().joined=true;save();rerender();toast(L('Welcome to your circle','Bienvenue dans votre cercle'))},
+ cgo(el){const C=circ(),id=el.dataset.id;C.going[id]=!C.going[id];save();rerender();if(C.going[id])toast(L('See you there','À bientôt sur place'))},
+ ctopic(el){topicSheet(el.dataset.id)},
+ textsz(el){try{localStorage.setItem('almavia.text',el.dataset.v)}catch(e){}applyText();render(true)}
+});
+FORMS.cpost=f=>{const i=f.querySelector('input'),t=i.value.trim();if(!t)return;const id=f.dataset.id,C=circ();(C.posts[id]=C.posts[id]||[]).push(t.slice(0,400));save();topicSheet(id);setTimeout(()=>{sheetp.scrollTop=sheetp.scrollHeight},60)};
+applyText();
+
+/* ---------- the website around the app, on wide screens ---------- */
+const WIDE=matchMedia('(min-width:1000px)');
+function siteNav(){
+ const ln=[['soins',L('Care','Soins')],['maison',L('The house','La maison')],['lapp',L('The app','L’app')],['adhesions',L('Membership','Adhésions')],['equipe',L('Team','Équipe')],['questions',L('Questions','Questions')],['acces',L('Visit us','Nous trouver')]];
+ return`<a class="st-brand" href="#top" aria-label="Almavia"><svg class="lg" viewBox="54 8 903 1504" aria-hidden="true"><use href="#logo"/></svg></a><div class="st-links">${ln.map(([id,n])=>`<a href="#${id}">${n}</a>`).join('')}</div><div class="st-lang" role="group" aria-label="${L('Language','Langue')}"><button data-sa="lang" data-v="fr" aria-pressed="${LANG==='fr'}">FR</button><button data-sa="lang" data-v="en" aria-pressed="${LANG==='en'}">EN</button></div>`;
+}
+function siteHTML(){
+ const med=SVCS.filter(s=>s.cat==='med'),well=SVCS.filter(s=>s.cat==='well'),team=PROS;
+ const svcRow=s=>`<li><span class="n">${s.n}</span><span class="d">${s.d}</span><span class="m">${durTxt(s.dur)}</span><span class="p">${chf(s.price)}</span></li>`;
+ const sp=SPACES;
+ const faq=[
+  [L('Do I need a prescription?','Faut-il une prescription ?'),L('Not for wellbeing activities. For physiotherapy and pelvic floor rehabilitation, a medical prescription usually allows your insurance to contribute. Léa helps you with the paperwork.','Pas pour les activités bien-être. Pour la physiothérapie et la rééducation du périnée, une prescription médicale permet en général une prise en charge par votre assurance. Léa vous aide dans les démarches.')],
+  [L('When can I start after giving birth?','Quand puis-je commencer après l’accouchement ?'),L('Gentle activities and circles, whenever you feel ready. Rehabilitation and Pilates, once your doctor or midwife gives the green light, often at your postnatal check.','Les activités douces et les cercles, dès que vous en avez envie. La rééducation et le Pilates, après le feu vert de votre médecin ou de votre sage-femme, souvent lors du contrôle postnatal.')],
+  [L('Can I come with my baby?','Puis-je venir avec mon bébé ?'),L('Yes, to most classes and care. For the others, childcare is available in our children’s room.','Oui, à la plupart des cours et des soins. Pour les autres, une garde est possible dans notre espace enfants.')],
+  [L('Does the app replace medical follow-up?','L’app remplace-t-elle un suivi médical ?'),L('No. It stays with you between visits and never makes a diagnosis. Your care team remains the people to talk to.','Non. Elle vous accompagne entre les visites et ne pose jamais de diagnostic. Votre équipe soignante reste votre interlocutrice.')],
+  [L('How do I move or cancel a session?','Comment déplacer ou annuler une séance ?'),L('In two taps in the app, under My appointments, or by writing to Léa, your care coordinator.','En deux gestes dans l’app, dans Mes rendez-vous, ou en écrivant à Léa, votre coordinatrice.')],
+  [L('Where is my data?','Où sont mes données ?'),L('In this prototype, everything stays on your phone. Your journal and notes are never shared.','Dans ce prototype, tout reste sur votre téléphone. Votre journal et vos notes ne sont jamais partagés.')]
+ ];
+ return`
+ <section class="st-sec st-intro" id="maison-intro"><div class="st-in st-2">
+  <div><p class="st-script">${L('What we offer','Ce que nous offrons')}</p><h2>${L('A house for mothers, in Geneva.','Une maison pour les mères, à Genève.')}</h2>
+   <p class="st-lead">${L('Postpartum medical care and wellbeing under one roof, with people who take their time. Between visits, the app keeps your programme, your mind and your care team close.','Des soins post-partum et du bien-être sous un même toit, avec des personnes qui prennent le temps. Entre deux visites, l’app garde près de vous votre programme, votre esprit et votre équipe.')}</p>
+   <dl class="st-facts"><div><dt>${L('Open','Ouvert')}</dt><dd>${L('Mon to Sat','Lun au sam')}</dd></div><div><dt>${L('Where','Où')}</dt><dd>${L('Geneva','Genève')}</dd></div><div><dt>${L('Specialists','Spécialistes')}</dt><dd>${teamPros().length}</dd></div></dl></div>
+  <figure class="st-duo"><img class="a" src="img/accueil.jpg" alt="${L('The reception of the Almavia clinic','L’accueil de la clinique Almavia')}" loading="lazy"><img class="b" src="img/teabar.jpg" alt="" loading="lazy"></figure></div></section>
+
+ <section class="st-sec" id="soins"><div class="st-in"><h2 class="st-h">${L('Medical care and wellbeing, never confused.','Des soins médicaux et du bien-être, jamais confondus.')}</h2>
+  <div class="st-care"><div class="st-cc med"><div class="hd"><span class="pill">${L('Medical care','Soin médical')}</span><p>${L('Delivered by licensed health professionals.','Assurés par des professionnelles de santé diplômées.')}</p></div><ul>${med.map(svcRow).join('')}</ul></div>
+  <div class="st-cc well"><div class="hd"><span class="pill">${L('Wellbeing and community','Bien-être et communauté')}</span><p>${L('They complement medical care and never replace it.','Ils complètent les soins médicaux, sans jamais les remplacer.')}</p></div><ul>${well.filter(s=>s.id!=='retreat').map(svcRow).join('')}</ul></div></div>
+  <p class="st-fine">${L('Indicative prices in Swiss francs. A free 15-minute discovery call helps you choose where to begin.','Prix indicatifs en francs suisses. Un appel découverte offert de 15 minutes vous aide à choisir par où commencer.')}</p></div></section>
+
+ <section class="st-sec st-dark" id="maison"><div class="st-in"><h2 class="st-h">${L('The house','La maison')}</h2><p class="st-sub">${L('Six rooms designed for slowing down, from the reception to the Salt Room.','Six espaces pensés pour ralentir, de l’accueil à la salle de sel.')}</p>
+  <div class="st-mosaic">${sp.map((s,i)=>`<figure class="t${i}"><img src="${s.img}" alt="" loading="lazy"><figcaption><b>${s.n}</b><span>${s.d}</span></figcaption></figure>`).join('')}</div></div></section>
+
+ <section class="st-sec" id="lapp"><div class="st-in st-2 st-apps">
+  <div><h2 class="st-h">${L('The app that stays with you between visits.','L’app qui reste avec vous entre deux visites.')}</h2>
+   <ul class="st-feat">${[['body',L('My Body','Mon corps'),L('A silhouette drawn from your own measurements, comfort and mobility. Never a scale.','Une silhouette dessinée à partir de vos mesures, de votre confort et de votre mobilité. Jamais une balance.')],['leaf',L('My Recovery','Mon rétablissement'),L('Your programme set by your physiotherapist, guided sessions and the clinic timetable.','Votre programme fixé par votre physiothérapeute, des séances guidées et le planning de la clinique.')],['mind',L('My Mind','Mon esprit'),L('A daily check-in, meditations, a private journal and circles of mothers.','Un point quotidien, des méditations, un journal privé et des cercles de mamans.')],['clinic',L('Clinic','Clinique'),L('Book, move or cancel in two taps, by video when it helps, and write to your coordinator.','Réserver, déplacer ou annuler en deux gestes, en visio quand c’est utile, et écrire à votre coordinatrice.')]].map(([i,t,d])=>`<li><span class="ic-w">${ic(i)}</span><div><b>${t}</b><p>${d}</p></div></li>`).join('')}</ul></div>
+  <div class="st-never"><h3>${L('What the app will never do','Ce que l’app ne fera jamais')}</h3><ul>${[L('Weigh you or set you a target weight.','Vous peser ou vous fixer un poids à atteindre.'),L('Show a percentage of healing.','Afficher un pourcentage de guérison.'),L('Make a diagnosis.','Poser un diagnostic.'),L('Share your journal or your mood.','Partager votre journal ou votre humeur.'),L('Leave you alone if things are hard: help numbers are always one tap away.','Vous laisser seule si ça ne va pas : les numéros d’aide sont toujours à portée de main.')].map(t=>`<li>${t}</li>`).join('')}</ul>
+   <div class="st-qr" id="qrb2" hidden><div id="qrc2" role="img" aria-label="${L('QR code that opens the app','QR code qui ouvre l’app')}"></div><p>${L('Scan to open the app on your phone, then add it to your home screen.','Scannez pour ouvrir l’app sur votre téléphone, puis ajoutez-la à votre écran d’accueil.')}</p></div></div></div></section>
+
+ <section class="st-sec st-sand" id="adhesions"><div class="st-in"><h2 class="st-h">${L('Membership','Adhésions')}</h2><p class="st-sub">${L('One monthly membership, care and wellbeing together. Or book session by session.','Une adhésion mensuelle qui réunit soins et bien-être. Ou des séances à l’unité.')}</p>
+  <div class="st-plans">${PLANS.map(p=>`<div class="st-plan ${p.id}"><h3 translate="no">${p.n}</h3><p class="pr"><b>${p.p}</b> CHF <span>/ ${L('month','mois')}</span></p><ul>${p.perks.map(k=>`<li>${ic('check')}<span>${L(k[0],k[1])}</span></li>`).join('')}</ul></div>`).join('')}</div></div></section>
+
+ <section class="st-sec" id="equipe"><div class="st-in"><h2 class="st-h">${L('The people beside you','Les personnes qui vous accompagnent')}</h2>
+  <ul class="st-team">${team.map(p=>`<li>${avatar(p.name,p.col,hashS(p.id),'st-av')}<b>${p.name}</b><span>${p.role}</span></li>`).join('')}</ul></div></section>
+
+ <section class="st-sec" id="questions"><div class="st-in st-2 st-faqw"><div><h2 class="st-h">${L('Questions','Questions')}</h2><p class="st-sub">${L('Another question? Write to Léa in the app, or call reception.','Une autre question ? Écrivez à Léa dans l’app, ou appelez l’accueil.')}</p></div>
+  <div class="st-faq">${faq.map(([q,a])=>`<details><summary>${q}${ic('plus')}</summary><p>${a}</p></details>`).join('')}</div></div></section>
+
+ <section class="st-sec st-night" id="acces"><div class="st-in st-2">
+  <figure class="st-facade"><img src="img/facade.jpg" alt="${L('The Almavia house in Geneva','La maison Almavia à Genève')}" loading="lazy"></figure>
+  <div><h2 class="st-h">${L('Come and see us','Venez nous voir')}</h2>
+   <dl class="st-info"><div><dt>${L('Address','Adresse')}</dt><dd>Almavia Maternal Wellness, ${L('Geneva','Genève')}</dd></div><div><dt>${L('Hours','Horaires')}</dt><dd>${L('Monday to Friday, 8:00 to 19:00','Du lundi au vendredi, 8 h à 19 h')}<br>${L('Saturday, 9:00 to 13:00','Le samedi, 9 h à 13 h')}</dd></div><div><dt>${L('Reception','Accueil')}</dt><dd><a href="tel:+41225550120">+41 22 555 01 20</a></dd></div></dl>
+   <div class="st-sos"><b>${L('Need help now?','Besoin d’aide maintenant ?')}</b><p>${L('Medical emergency: 144. Anonymous listening, day and night: La Main Tendue, 143.','Urgence médicale : 144. Écoute anonyme, jour et nuit : La Main Tendue, 143.')}</p></div></div></div></section>
+
+ <footer class="st-foot"><div class="st-in"><svg class="wm" viewBox="${$('.panel .pw')?$('.panel .pw').getAttribute('viewBox'):'0 0 718 178'}" aria-hidden="true"><use href="#wm"/></svg><p class="st-script">${L('Because mothers deserve to be held, too.','Parce que les mères méritent, elles aussi, d’être portées.')}</p><p class="st-copy">© ${new Date().getFullYear()} Almavia Maternal Wellness. ${L('Interactive prototype: team, prices and history are sample content.','Prototype interactif : l’équipe, les prix et l’historique sont des exemples.')}</p></div></footer>`;
+}
+function mkQR(q,box){try{if(window.QRCode&&q&&!q.firstChild){new QRCode(q,{text:location.href.split('#')[0].split('?')[0],width:200,height:200,colorDark:'#3B0D0F',colorLight:'#F6EEE7',correctLevel:QRCode.CorrectLevel.M});if(box)box.hidden=false}}catch(e){}}
+function renderSite(){
+ const el=$('#site'),nv=$('#stnav');if(!el)return;
+ if(!WIDE.matches){if(el.innerHTML){el.innerHTML='';if(nv)nv.innerHTML=''}return}
+ let h=siteHTML();if(LANG==='fr')h=h.replace(/ ([?!:;»])/g,'\u00a0$1');
+ el.innerHTML=h;if(nv)nv.innerHTML=siteNav();
+ const pa=$('.panel');if(pa&&!pa.querySelector('.st-more')){const f=pa.querySelector('.fine');if(f)f.insertAdjacentHTML('beforebegin',`<a class="st-more" href="#maison-intro">${L('Discover the house','Découvrir la maison')}${ic('chev')}</a>`)}
+ mkQR($('#qrc2'),$('#qrb2'));mkQR($('#qrc'),$('#qrb'));
+}
+window.almaSite=renderSite;
+{const _tc=translateChrome;translateChrome=function(){_tc();renderSite()}}
+try{WIDE.addEventListener('change',renderSite)}catch(e){}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-sa]');if(!el)return;e.preventDefault();if(el.dataset.sa==='lang')A.lang(el)});
+renderSite();
+
 })();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>try{if(window.QRCode){new QRCode(document.getElementById('qrc'),{text:location.href.split('#')[0],width:200,height:200,colorDark:'#3B0D0F',colorLight:'#F6EEE7',correctLevel:QRCode.CorrectLevel.M});document.getElementById('qrb').hidden=false}}catch(e){}
+try{window.almaSite&&window.almaSite()}catch(e){}
 if('serviceWorker' in navigator&&/\.github\.io$/.test(location.hostname)){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 </body>
 </html>
